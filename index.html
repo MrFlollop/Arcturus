@@ -12,20 +12,22 @@
 <title>Arcturus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Cabin:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/mqo1tup.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#F4EEE6;--bg2:#ECE4D8;--bg3:#E3D8C8;
-  --surface:#FFFBF5;--border:#E3D8C8;--border2:#CFC2B0;
-  --text:#1A1714;--text2:#5C554C;--text3:#8C877F;
-  --accent:#C25B3F;--accent2:#A04830;
+  --bg:#07060a;--bg2:rgba(255,236,216,0.06);--bg3:rgba(255,236,216,0.12);
+  --surface:rgba(255,236,216,0.09);--border:rgba(255,214,180,0.22);--border2:rgba(255,214,180,0.34);
+  --text:#F3E9DC;--text2:#C9BBA6;--text3:#9E907D;
+  --accent:#FF6A2B;--accent2:#FF8A3D;
   --star:#FF6A2B;
-  --sidebar-w:236px;--header-h:56px;--radius:8px;--bottom-nav-h:60px;
+  --green:#8FD0A5;--red:#FF8A7A;--amber:#F5C26B;
+  --sidebar-w:264px;--header-h:56px;--radius:8px;--bottom-nav-h:60px;
   --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
-  --font-body:'Hanken Grotesk',sans-serif;
-  --font-display:'Instrument Serif',serif;
+  --font-body:'p22-underground','Cabin','Hanken Grotesk',sans-serif;
+  --font-display:'p22-underground','Cabin','Hanken Grotesk',sans-serif;
   --font-mono:'JetBrains Mono',monospace;
   --font-logo:'Syncopate',sans-serif;
   --ease:cubic-bezier(0.4,0,0.2,1);
@@ -558,6 +560,395 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 @keyframes fbxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media (max-width:860px){.fb-head{font-size:30px}.fbx-thanks{font-size:52px}}
 @media (max-height:640px){.lg .sp-cap{display:none}}
+
+/* =================================================================
+   v9.1: GLASS OVER SPACE
+   The whole app now sits on the same night sky as the sign-in. Boxes are glass,
+   text is warm white, and the sidebar has its own sun on the horizon.
+   ================================================================= */
+html,body{background:#07060a;color:var(--text);font-size:14px}
+select option{background:#1b130e;color:#F3E9DC}
+input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
+.app{position:relative;background:#07060a}
+.app-space{position:absolute;top:0;bottom:0;right:0;left:var(--sidebar-w);overflow:hidden;pointer-events:none}
+.app-space .as-bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,#190d08 0%,#0c0807 46%,#040306 100%)}
+.app-space .as-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 211px 189px,rgba(255,255,255,0.45),transparent);background-size:251px 223px,307px 281px,401px 359px,173px 199px}
+.app-space .as-dust{position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);mix-blend-mode:screen;opacity:0.4;-webkit-mask-image:radial-gradient(60% 70% at 90% 5%,#000 0%,transparent 80%);mask-image:radial-gradient(60% 70% at 90% 5%,#000 0%,transparent 80%);will-change:transform;animation:f3 80s linear infinite -1s}
+.sidebar,.main{position:relative;z-index:1}
+.main{background:transparent}
+
+/* SIDEBAR: a sun on the horizon */
+.sidebar{width:var(--sidebar-w);background:#0b0706;border-right:1px solid rgba(255,200,160,0.16);color:#F3E9DC}
+.sidebar::before{display:none}
+.sidebar>.sb-scene{position:absolute}
+.sb-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sb-scene>*{position:absolute}
+.sb-bg{inset:0;background:radial-gradient(120% 70% at 100% 0%,#2b1409 0%,#130c09 46%,#07060a 100%)}
+.sb-stars{inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 211px 189px,rgba(255,255,255,0.45),transparent);background-size:251px 223px,307px 281px,401px 359px,173px 199px}
+.sb-dust{left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(90% 40% at calc(100% - 60px) 60px,#000 0%,transparent 80%);mask-image:radial-gradient(90% 40% at calc(100% - 60px) 60px,#000 0%,transparent 80%);will-change:transform;animation:f0 80s linear infinite}
+.sb-rim,.sb-sun,.sb-lay{left:50%;width:1100px;margin-left:-550px;top:calc(100% - 340px);height:1100px;border-radius:50%}
+.sb-rim{background:radial-gradient(circle 560px at 50% 0%,#D4601A 0%,#8a3208 30%,transparent 70%);box-shadow:0 -4px 22px rgba(255,120,40,0.6),0 -16px 54px rgba(255,106,43,0.3);filter:blur(1.5px);animation:glow 7s ease-in-out infinite}
+.sb-sun{overflow:hidden;filter:url(#sfz) blur(2.5px);background:radial-gradient(circle 560px at 50% 0%,#FFB060 0%,#FF7A2B 7%,#E0500F 22%,#B23C0B 40%,#7a2a0a 60%,#3a1408 84%,#0b0605 100%)}
+.sb-lay{overflow:hidden}
+.sb-lay .l{position:absolute;left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px);will-change:transform}
+.sb-lay .g3{mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 75%);animation:f1 80s linear infinite -27s}
+.sb-lay .g4{mix-blend-mode:screen;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.8) 40%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.8) 40%,transparent 75%);animation:f2 80s linear infinite -54s}
+.sb-embers{left:0;right:0;bottom:0;height:480px;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,0.7) 35%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,0.7) 35%,transparent 100%)}
+.sb-embers i{position:absolute;inset:0;background-image:radial-gradient(2.2px 2.2px at 40px 60px,#FFC38A,transparent),radial-gradient(1.6px 1.6px at 150px 170px,#FFA050,transparent),radial-gradient(2.6px 2.6px at 230px 20px,#FFD9A8,transparent);background-size:260px 300px;animation:spRise1 16s linear infinite}
+.sidebar-body{position:relative;display:flex;flex-direction:column;height:100%;min-height:0}
+.sidebar-logo{padding:40px 22px 6px;border-bottom:0}
+.sidebar-logo-name{font-size:14px;letter-spacing:0.3em;gap:12px}
+.sidebar-logo-name .star{width:34px;height:34px}
+.sidebar-logo-sub{font-size:9px;letter-spacing:0.16em;color:#C9BBA6;margin-top:7px}
+.sidebar-new{padding:18px 14px 10px}
+.sidebar-new .btn{height:44px;font-size:15px;border-radius:8px;box-shadow:0 0 28px rgba(255,106,43,0.35)}
+.sidebar-new .btn-primary:hover{box-shadow:0 0 36px rgba(255,138,61,0.55)}
+.sidebar-nav{padding:6px 14px;flex:1;min-height:0}
+.sidebar-section-label{font-size:9px;letter-spacing:0.2em;color:#B7A892;padding:12px 10px 6px}
+.nav-item{height:40px;padding:0 12px;border-radius:6px;font-size:14px;color:#E3D5C0;gap:10px;border-left:3px solid transparent;padding-left:9px}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#FFF3E0}
+.nav-item.active{border-left-color:#FF8A3D;background:linear-gradient(90deg,rgba(255,106,43,0.34),rgba(255,106,43,0.14));color:#FFF3E0;font-weight:500;box-shadow:0 0 22px rgba(255,106,43,0.22),inset 0 0 0 1px rgba(255,138,61,0.22)}
+.nav-icon{opacity:0.9}
+.sb-panel{margin:8px 14px 14px;padding:10px;border-radius:12px;background:rgba(255,236,216,0.1);border:1px solid rgba(255,214,180,0.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.sb-panel .nav-item{padding-left:12px}
+.sb-panel .nav-item.tour{height:42px;margin-bottom:6px;padding:0 8px;gap:8px;font-size:13px;white-space:nowrap;border:1px solid rgba(255,138,61,0.55);background:rgba(255,106,43,0.14);color:#FFE2C8;font-weight:500}
+.sb-panel .nav-item.tour:hover{background:rgba(255,106,43,0.24)}
+.nav-new{margin-left:auto;font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;color:#FFB070}
+.user-block{margin-top:4px;padding:8px 10px;border:0;border-top:1px solid rgba(255,200,160,0.14);border-radius:0;background:transparent}
+.user-block:hover{background:rgba(255,255,255,0.06)}
+.user-sub{font-size:8px;letter-spacing:0.06em;color:#FFB070;white-space:nowrap}
+.user-sub .ej-short{display:none}
+@media (max-width:1100px){.user-sub .ej-long{display:none}.user-sub .ej-short{display:inline}}
+.sidebar-meta{padding:4px 10px 2px}
+.sidebar-version{font-size:8px;letter-spacing:0.08em;line-height:1.6;color:#B7A892}
+
+/* TOP BAR: the view name on the left, the coordinates on the right */
+.topbar{height:auto;min-height:0;border-bottom:0;background:transparent;padding:30px 44px 0;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.topbar-title{flex:1;display:flex;align-items:center;min-width:0;font-family:var(--font-mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--text2);white-space:nowrap}
+.hud{display:flex;align-items:center;gap:12px;text-shadow:0 1px 12px rgba(0,0,0,0.7);flex-shrink:0}
+.hud svg{flex:none}
+.hud-t{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.hud-c{white-space:nowrap;font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;font-weight:500;color:#FFF3E0}
+.hud-s{font-family:var(--font-mono);font-size:9px;letter-spacing:0.2em;color:#E3D5C0}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+.hud-dot{animation:pulse 2.4s ease-in-out infinite}
+.content{padding:0 44px 30px}
+.editor-form{padding:8px 44px 30px}
+.view-h1{margin:22px 0 0;font-weight:600;font-size:44px;line-height:1.04;letter-spacing:-0.01em;color:var(--text)}
+.view-h1.big{font-size:52px}
+.view-sub{margin-top:10px;font-weight:300;font-size:19px;color:#D8CBB8;line-height:1.35}
+.view-gap{height:26px}
+.ov-greet{margin:22px 0 0}
+
+/* GLASS BOXES */
+.card,.stat-card,.cal-tray,.postnow,.welcome-flow{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.card,.stat-card,.cal-tray,.post-card,.cal-cell,.cal-agenda-row,.status-chip,.status-filter-chip,.plat-opt,.pe-toggle,.cal-nav-btn,.platform-toggle,.pillar-dot-chip,.sort-select{background-color:var(--surface);border-color:var(--border);box-shadow:inset 0 1px 0 rgba(255,236,216,0.14)}
+.card,.stat-card,.cal-tray{border-radius:14px}
+.card-header{border-bottom-color:var(--border)}
+.card-title{color:var(--text2);letter-spacing:0.12em}
+.stat-label,.perf-stat-label{letter-spacing:0.16em;color:#C9BBA6}
+.stat-value{font-weight:600;font-size:44px;line-height:1.1;min-height:44px;color:var(--text)}
+.perf-stat-value,.cal-month-label,.whatsnew-version{font-weight:600}
+.post-card{border-radius:12px}
+.post-card:hover{background-color:rgba(255,236,216,0.14);box-shadow:0 14px 40px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,236,216,0.18)}
+.post-card-title{font-weight:600;font-size:15px}
+.post-card-body{font-weight:300;color:#D8CBB8}
+.cal-cell.today{border-color:rgba(255,138,61,0.8);background:rgba(255,106,43,0.16);box-shadow:0 0 18px rgba(255,106,43,0.22)}
+.cal-cell.drag-over,.cal-tray.drag-over{border-color:var(--accent2);background:rgba(255,106,43,0.18)}
+.cal-cell-date{color:var(--text2)}
+.cal-agenda-day-label.today{color:var(--accent2)}
+.cal-tray-card{background:var(--bg2);border-color:var(--border2)}
+.res-row:hover{background:rgba(255,236,216,0.07)}
+.status-chip,.status-filter-chip{border-width:1px}
+.platform-toggle-btn.active{background:rgba(255,106,43,0.3);color:var(--text)}
+.pillar-dot-chip.active{color:#140E0A}
+.plat-opt.on{background:rgba(255,106,43,0.14)}
+.pe-toggle.on{color:#140E0A;font-weight:600}
+.perf-stat,.published-date-field,.trk-facts div,.flow-node{background:var(--bg2)}
+.embargo-section-divider{color:var(--red)}
+.embargo-section-divider::after{background:rgba(255,138,122,0.3)}
+
+/* BUTTONS AND FIELDS */
+.btn-primary{color:#140E0A;font-weight:600}
+.btn-primary:hover{background:#FF8A3D}
+.btn-ghost{border-color:rgba(243,233,220,0.3);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,236,216,0.1);border-color:rgba(243,233,220,0.5);color:#FFF3E0}
+.btn-copy{background:rgba(255,236,216,0.1);color:var(--text2)}
+.btn-copy:hover{background:rgba(255,236,216,0.18);color:var(--text)}
+.btn-copy.copied{background:rgba(143,208,165,0.16);color:var(--green);border-color:rgba(143,208,165,0.5)}
+.btn-danger{background:rgba(255,138,122,0.12);color:var(--red);border:1px solid rgba(255,138,122,0.55)}
+.btn-danger:hover{background:rgba(255,138,122,0.22)}
+.form-input{background:rgba(255,236,216,0.07);border-color:rgba(243,233,220,0.24);color:var(--text)}
+.form-input:focus{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(255,106,43,0.25)}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C9BBA6' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")}
+.sort-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23C9BBA6' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")}
+.section-heading{color:var(--text2)}
+.form-label{color:var(--text2)}
+.link-btn{color:var(--accent2)}
+.login-msg.error,.pe-msg.error{color:var(--red)}
+.autosave-dot.saved{background:var(--green)}
+.autosave-indicator{font-size:11px;color:var(--text2)}
+.toast{background:#F3E9DC;color:#140E0A}
+.toast.error{background:#FF8A7A;color:#140E0A}
+.speed-dial-label{background:#F3E9DC;color:#140E0A}
+.speed-dial-btn.secondary{background:#1f1611;color:var(--text);border:1px solid var(--border2)}
+.speed-dial-main{color:#140E0A}
+.trk-callout{background:rgba(255,106,43,0.1);border-color:rgba(255,138,61,0.4)}
+.passcode-box p,.passcode-box b.code{color:var(--text)}
+.pe-colour{background:transparent}
+
+/* MODALS */
+.modal-overlay{background:rgba(5,3,3,0.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal{background:rgba(20,13,9,0.94);border:1px solid rgba(255,200,160,0.24);box-shadow:0 30px 90px rgba(0,0,0,0.6),0 0 80px rgba(255,106,43,0.1);color:var(--text)}
+.modal-title{font-weight:600;font-size:24px}
+.welcome-title,.fb-head{font-weight:600}
+.welcome-actions{background:#140d09}
+.welcome-num{color:#140E0A;font-weight:600}
+.fb-head em,.fbx-thanks em{font-style:normal;color:var(--star)}
+.fb-go{color:#140E0A}
+.fbx-thanks{font-weight:600}
+
+/* SIGNAL BAR (bottom of every view) */
+.sheet-bar{background:transparent;border-top:0;padding:0 44px;height:46px;gap:12px;font-size:10px;letter-spacing:0.14em;color:var(--text2)}
+.sheet-bar .sg-ic{flex:none}
+.sheet-bar .sg-label{letter-spacing:0.16em;text-transform:uppercase;flex:none}
+.sheet-bar .sg-text{font-family:var(--font-body);font-size:13px;letter-spacing:0;color:#F3E9DC;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-bar .sg-btn{margin-left:auto;flex:none;font-family:var(--font-body);font-size:12px;letter-spacing:0;color:var(--text2);background:none;border:1px solid rgba(243,233,220,0.24);border-radius:6px;padding:4px 10px;cursor:pointer}
+.sheet-bar .sg-btn:hover{color:#FFF3E0;border-color:rgba(243,233,220,0.5)}
+.sheet-bar.ok .sg-label,.sheet-bar.ok .sg-ic{color:#8FD0A5}
+.sheet-bar.busy .sg-label,.sheet-bar.busy .sg-ic{color:#FF8A3D}
+.sheet-bar.wait .sg-label,.sheet-bar.wait .sg-ic{color:#F5C26B}
+.sheet-bar.bad .sg-label,.sheet-bar.bad .sg-ic{color:#FF8A7A}
+@keyframes sgArc{0%,100%{opacity:0.25}50%{opacity:1}}
+.sheet-bar.busy .sg-a1,.sheet-bar.load .sg-a1{animation:sgArc 1.2s ease-in-out infinite}
+.sheet-bar.busy .sg-a2,.sheet-bar.load .sg-a2{animation:sgArc 1.2s ease-in-out infinite 0.25s}
+.sheet-bar.load .sg-label,.sheet-bar.load .sg-ic{color:#F5C26B}
+.sheet-bar.wait .sg-a1,.sheet-bar.wait .sg-a2,.sheet-bar.bad .sg-a1{stroke-dasharray:2 3}
+
+/* OVERVIEW */
+.lt{margin-top:30px;padding:22px 26px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;cursor:pointer}
+.lt-main{display:flex;align-items:center;gap:16px;min-width:210px}
+.lt-orb{position:relative;width:56px;height:56px;flex:none}
+.lt-orb span{position:absolute;border-radius:50%}
+.lt-orb .r1{inset:0;border:1px solid var(--accent2);opacity:0.5;animation:pulse 2.4s ease-in-out infinite}
+.lt-orb .r2{inset:14px;border:1px solid var(--accent2)}
+.lt-orb .r3{inset:24px;background:var(--accent2)}
+.lt-label,.mini-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--text2)}
+.lt-big{margin-top:6px;color:var(--text)}
+.lt-big .lt-hl{display:block;font-weight:600;font-size:52px;line-height:1.02;letter-spacing:-0.01em}
+.lt-big .lt-since{display:block;font-weight:400;font-size:19px;margin-top:4px;color:var(--text2)}
+.lt-main{min-width:240px}
+.lt-hl{color:#FF8A3D}
+.lt-div{width:1px;align-self:stretch;background:rgba(243,233,220,0.14)}
+.lt-post{flex:1 1 280px;min-width:0}
+.lt-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.lt-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.lt-title{font-weight:600;font-size:20px;margin-top:8px;color:var(--text)}
+.lt-x{font-weight:300;font-size:14px;line-height:1.5;margin-top:4px;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lt-stats{display:flex;gap:26px}
+.lt-stats .v{font-weight:600;font-size:26px;margin-top:4px;color:var(--text)}
+.chip-mono{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;padding:3px 7px;border-radius:4px;background:rgba(255,255,255,0.1);color:var(--text);flex:none}
+.stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat4 .stat-card{padding:18px 20px}
+.stat-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.ov-row{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.ov-chart{padding:20px 22px;flex:1.7 1 440px;min-width:0}
+.ov-next{padding:20px 22px;flex:1 1 280px;min-width:0}
+.ov-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ov-h b{font-weight:600;font-size:18px;color:var(--text)}
+.ov-chart svg{width:100%;height:auto;margin-top:10px;display:block;overflow:visible}
+.chart-note{font-size:12px;color:var(--text3);margin-top:6px}
+.up-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(243,233,220,0.14);cursor:pointer}
+.up-row:last-child{border-bottom:0}
+.up-row .t{flex:1;font-size:14px;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-row .d{font-size:12px;color:var(--text2);flex:none}
+.up-row .d.nd{color:var(--accent2)}
+.ov-sec{margin-top:30px}
+.ov-sec-h{font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:var(--text2);margin:0 0 12px}
+
+/* SPACE SCENE (sign-in, loading screen and release notes) */
+.sp-bg{background:radial-gradient(120% 90% at 82% 0%,#2b1409 0%,#130c09 42%,#07060a 100%)}
+.sp-dust.da{opacity:1;--m:radial-gradient(55% 75% at 86% 8%,#000 0%,transparent 78%);animation:f0 80s linear infinite}
+.sp-rim{filter:blur(1.5px)}
+.sp-sun{overflow:hidden;filter:url(#fz) blur(3px);border-radius:50%}
+.sp-sun .g3{animation:f1 80s linear infinite -27s}
+.sp-sun .g4{animation:f2 80s linear infinite -54s}
+.sp-sun .g5{animation:f1 80s linear infinite -9s}
+.sp-sun .g6{animation:f2 80s linear infinite -40s}
+.sp-hudbl{position:absolute;left:40px;bottom:calc(36px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:16px;text-shadow:0 1px 14px rgba(0,0,0,0.9)}
+.sp-hudbl>div{display:flex;flex-direction:column;gap:6px}
+.sp-hudbl .a{font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:#E9D9C4}
+.sp-hudbl .b{font-family:var(--font-mono);font-size:15px;letter-spacing:0.06em;font-weight:500;color:#FFF3E0}
+.sp-hudbl .c{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:#E9D9C4}
+.sp-vig{position:absolute;left:0;bottom:0;width:640px;max-width:100%;height:230px;background:radial-gradient(closest-side at 18% 78%,rgba(7,6,10,0.72),transparent)}
+.sp-tag{font-family:var(--font-body);font-style:normal;font-weight:300;font-size:24px}
+.sp-tag span,.lg-tag span{color:var(--star);font-weight:500}
+.lg-tag{font-family:var(--font-body);font-style:normal;font-weight:300;font-size:20px}
+.lg-card{background:rgba(14,9,7,0.5);border-color:rgba(255,200,160,0.22)}
+.lg-field label{color:#C9BBA6}
+.lg-love{color:#C9BBA6}
+@keyframes f0{0%{transform:translate(0,0);opacity:0}12%{opacity:0.9}88%{opacity:0.9}100%{transform:translate(-22px,12px);opacity:0}}
+@keyframes f1{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(38px,-22px);opacity:0}}
+@keyframes f2{0%{transform:translate(0,0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translate(-46px,-16px);opacity:0}}
+@keyframes f3{0%{transform:translate(0,0);opacity:0}12%{opacity:0.85}88%{opacity:0.85}100%{transform:translate(-22px,12px);opacity:0}}
+@keyframes glow{0%,100%{opacity:0.75}50%{opacity:1}}
+
+/* CROSSHAIR (mouse only) */
+#xhair{position:fixed;left:0;top:0;width:28px;height:28px;z-index:3000;pointer-events:none;opacity:0;filter:drop-shadow(0 0 1.5px rgba(0,0,0,0.85));will-change:transform}
+#xhair.on{opacity:1}
+body.xh-on,body.xh-on *{cursor:none!important}
+body.xh-on input,body.xh-on textarea{cursor:text!important}
+body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],body.xh-on input[type=date],body.xh-on input[type=datetime-local]{cursor:default!important}
+
+/* WHAT'S NEW (full screen) */
+.wn{position:fixed;inset:0;z-index:300;overflow:hidden;background:#07060a;color:#F3E9DC;animation:overlayFade 0.25s var(--ease)}
+.wn .space{z-index:0}
+.wn-in{position:relative;z-index:2;height:100%;box-sizing:border-box;padding:max(38px,env(safe-area-inset-top)) 44px 0;display:flex;flex-direction:column;max-width:1100px;margin:0 auto}
+.wn-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wn-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.24em;color:#E3D5C0}
+.wn-brand .star{width:30px;height:30px}
+.wn-date{font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:#E3D5C0}
+.wn-hero{margin-top:24px;display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.wn-ver{font-weight:600;font-size:76px;line-height:0.9;letter-spacing:-0.03em;color:#FFF3E0}
+.wn-ver span{color:#FF8A3D}
+.wn-what{font-weight:300;font-size:30px;line-height:1.1;color:#F3E9DC;padding-bottom:4px}
+.wn-list{flex:1 1 0;min-height:0;overflow-y:auto;margin:20px -14px 14px 0;padding-right:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(255,200,160,0.3) transparent;overscroll-behavior:contain}
+.wn-item{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:12px;background:rgba(10,6,5,0.55);border:1px solid rgba(255,200,160,0.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wn-item .ic{flex:none;width:32px;height:32px;border-radius:7px;background:rgba(255,106,43,0.18);border:1px solid rgba(255,138,61,0.4);color:#FF8A3D;display:flex;align-items:center;justify-content:center}
+.wn-item .ic .nav-icon{width:16px;height:16px;margin:0;opacity:1}
+.wn-item b{display:block;font-weight:600;font-size:18px;color:#FFF3E0}
+.wn-item p{font-weight:300;font-size:15px;line-height:1.4;color:#E3D5C0;margin-top:2px}
+.wn-item.old{padding:10px 14px}
+.wn-item.old b{font-size:16px}
+.wn-item.old p{font-size:14px}
+.wn-rel{display:flex;align-items:baseline;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,200,160,0.2)}
+.wn-rel b{font-weight:600;font-size:22px;color:#F3E9DC}
+.wn-rel span{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:#C9BBA6}
+.wn-foot{margin:auto -44px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 44px max(18px,env(safe-area-inset-bottom));background:rgba(10,6,5,0.66);border-top:1px solid rgba(255,200,160,0.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);flex-wrap:wrap}
+.wn-foot .hint{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:#C9BBA6}
+.wn-btns{display:flex;gap:12px}
+.wn-btns button{height:46px;padding:0 22px;border-radius:8px;border:1px solid rgba(243,233,220,0.3);background:transparent;color:#F3E9DC;font-family:inherit;font-size:15px;cursor:pointer}
+.wn-btns button.go{border:0;background:var(--accent);color:#140E0A;font-weight:600;padding:0 24px;box-shadow:0 0 28px rgba(255,106,43,0.4)}
+
+/* INTRO ("Introducing Arcturus 9") AND TOUR */
+#tour-root{position:fixed;inset:0;z-index:950;pointer-events:none}
+#tour-root.on{pointer-events:auto}
+.in{position:absolute;inset:0;z-index:20;overflow:hidden;background:radial-gradient(90% 90% at 50% 50%,#10080a 0%,#050304 60%,#020102 100%);color:#F3E9DC}
+.in .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent);background-size:251px 223px,401px 359px,307px 281px}
+.in .fx{position:absolute;pointer-events:none}
+.in .glow{left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,0.5) 0%,rgba(255,106,43,0.22) 28%,transparent 62%);animation:glowIn 1.4s 1.9s ease-out both}
+.in .warp{left:50%;top:50%;width:2200px;height:2200px;margin:-1100px 0 0 -1100px;background:repeating-conic-gradient(from 0deg,rgba(255,214,170,0.95) 0deg 0.35deg,transparent 0.35deg 3.3deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 30%,transparent 72%);mask-image:radial-gradient(circle,transparent 8%,#000 30%,transparent 72%);animation:warpIn 2.4s 0.1s cubic-bezier(0.5,0,0.8,0.4) both}
+.in .ring{left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:2px solid rgba(255,170,100,0.9);box-shadow:0 0 60px rgba(255,106,43,0.6);animation:ringIn 1.8s 1.9s ease-out both}
+.in .ring.two{border:1px solid rgba(255,214,170,0.7);box-shadow:none;animation:ringIn 2s 2.9s ease-out both}
+.in .scan{inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.2) 1px,transparent 1px,transparent 3px);opacity:0.6}
+.in .hud1{position:absolute;font-family:var(--font-mono);color:#C9BBA6;animation:fadeIn 0.8s 0.5s ease-out both}
+.in .tl{left:44px;top:34px;font-size:11px;letter-spacing:0.22em}
+.in .tr{right:44px;top:34px;font-size:12px;letter-spacing:0.06em;color:#FFF3E0}
+.in .bl{left:44px;bottom:34px;font-size:11px;letter-spacing:0.22em;animation-delay:4.6s}
+.in .br{right:44px;bottom:34px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.22em;color:#8FD0A5;animation-delay:4.6s}
+.in .br i{width:8px;height:8px;border-radius:50%;background:#8FD0A5;box-shadow:0 0 10px #8FD0A5}
+.in .mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.in .intro-t{font-family:var(--font-mono);font-size:18px;color:#E3D5C0;animation:introT 1.6s 1s ease-out both}
+.in .row{display:flex;align-items:baseline;justify-content:center;margin-top:22px;white-space:nowrap}
+.in .big{font-family:var(--font-logo);font-weight:700;font-size:clamp(30px,7.2vw,98px);letter-spacing:0.14em;line-height:1;color:#FFF3E0;text-shadow:0 0 40px rgba(255,138,61,0.7),0 0 120px rgba(255,106,43,0.5);margin-right:-0.14em}
+.in .big.t{animation:titleIn 1.1s 2s ease-out both}
+.in .big.n{margin-left:clamp(12px,2.2vw,30px);animation:nineIn 1s 2.9s cubic-bezier(0.2,0.8,0.2,1) both}
+.in .tagline{font-weight:300;font-size:clamp(16px,1.8vw,24px);color:#E3D5C0;margin-top:34px;animation:fadeUp 1s 4.1s ease-out both}
+.in .go{margin-top:40px;height:38px;padding:0 20px;border:0;border-radius:3px;background:var(--accent);color:#140E0A;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:0.2em;cursor:pointer;opacity:0;visibility:hidden;animation:btnIn 0.8s 5.4s ease-out both,btnpulse 2.4s 6.2s ease-in-out infinite}
+.in .flash{inset:0;position:absolute;pointer-events:none;background:radial-gradient(circle at 50% 50%,#FFF3E0 0%,#FFB070 40%,transparent 80%);animation:flashIn 1.3s 2s ease-out both}
+.in .flash.two{background:#FFE2C8;animation:flashIn 0.9s 2.9s ease-out both}
+@keyframes glowIn{0%{opacity:0;transform:scale(0.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes warpIn{0%{transform:scale(0.12) rotate(0);opacity:0}12%{opacity:1}100%{transform:scale(3.4) rotate(40deg);opacity:0}}
+@keyframes ringIn{0%{transform:scale(0.08);opacity:0.95}100%{transform:scale(2.6);opacity:0}}
+@keyframes flashIn{0%{opacity:0}6%{opacity:0.95}34%,100%{opacity:0}}
+@keyframes introT{0%{opacity:0;letter-spacing:1.4em}100%{opacity:1;letter-spacing:0.55em}}
+@keyframes titleIn{0%{opacity:0;transform:scale(1.5);filter:blur(16px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes nineIn{0%{opacity:0;transform:scale(3.6);filter:blur(20px)}58%{opacity:1;transform:scale(0.92);filter:blur(0)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes btnIn{0%{opacity:0;visibility:hidden;transform:translateY(12px)}1%{visibility:visible}100%{opacity:1;visibility:visible;transform:none}}
+@keyframes btnpulse{0%,100%{box-shadow:0 0 30px rgba(255,106,43,0.45)}50%{box-shadow:0 0 64px rgba(255,138,61,0.9)}}
+.tr-wrap{position:absolute;inset:0;overflow:hidden}
+.tr-dim{position:absolute;inset:0;background:rgba(7,6,10,0.78)}
+.tr-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,200,160,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,200,160,0.07) 1px,transparent 1px);background-size:60px 60px;opacity:0.9}
+.tr-sweep{position:absolute;left:0;right:0;top:0;height:140px;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(255,138,61,0) 46%,rgba(255,170,100,0.55) 50%,rgba(255,138,61,0) 54%,transparent 100%);animation:sweepT 1s ease-out both}
+@keyframes sweepT{0%{transform:translateY(-6vh);opacity:0}10%{opacity:0.9}100%{transform:translateY(106vh);opacity:0}}
+.tr-spot{position:absolute;border-radius:2px;pointer-events:none;box-shadow:0 0 0 9999px rgba(7,6,10,0.78),0 0 0 1px #FF8A3D,0 0 44px rgba(255,106,43,0.5);animation:spotT 0.5s ease-out both}
+@keyframes spotT{0%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+.tr-spot i{position:absolute;width:14px;height:14px;border:0 solid #FFD9A8}
+.tr-spot i:nth-child(1){left:-4px;top:-4px;border-top-width:2px;border-left-width:2px}
+.tr-spot i:nth-child(2){right:-4px;top:-4px;border-top-width:2px;border-right-width:2px}
+.tr-spot i:nth-child(3){left:-4px;bottom:-4px;border-bottom-width:2px;border-left-width:2px}
+.tr-spot i:nth-child(4){right:-4px;bottom:-4px;border-bottom-width:2px;border-right-width:2px}
+.tr-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tr-line{stroke-dasharray:1;stroke-dashoffset:1;animation:drawT 1s 0.6s cubic-bezier(0.6,0,0.2,1) forwards}
+@keyframes drawT{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.tr-end{opacity:0;animation:tagT 0.9s 1.5s forwards}
+@keyframes tagT{0%,35%{opacity:0;transform:translateX(-6px)}100%{opacity:1;transform:none}}
+.tr-tag{position:absolute;font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:#FFD9A8;background:rgba(10,6,5,0.7);padding:3px 7px;border-left:2px solid #FF8A3D;white-space:nowrap;opacity:0;animation:tagT 0.9s 1.4s forwards}
+.tr-wring{position:absolute;border:1.5px solid rgba(255,138,61,0.7);border-radius:50%;pointer-events:none;box-shadow:0 0 50px rgba(255,106,43,0.35);animation:ringIn 2.4s ease-out both}
+.tr-tip{position:absolute;width:380px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:24px 26px;border-radius:4px;border:1px solid rgba(255,200,160,0.28);border-left:3px solid #FF8A3D;background:rgba(14,9,7,0.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 60px rgba(255,106,43,0.16);animation:tipT 1.1s ease-out both;visibility:hidden}
+.tr-tip.shown{visibility:visible}
+@keyframes tipT{0%,45%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.tr-step{font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:#FF8A3D}
+.tr-title{font-weight:600;font-size:24px;line-height:1.15;margin-top:10px;color:#FFF3E0}
+.tr-body{font-weight:300;font-size:16px;line-height:1.5;margin-top:10px;color:#E3D5C0}
+.tr-dots{display:flex;gap:7px;margin-top:20px}
+.tr-dots span{height:6px;border-radius:1px;background:rgba(243,233,220,0.3);width:6px}
+.tr-dots span.on{background:#FF8A3D;width:22px}
+.tr-btns{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
+.tr-back{height:44px;padding:0 18px;border-radius:3px;border:1px solid rgba(243,233,220,0.3);background:transparent;color:#F3E9DC;font-family:inherit;font-size:15px;cursor:pointer}
+.tr-back:disabled{opacity:0.4;cursor:default}
+.tr-nextw{position:relative;display:inline-block}
+.tr-next{position:relative;overflow:hidden;height:44px;padding:0 28px;min-width:104px;border:1px solid #FF8A3D;border-radius:3px;background:rgba(255,106,43,0.12);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 0 24px rgba(255,106,43,0.25);color:#FFF3E0}
+.tr-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#FF6A2B}
+.tr-lab{position:relative;color:#FFF3E0}
+.tr-next.fill .tr-fill{animation:fillT 3s linear forwards}
+.tr-next.fill .tr-lab{animation:labT 3s linear forwards}
+.tr-next.done .tr-fill{width:100%}
+.tr-next.done .tr-lab{color:#140E0A}
+@keyframes fillT{0%{width:0}100%{width:100%}}
+@keyframes labT{0%,97%{color:#FFF3E0}100%{color:#140E0A}}
+.tr-lock{position:absolute;inset:0;z-index:2;cursor:not-allowed}
+
+@media (max-width:1000px){.hud-s{display:none}}
+@media (max-width:860px){
+  :root{--sidebar-w:0px}
+  .app-space{left:0}
+  .topbar{padding:max(24px,env(safe-area-inset-top)) 16px 0;align-items:center;flex-wrap:nowrap}
+  .topbar-title .tb-label{display:none}
+  .hud svg{width:22px;height:22px}
+  .hud-c{font-size:10px}
+  .content{padding:0 16px 24px}
+  .editor-form{padding:8px 16px 24px}
+  .view-h1{font-size:34px;margin-top:16px}
+  .view-h1.big{font-size:38px}
+  .view-sub{font-size:16px}
+  .lt{padding:18px;gap:16px;margin-top:20px}
+  .lt-big .lt-hl{font-size:44px}
+  .lt-div{display:none}
+  .lt-stats{width:100%}
+  .stat4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat4 .stat-card{padding:14px}
+  .stat-value{font-size:36px;min-height:36px}
+  .sheet-bar{padding:0 16px;height:auto;min-height:44px;flex-wrap:wrap;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .sheet-bar .sg-text{white-space:normal}
+  .wn-in{padding-left:20px;padding-right:20px}
+  .wn-ver{font-size:56px}
+  .wn-what{font-size:22px}
+  .wn-foot{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+  .wn-foot .hint{display:none}
+  .wn-btns{width:100%}
+  .wn-btns button{flex:1}
+  .in .tl,.in .tr{display:none}
+  .in .bl{left:20px;bottom:20px;font-size:10px}
+  .in .br{right:20px;bottom:20px;font-size:10px}
+  .sp-hudbl{left:24px;right:24px}
+  .sp-hudbl .b{font-size:13px}
+  #xhair{display:none}
+}
+@media (prefers-reduced-motion:reduce){.in *,.tr-wrap *,.sb-scene *,.app-space *{animation:none!important}.in .go{opacity:1;visibility:visible}.in .intro-t,.in .big,.in .tagline,.in .hud1{opacity:1}.tr-tip{opacity:1}.tr-line{stroke-dashoffset:0}.tr-end,.tr-tag{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -565,7 +956,8 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 <svg class="sp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <radialGradient id="starg"><stop offset="0" stop-color="#FFF3E0"/><stop offset=".16" stop-color="#FFC27A"/><stop offset=".4" stop-color="#FF7A2B"/><stop offset=".72" stop-color="#FF6A2B" stop-opacity=".3"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>
 <radialGradient id="fbst"><stop offset="0" stop-color="#FFE3C8"/><stop offset=".35" stop-color="#FF6A2B"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>
-<filter id="fz" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.11" numOctaves="3" seed="4" result="n"><animate attributeName="baseFrequency" dur="18s" values="0.05 0.11;0.058 0.126;0.047 0.104;0.05 0.11" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="fz" x="-20%" y="-10%" width="140%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.11" numOctaves="3" seed="4" stitchTiles="stitch" x="0" y="0" width="320" height="320" result="t"/><feTile in="t" result="tt"/><feOffset in="tt" dx="0" dy="0" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="sfz" x="-20%" y="-10%" width="140%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.11" numOctaves="3" seed="4" stitchTiles="stitch" x="0" y="0" width="320" height="320" result="t"/><feTile in="t" result="tt"/><feOffset in="tt" dx="0" dy="0" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="d1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .16  0 0 0 2.4 -1"/></filter>
 <filter id="d2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .6  0 0 0 0 .3  0 0 0 14 -8.4"/></filter>
 <filter id="f1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.012" numOctaves="5" seed="31"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .16  0 0 0 2.2 -.9"/></filter>
@@ -587,7 +979,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 <div class="sp-tag">Make socials <span>easier</span> to track.</div>
 </div>
 <div class="sp-load">
-<div class="sp-load-head"><span>LAUNCH SEQUENCE</span><span class="sp-link"><i></i><span id="sp-link-text">OPENING HUB LINK</span></span></div>
+<div class="sp-load-head"><span>LAUNCH SEQUENCE</span><span class="sp-link"><i></i><span id="sp-link-text">ACQUIRING SIGNAL</span></span></div>
 <div class="sp-track"><div class="sp-fill" id="sp-fill"><b></b></div><u class="n0"></u><u class="n1"></u><u class="n2"></u><u class="n3"></u></div>
 <div class="sp-stages">
 <div class="sp-stage s1" id="sp-s1"><em>01 SIGNAL</em><span>Signing you in</span></div>
@@ -598,11 +990,244 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 </div>
 </div>
 <div id="app" class="app"></div>
+<div id="tour-root"></div>
 <div id="welcome-root"></div>
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.0.0";
+const APP_VERSION = "v9.1.0";
+// ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
+// Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
+// towards white at the moment they are drawn. The stored colours are never changed.
+function lift(hex, amt) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex || "")) return hex || "#C9BBA6";
+  amt = amt == null ? 0.42 : amt;
+  const n = parseInt(hex.slice(1), 16);
+  const m = function(c){ return Math.round(c + (255 - c) * amt); };
+  return "#" + [m((n >> 16) & 255), m((n >> 8) & 255), m(n & 255)].map(function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+}
+const PLAT_UI = {linkedin:"#8DB8F2", instagram:"#F08AB0", tiktok:"#6FE3E0"};
+function platUI(id) { return PLAT_UI[id] || "#C9BBA6"; }
+// Every view has its own patch of sky
+const VIEW_HUD = {
+  overview:{ra:"14h 15m 39.7s", dec:"+19° 10′ 57″", sector:"ARCTURUS · HOME"},
+  results:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · RESULTS"},
+  library:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · POST LIBRARY"},
+  calendar:{ra:"14h 17m 48.0s", dec:"+19° 05′ 41″", sector:"SECTOR 03 · CALENDAR"},
+  settings:{ra:"14h 13m 05.6s", dec:"+19° 22′ 30″", sector:"SECTOR 04 · SETTINGS"},
+  editor:{ra:"14h 18m 22.4s", dec:"+19° 08′ 15″", sector:"SECTOR 05 · POST EDITOR"}
+};
+function parseRA(s) { const m = /(\d+)h\s+(\d+)m\s+([\d.]+)s/.exec(s); return m ? (+m[1]) * 3600 + (+m[2]) * 60 + parseFloat(m[3]) : 0; }
+function parseDEC(s) { const m = /([+-])(\d+)°\s+(\d+)′\s+(\d+)″/.exec(s); if (!m) return 0; const v = (+m[2]) * 3600 + (+m[3]) * 60 + (+m[4]); return m[1] === "-" ? -v : v; }
+function fmtRA(sec) { sec = ((sec % 86400) + 86400) % 86400; const h = Math.floor(sec / 3600), mi = Math.floor((sec % 3600) / 60), s = sec % 60; return h + "h " + String(mi).padStart(2, "0") + "m " + s.toFixed(1).padStart(4, "0") + "s"; }
+function fmtDEC(arc) { const sg = arc < 0 ? "-" : "+"; arc = Math.abs(Math.round(arc)); const d = Math.floor(arc / 3600), mi = Math.floor((arc % 3600) / 60), s = arc % 60; return sg + String(d).padStart(2, "0") + "° " + String(mi).padStart(2, "0") + "′ " + String(s).padStart(2, "0") + "″"; }
+function hudBase() {
+  let v = null;
+  try { if (auth && auth.session) v = VIEW_HUD[state.view]; } catch (e) {}
+  return v || VIEW_HUD.overview;
+}
+// The coordinates drift as the cursor moves across the sky
+function hudMove(x, y) {
+  const b = hudBase();
+  const w = window.innerWidth || 1, h = window.innerHeight || 1;
+  const a = fmtRA(parseRA(b.ra) + ((x / w) - 0.5) * 180);
+  const d = fmtDEC(parseDEC(b.dec) - ((y / h) - 0.5) * 5400);
+  document.querySelectorAll(".hud-ra").forEach(function(el){ el.textContent = a; });
+  document.querySelectorAll(".hud-dec").forEach(function(el){ el.textContent = d; });
+}
+const RETICLE = '<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#FFD9A8" stroke-width="1.3" aria-hidden="true"><circle cx="15" cy="15" r="7"/><path d="M15 1v8M15 21v8M1 15h8M21 15h8"/></svg>';
+function hudHTML(v) {
+  return '<div class="hud" data-tour="hud" aria-hidden="true">' + RETICLE
+    + '<div class="hud-t"><div class="hud-c"><span class="hud-ra">' + v.ra + '</span>  <span class="hud-dec">' + v.dec + '</span></div><div class="hud-s">' + safe(v.sector) + '</div></div></div>';
+}
+// Bottom left of the sign-in and loading screens
+function hudBLHTML() {
+  const v = VIEW_HUD.overview;
+  return '<div class="sp-vig"></div><div class="sp-hudbl">' + RETICLE.replace('width="30" height="30"', 'width="34" height="34"')
+    + '<div><div class="a">LOCKED ON ARCTURUS</div><div class="b"><span class="hud-ra">' + v.ra + '</span>  <span class="hud-dec">' + v.dec + '</span></div>'
+    + '<div class="c">37 LIGHT YEARS · ORANGE GIANT · ' + APP_VERSION.toUpperCase() + '</div></div></div>';
+}
+function appSpaceHTML() {
+  return '<div class="app-space" aria-hidden="true"><div class="as-bg"></div><div class="as-stars"></div><svg class="as-dust"><rect width="100%" height="100%" filter="url(#d1)"/></svg></div>';
+}
+function sidebarSceneHTML() {
+  const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#' + f + ')"/>'; };
+  const layer = function(c){ return '<svg class="l ' + c + '" preserveAspectRatio="none" aria-hidden="true">' + rect(c) + '</svg>'; };
+  return '<div class="sb-scene" aria-hidden="true"><div class="sb-bg"></div><div class="sb-stars"></div>'
+    + '<svg class="sb-dust">' + rect("d1") + '</svg><div class="sb-rim"></div>'
+    + '<div class="sb-sun sb-lay">' + layer("g3") + layer("g4") + '</div>'
+    + '<div class="sb-embers"><i></i></div></div>';
+}
+// Heading and one line of context at the top of a view
+function viewHeadHTML(title, sub) {
+  return '<h1 class="view-h1">' + safe(title) + '</h1>' + (sub ? '<div class="view-sub">' + safe(sub) + '</div>' : '') + '<div class="view-gap"></div>';
+}
+function withHead(html, title, sub) { return html.replace('<div class="content">', '<div class="content">' + viewHeadHTML(title, sub)); }
+function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
+function librarySub() {
+  const n = state.posts.filter(function(p){ return !isSystemRow(p); }).length;
+  return plural(n, "post") + " across " + plural(PILLARS.length, "pillar") + ". Find one, open it, or start something new.";
+}
+function calendarSub() {
+  const now = new Date();
+  const real = state.posts.filter(function(p){ return !isSystemRow(p); });
+  const sched = real.filter(function(p){ if (!p.suggested_date) return false; const d = new Date(p.suggested_date); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }).length;
+  const waiting = real.filter(function(p){ return p.status === "ready" && !p.suggested_date; }).length;
+  return plural(sched, "post") + " scheduled this month" + (waiting ? " and " + waiting + " still waiting for a date." : ".");
+}
+
+// SIGNAL STATUS: the bar along the bottom of every view
+let lastContact = null;
+function hhmm(d) { return d ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : "--:--"; }
+function signalInfo() {
+  const n = pendingCount();
+  if (n > 0 && failCount) return {k:"wait", label:"SIGNAL LOST", text:plural(n, "change") + " held on board. Retrying the link."};
+  if (n > 0) return {k:"busy", label:"TRANSMITTING", text:"Sending " + plural(n, "change") + " up…"};
+  if (state.sheetStatus === "loading") return {k:"load", label:"ACQUIRING", text:"Reaching for the Hub…"};
+  if (state.sheetStatus === "error") {
+    if (/^Error/.test(state.sheetMessage || "")) return {k:"bad", label:"NO SIGNAL", text:"Can't reach the Hub. Your posts are safe."};
+    return {k:"wait", label:"HUB NOTE", text:state.sheetMessage || "The Hub sent a note."};
+  }
+  if (state.sheetMessage === "All changes saved") return {k:"ok", label:"RECEIVED", text:"Transmission received. All changes saved."};
+  return {k:"ok", label:"ARCTURUS HUB", text:"Signal locked · last contact " + hhmm(lastContact)};
+}
+const SIG_ICON = '<svg class="sg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2" fill="currentColor" stroke="none"/><path class="sg-a1" d="M8 14a6 6 0 0 1 8 0"/><path class="sg-a2" d="M4.5 10.5a11 11 0 0 1 15 0"/></svg>';
+function renderSheetBar() {
+  const s = signalInfo();
+  return '<div class="sheet-bar ' + s.k + '" id="sheet-bar" role="status">' + SIG_ICON
+    + '<span class="sg-label">' + safe(s.label) + '</span><span class="sg-text" id="sheet-bar-msg">' + safe(s.text) + '</span>'
+    + '<button class="sg-btn" onclick="loadFromSheet()">↻ Refresh</button></div>';
+}
+function updateSheetBar() {
+  const bar = document.getElementById("sheet-bar");
+  if (bar) bar.outerHTML = renderSheetBar();
+}
+
+// OVERVIEW PIECES
+function dayDiff(iso) {
+  const d = new Date(iso); if (isNaN(d.getTime())) return 0;
+  const a = new Date(); a.setHours(0, 0, 0, 0); d.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((a - d) / 86400000));
+}
+function publishedPosts() {
+  return state.posts.filter(function(p){ return !isSystemRow(p) && p.status === "published" && p.published_at; })
+    .sort(function(a, b){ return new Date(b.published_at) - new Date(a.published_at); });
+}
+function lastTransmissionHTML() {
+  const pubs = publishedPosts();
+  const orb = '<div class="lt-orb"><span class="r1"></span><span class="r2"></span><span class="r3"></span></div>';
+  if (!pubs.length) {
+    return '<div class="card lt"><div class="lt-main">' + orb + '<div><div class="lt-label">LAST TRANSMISSION</div><div class="lt-big"><span class="lt-hl">Nothing yet</span><span class="lt-since">Publish a post to start the clock</span></div></div></div></div>';
+  }
+  const last = pubs[0], n = dayDiff(last.published_at);
+  const big = n === 0 ? '<span class="lt-hl">Today</span><span class="lt-since">you posted</span>' : '<span class="lt-hl">' + plural(n, "day") + '</span><span class="lt-since">since your last post</span>';
+  const def = getPlatformDef(last.platform);
+  const num = function(f){ const v = fmtNum(last[f]); return v === null ? "-" : v; };
+  const excerpt = String(last.body || "").replace(/\s+/g, " ").trim().slice(0, 200);
+  return '<div class="card lt" onclick="navigate(\'editor\',\'' + last.id + '\')">'
+    + '<div class="lt-main">' + orb + '<div><div class="lt-label">LAST TRANSMISSION</div><div class="lt-big">' + big + '</div></div></div>'
+    + '<div class="lt-div"></div>'
+    + '<div class="lt-post"><div class="lt-meta"><span class="lt-dot" style="background:' + platUI(def.id) + '"></span>' + safe(def.label) + ' · ' + safe(formatDate(last.published_at)) + '</div>'
+    + '<div class="lt-title">' + (safe(last.title) || "Untitled post") + '</div>'
+    + (excerpt ? '<div class="lt-x">' + safe(excerpt) + '</div>' : '') + '</div>'
+    + '<div class="lt-stats"><div><div class="mini-label">VIEWS</div><div class="v">' + num("views") + '</div></div>'
+    + '<div><div class="mini-label">LIKES</div><div class="v">' + num("likes") + '</div></div>'
+    + '<div><div class="mini-label">COMMENTS</div><div class="v">' + num("comments") + '</div></div></div></div>';
+}
+function stat4HTML() {
+  const real = state.posts.filter(function(p){ return !isSystemRow(p); });
+  const pub = real.filter(function(p){ return p.status === "published"; }).length;
+  const ready = real.filter(function(p){ return p.status === "ready"; });
+  const needDate = ready.filter(function(p){ return !p.suggested_date; }).length;
+  const draft = real.filter(function(p){ return p.status === "draft"; }).length;
+  const cards = [
+    ["Published", pub, "all time"],
+    ["Ready to post", ready.length, needDate ? needDate + " still need a date" : "all dated"],
+    ["Drafting", draft, "in progress"],
+    ["Total posts", real.length, "across " + plural(PILLARS.length, "pillar")]
+  ];
+  return '<div class="stat4">' + cards.map(function(c){
+    return '<div class="stat-card"><div class="stat-label">' + safe(c[0]) + '</div><span class="stat-value">' + c[1] + '</span><div class="stat-sub">' + safe(c[2]) + '</div></div>';
+  }).join("") + '</div>';
+}
+function niceMax(v) {
+  if (v <= 0) return 10;
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  const f = v / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+function reachChartHTML() {
+  const pts = publishedPosts().filter(function(p){ return p.views !== "" && p.views != null && isFinite(Number(p.views)); })
+    .slice(0, 12).reverse().map(function(p){ return {d:p.published_at, v:Number(p.views)}; });
+  let h = '<div class="ov-h"><b>Your reach</b><span class="mini-label">VIEWS ON YOUR LAST ' + Math.max(pts.length, 0) + ' POSTS</span></div>';
+  if (pts.length < 2) {
+    return h + '<div class="empty" style="padding:28px 0"><div class="empty-title">Reach appears here soon</div><div class="empty-sub">Once two of your posts have views, your climb is charted here.</div></div>';
+  }
+  const W = 640, H = 210, pl = 10, pr = 64, pt = 14, pb = 26;
+  const top = niceMax(Math.max.apply(null, pts.map(function(p){ return p.v; })));
+  const cw = W - pl - pr, ch = H - pt - pb;
+  const X = function(i){ return pl + (i / (pts.length - 1)) * cw; };
+  const Y = function(v){ return pt + ch - (v / top) * ch; };
+  let line = "";
+  pts.forEach(function(p, i){ line += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1) + " "; });
+  const area = line + "L" + X(pts.length - 1).toFixed(1) + " " + (pt + ch) + " L" + X(0).toFixed(1) + " " + (pt + ch) + " Z";
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Views on your last posts">'
+    + '<defs><linearGradient id="reachFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity="0.34"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></linearGradient></defs>';
+  [0, 0.5, 1].forEach(function(f){
+    const y = Y(top * f);
+    svg += '<line x1="' + pl + '" y1="' + y.toFixed(1) + '" x2="' + (W - pr) + '" y2="' + y.toFixed(1) + '" stroke="rgba(243,233,220,0.18)" stroke-dasharray="3 5"/>'
+      + '<line x1="' + (W - pr) + '" y1="' + y.toFixed(1) + '" x2="' + (W - pr + 6) + '" y2="' + y.toFixed(1) + '" stroke="rgba(243,233,220,0.5)"/>'
+      + '<text x="' + (W - pr + 12) + '" y="' + (y + 4).toFixed(1) + '" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9BBA6">' + Math.round(top * f).toLocaleString("en-GB") + '</text>';
+  });
+  svg += '<line x1="' + (W - pr) + '" y1="' + pt + '" x2="' + (W - pr) + '" y2="' + (pt + ch) + '" stroke="rgba(243,233,220,0.5)"/>'
+    + '<path d="' + area + '" fill="url(#reachFade)"/><path d="' + line + '" fill="none" stroke="#FF8A3D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function(p, i){
+    svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (i === pts.length - 1 ? 5 : 3) + '" fill="#FFB070" stroke="#07060a" stroke-width="1.5"/>';
+  });
+  svg += '<text x="' + pl + '" y="' + (H - 6) + '" font-family="JetBrains Mono,monospace" font-size="10" fill="#9E907D">' + safe(formatDateShort(pts[0].d)) + '</text>'
+    + '<text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#9E907D">' + safe(formatDateShort(pts[pts.length - 1].d)) + '</text></svg>';
+  return h + svg + '<div class="chart-note">Each point is one published post. The scale on the right is views.</div>';
+}
+function upNextHTML() {
+  const rows = sortPosts(state.posts.filter(function(p){ return !isSystemRow(p) && p.status === "ready"; })).slice(0, 5);
+  let h = '<div class="ov-h"><b>Up next</b><button class="link-btn" onclick="navigate(\'calendar\')">Calendar →</button></div><div style="margin-top:8px">';
+  if (!rows.length) return h + '<div class="empty" style="padding:24px 0"><div class="empty-title">Nothing ready to launch</div><div class="empty-sub">Mark a draft as Ready and it lines up here.</div></div></div>';
+  rows.forEach(function(p){
+    const pl = getPillar(p.pillar);
+    h += '<div class="up-row" onclick="navigate(\'editor\',\'' + p.id + '\')"><span class="nav-dot" style="background:' + (pl ? lift(pl.color) : "#C9BBA6") + '"></span>'
+      + '<span class="t">' + (safe(p.title) || "Untitled post") + '</span>'
+      + '<span class="d' + (p.suggested_date ? '' : ' nd') + '">' + (p.suggested_date ? safe(formatDateShort(p.suggested_date)) : "Needs a date") + '</span></div>';
+  });
+  return h + '</div>';
+}
+function reachRowHTML() {
+  return '<div class="ov-row"><div class="card ov-chart">' + reachChartHTML() + '</div><div class="card ov-next">' + upNextHTML() + '</div></div>';
+}
+
+// CROSSHAIR: a reticle that follows the mouse. Not on touch screens, and hidden over fields so typing stays easy.
+(function initCrosshair() {
+  if (!window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  function mount() {
+    if (document.getElementById("xhair")) return;
+    const xh = document.createElement("div");
+    xh.id = "xhair";
+    xh.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FFF3E0" stroke-width="1.5" aria-hidden="true"><circle cx="14" cy="14" r="6"/><path d="M14 0v8M14 20v8M0 14h8M20 14h8"/></svg>';
+    document.body.appendChild(xh);
+    document.body.classList.add("xh-on");
+    let raf = 0, mx = 0, my = 0;
+    function frame() { raf = 0; xh.style.transform = "translate(" + (mx - 14) + "px," + (my - 14) + "px)"; hudMove(mx, my); }
+    document.addEventListener("mousemove", function(e){
+      mx = e.clientX; my = e.clientY;
+      xh.classList.add("on");
+      const t = e.target;
+      xh.style.visibility = (t && t.closest && t.closest("input,textarea,select")) ? "hidden" : "visible";
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, {passive:true});
+    document.addEventListener("mouseleave", function(){ xh.classList.remove("on"); });
+  }
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+})();
+
 // ── SPACE SCENE (v9) ─────────────────────────────────────────────
 // The orange star, its gas and dust. Used by the loading screen and the sign-in. The textures live in one hidden
 // drawing at the top of the page, so each scene is only a handful of layers.
@@ -612,19 +1237,18 @@ function starMark() {
 function brandHTML(extra) {
   return '<span class="topbar-brand'+(extra?" "+extra:"")+'"><span class="brand-tile">'+starMark()+'</span>ARCTURUS</span>';
 }
-function spaceSceneHTML() {
+function spaceSceneHTML(bare) {
   const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#'+f+')"/>'; };
   const layer = function(c){ return '<svg class="l '+c+'" preserveAspectRatio="none" aria-hidden="true">'+rect(c)+'</svg>'; };
-  const caption = "ARCTURUS " + APP_VERSION.toUpperCase() + "  |  An orange giant, the brightest star in the northern sky, 37 light years from Earth.";
   return '<div class="space" aria-hidden="true">'
     + '<div class="sp sp-bg"></div><div class="sp sp-stars"></div>'
-    + '<svg class="sp-dust da">'+rect("d1")+'</svg><svg class="sp-dust db">'+rect("d2")+'</svg>'
+    + '<svg class="sp-dust da">'+rect("d1")+'</svg>'
     + '<div class="sp sp-halo"></div><div class="sp sp-rim"></div>'
-    + '<div class="sp sp-sun">'+layer("g3")+layer("g4")+layer("g5")+layer("g6")+layer("p1")+layer("p2")+layer("p3")+'</div>'
+    + '<div class="sp sp-sun">'+layer("g3")+layer("g4")+layer("g5")+layer("g6")+'</div>'
     + '<div class="sp sp-embers"><i class="e1"></i><i class="e2"></i></div>'
-    + '<div class="sp-label">SOCIAL CONTENT DATABASE</div>'
-    + '<i class="sp-corner tl"></i><i class="sp-corner tr"></i><i class="sp-corner bl"></i><i class="sp-corner br"></i>'
-    + '<div class="sp-cap">'+safe(caption)+'</div>'
+    + (bare ? '' : '<div class="sp-label">SOCIAL CONTENT DATABASE</div>'
+      + '<i class="sp-corner tl"></i><i class="sp-corner tr"></i><i class="sp-corner bl"></i><i class="sp-corner br"></i>'
+      + hudBLHTML())
     + '<svg class="sp-grain">'+rect("g2")+'</svg>'
     + '</div>';
 }
@@ -640,7 +1264,7 @@ function splashStage(n) {
   const fill = document.getElementById("sp-fill");
   if (!fill) return;
   const widths = {1:14, 2:48, 3:82, 4:100};
-  const words = {1:"OPENING HUB LINK", 2:"FETCHING PAYLOAD", 3:"ENTERING ORBIT", 4:"LINK SECURE"};
+  const words = {1:"ACQUIRING SIGNAL", 2:"RECEIVING PAYLOAD", 3:"ENTERING ORBIT", 4:"SIGNAL LOCKED"};
   fill.style.width = (widths[n] || 14) + "%";
   [1,2,3].forEach(function(i){
     const s = document.getElementById("sp-s"+i);
@@ -669,6 +1293,14 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.1.0", date:"1 Dec 2026", items:[
+    {i:"spark", t:"Open space.", d:"Arcturus now sits on the same night sky as the sign-in, with glass boxes, a sun on the horizon of the sidebar and a crosshair that follows your mouse."},
+    {i:"overview", t:"You always know where you are.", d:"Every view has its own coordinates and sector name, and they shift as you move across the sky."},
+    {i:"users", t:"Astronaut onboarding.", d:"A guided walkthrough of every section. Each step has a three second timer on Next so it gets read, and you can replay it from the sidebar any time."},
+    {i:"chart", t:"Signal status.", d:"The bar along the bottom now tells you, in space talk, whether your changes are on board, on their way or received."},
+    {i:"check", t:"Last transmission.", d:"Your Overview opens with the number of days since your last post, with that post and its numbers underneath, plus your reach and what is up next."},
+    {i:"layers", t:"A tidier sidebar.", d:"Pillars have left the sidebar, because the Post Library already filters by pillar. The shortcut hints have gone too."}
+  ]},
   {version:"v9.0.0", date:"30 Nov 2026", items:[
     {i:"spark", t:"A new look.", d:"Arcturus now lives in space, with a new star logo, new type, a launch screen and a sign-in that sits in the middle of the sky."},
     {i:"overview", t:"A warmer Overview.", d:"Your Overview now opens with a friendly greeting."},
@@ -756,9 +1388,9 @@ let ALL_PILLARS = DEFAULT_PILLARS.slice();   // every pillar, including hidden o
 let PILLARS = ALL_PILLARS.filter(function(p){return !p.hidden;});   // the ones shown in menus and filters
 // v8: the Idea status is gone. Old "idea" rows are treated as Drafting (see normalisePost).
 const STATUSES = [
-  {id:"draft",label:"Drafting",color:"#F59E0B"},
-  {id:"ready",label:"Ready",color:"#10B981"},
-  {id:"published",label:"Published",color:"#6B7280"},
+  {id:"draft",label:"Drafting",color:"#F5C26B"},
+  {id:"ready",label:"Ready",color:"#8FD0A5"},
+  {id:"published",label:"Published",color:"#9AA3B2"},
 ];
 // Every platform Arcturus knows. Which ones a person sees is decided by their profile (see enabledPlatforms).
 const PLATFORMS_DEF = [
@@ -857,6 +1489,7 @@ async function hubCall(action, payload, noSession) {
     if (data.code === "update") { err.update = true; state.updateAvailable = data.min || "latest"; renderOverlays(); }
     throw err;
   }
+  lastContact = new Date();
   return data;
 }
 async function sheetRead() {
@@ -965,7 +1598,7 @@ function toLocalInputValue(iso) {
 }
 function pillarTag(id) {
   const p=getPillar(id);if(!p)return"";
-  return '<span class="tag" style="background:'+p.color+'18;color:'+p.color+'">'+safe(p.short)+'</span>';
+  return '<span class="tag" style="background:'+p.color+'33;color:'+lift(p.color)+'">'+safe(p.short)+'</span>';
 }
 function statusTag(id) {
   const s=getStatus(id);if(!s)return"";
@@ -974,18 +1607,18 @@ function statusTag(id) {
 function photoBriefTag(post) {
   const brief=(post.photo_brief||"").trim();
   if(!brief) return "";
-  return '<span class="tag" style="background:#B8860B18;color:#B8860B" title="'+safe(brief)+'">📷 Brief</span>';
+  return '<span class="tag" style="background:#E3B45A22;color:#E3B45A" title="'+safe(brief)+'">📷 Brief</span>';
 }
 function embargoTag(post) {
   if(!parseBool(post.embargoed)) return "";
-  return '<span class="tag" style="background:#DC262618;color:#DC2626">🔒 Embargo</span>';
+  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A">🔒 Embargo</span>';
 }
 // A post is "overdue" only when it's still Ready (never went out) and its scheduled date has already passed.
 function isOverdue(post) {
   return post.status==="ready" && post.suggested_date && new Date(post.suggested_date).getTime() < new Date().setHours(0,0,0,0);
 }
 function overdueBadge() {
-  return '<span class="tag" style="background:#7F1D1D18;color:#7F1D1D" title="Scheduled date has passed. Reschedule or publish.">⚠️ Overdue</span>';
+  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A" title="Scheduled date has passed. Reschedule or publish.">⚠️ Overdue</span>';
 }
 function toggleEmbargo(postId) {
   editorState.embargoed=!editorState.embargoed;
@@ -997,7 +1630,7 @@ function toggleEmbargo(postId) {
 }
 function renderEmbargoCheck() {
   const checked=!!editorState.embargoed;
-  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#DC2626;background:#DC262608;color:#DC2626":"")+'" onclick="toggleEmbargo(\''+editorState._postId+'\')">🔒 Under embargo</button>';
+  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#FF8A7A;background:#FF8A7A14;color:#FF8A7A":"")+'" onclick="toggleEmbargo(\''+editorState._postId+'\')">🔒 Under embargo</button>';
 }
 let toastTimer;
 function showToast(msg,isError) {
@@ -1091,7 +1724,7 @@ function verdictLabel(er,baselineAvg) {
 }
 function verdictBadge(v) {
   if(!v) return "";
-  const colors={Strong:"#10B981",Average:"#F59E0B",Weak:"#DC2626"};
+  const colors={Strong:"#8FD0A5",Average:"#F5C26B",Weak:"#FF8A7A"};
   const c=colors[v]||"var(--text3)";
   return '<span class="tag" style="background:'+c+'18;color:'+c+'">'+safe(v)+'</span>';
 }
@@ -1150,7 +1783,7 @@ function isRated(post) {
 // Only the Tracking state is tagged. A post that has finished tracking simply shows its verdict (or nothing).
 function metricsStatusTag(post) {
   if(!isTracking(post)) return "";
-  return '<span class="tag" style="background:#3B82F618;color:#3B82F6">♻️ Tracking</span>';
+  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">♻️ Tracking</span>';
 }
 // Gates verdict display on lock status rather than trusting post.verdict alone.
 function lockedVerdictBadge(post) {
@@ -1382,7 +2015,7 @@ function commitEditor(postId) {
   queueSave(postId, changes, false);
   return true;
 }
-const AUTOSAVE_TEXT = {saving:"Saving…",saved:"Saved",error:"Not saved, retrying",pending:"Unsaved"};
+const AUTOSAVE_TEXT = {saving:"Transmitting…",saved:"Received",error:"Re-linking",pending:"On board"};
 function setAutosaveIndicator(status) {
   const justSaved = status==="saved" && autosaveStatus!=="saved";
   autosaveStatus=status;
@@ -1392,15 +2025,7 @@ function setAutosaveIndicator(status) {
 function indicatorHTML(extraClass) {
   return '<span class="autosave-indicator '+extraClass+'"><span class="autosave-dot '+autosaveStatus+'"></span><span class="autosave-txt">'+(AUTOSAVE_TEXT[autosaveStatus]||"")+'</span></span>';
 }
-function sheetBarText() {
-  const n=pendingCount();
-  if(n>0) return n+" change"+(n>1?"s":"")+(failCount?" waiting to save":" saving…");
-  return state.sheetMessage;
-}
-function updateSheetBar() {
-  const bar=document.getElementById("sheet-bar-msg");
-  if(bar)bar.textContent=sheetBarText();
-}
+function sheetBarText() { return signalInfo().text; }
 function deletePost(id) {
   if(!confirm("Delete this post? This can't be undone."))return;
   clearTimeout(autosaveTimer);autosavePending=false;editorState={};
@@ -1530,7 +2155,7 @@ function goBackFromEditor(postId) {
 // One cadence track per platform
 function getCadenceTrack(post) { return post.platform || "instagram"; }
 function trackLabel(key) { return platformLabel(key); }
-function trackColor(key) { return getPlatformDef(key).color; }
+function trackColor(key) { return platUI(getPlatformDef(key).id); }
 // NOTE: auto-assignment of suggested_date on load does not exist. A Ready post with no date genuinely means
 // "not scheduled yet", so it sits in the Calendar's unscheduled tray until you set one.
 function updateSuggestedDate(postId,dateStr) {
@@ -1589,11 +2214,11 @@ function renderGrowthChartGeneric(entries, opts) {
   const first=entries[0].value, last=entries[entries.length-1].value;
   const change=last-first;
   const changeStr=(change>=0?"+":"")+change.toLocaleString("en-GB");
-  const changeColor=change>0?"#10B981":change<0?"#DC2626":"var(--text3)";
+  const changeColor=change>0?"#8FD0A5":change<0?"#FF8A7A":"var(--text3)";
   let dots="";
   entries.forEach(function(e,i){
     if(i===0||i===entries.length-1||i%Math.ceil(entries.length/6)===0){
-      dots += '<circle cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(e.value).toFixed(1)+'" r="'+(compact?2:3)+'" fill="'+color+'" stroke="#fff" stroke-width="1.5"/>';
+      dots += '<circle cx="'+xAt(i).toFixed(1)+'" cy="'+yAt(e.value).toFixed(1)+'" r="'+(compact?2:3)+'" fill="'+color+'" stroke="#07060a" stroke-width="1.5"/>';
     }
   });
   let html='<div class="growth-chart-wrap">';
@@ -1618,7 +2243,7 @@ function renderGrowthChartGeneric(entries, opts) {
 }
 function renderGrowthChart(platformId, compact) {
   const def=getPlatformDef(platformId);
-  return renderGrowthChartGeneric(getGrowthEntries(platformId), {color:def.id==="tiktok"?"#FE2C55":def.color,unitLabel:def.growthLabel,gradId:"growthFade_"+def.id,sourceLabel:def.label+" "+def.growthLabel,compact:compact});
+  return renderGrowthChartGeneric(getGrowthEntries(platformId), {color:platUI(def.id),unitLabel:def.growthLabel,gradId:"growthFade_"+def.id,sourceLabel:def.label+" "+def.growthLabel,compact:compact});
 }
 // ── OVERVIEW ──────────────────────────────────────────────────────
 function computeEngagementSnapshot(platformId) {
@@ -1633,7 +2258,7 @@ function computeEngagementSnapshot(platformId) {
 }
 function renderEngagementCard(platformId) {
   const def=getPlatformDef(platformId);
-  const color=def.id==="tiktok"?"#FE2C55":def.color;
+  const color=platUI(def.id);
   const snap=computeEngagementSnapshot(platformId);
   let html='<div class="card" style="margin-bottom:16px"><div class="card-header"><span class="card-title" style="color:'+color+'">'+def.label+' Engagement</span></div><div class="card-body">';
   html += '<div style="margin-bottom:14px">'+renderGrowthChart(platformId,true)+'</div>';
@@ -1672,8 +2297,8 @@ function renderAllTimeCard() {
       const n=pubs.filter(function(p){return p.pillar===pl.id;}).length;
       const pct=(n/total)*100;
       html += '<div class="pillar-bar-row">'
-        + '<span class="pillar-bar-label"><span class="nav-dot" style="background:'+pl.color+'"></span>'+safe(pl.short)+'</span>'
-        + '<div class="pillar-bar-track"><div class="pillar-bar-fill" style="width:'+pct.toFixed(1)+'%;background:'+pl.color+'"></div></div>'
+        + '<span class="pillar-bar-label"><span class="nav-dot" style="background:'+lift(pl.color)+'"></span>'+safe(pl.short)+'</span>'
+        + '<div class="pillar-bar-track"><div class="pillar-bar-fill" style="width:'+pct.toFixed(1)+'%;background:'+lift(pl.color)+'"></div></div>'
         + '<span class="pillar-bar-val">'+n+' · '+Math.round(pct)+'%</span>'
         + '</div>';
     });
@@ -1681,31 +2306,28 @@ function renderAllTimeCard() {
   html += '</div></div>';
   return html;
 }
-// The friendly line at the top of the Overview
+// The friendly line at the top of the Overview. Just the greeting: the days since the last post are the hero below it.
 function greetingHTML() {
   const now=new Date();
   const h=now.getHours();
   const part=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
   const pr=auth.profile||{};
   const first=String(pr.display_name||auth.username||"").trim().split(/\s+/)[0];
-  const day=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
-  return '<div class="ov-hero"><div class="ov-eyebrow">'+safe(day)+'</div>'
-    + '<h1 class="ov-greet">'+part+(first?', <em>'+safe(first)+'</em>':'')+'.</h1></div>';
+  return '<h1 class="view-h1 big ov-greet">'+part+(first?', '+safe(first):'')+'.</h1>';
 }
 function renderOverview() {
-  const todayStrip=getTodayStripSummary();
   let html='<div class="content">';
   html += greetingHTML();
-  html += '<div class="card" style="margin-bottom:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
-    + '<span style="color:var(--text2);font-size:13px">'+todayStrip.dueThisWeek+' due this week</span>'
-    + '<span style="margin-left:auto;color:var(--text3);font-size:11px;cursor:pointer" onclick="navigate(\'calendar\')">📅 Calendar →</span>'
-    + '</div>';
+  html += lastTransmissionHTML();
+  html += stat4HTML();
+  html += reachRowHTML();
+  html += '<div class="ov-sec"></div>';
   html += renderAllTimeCard();
   enabledPlatforms().forEach(function(def){
     html += '<div class="platform-section-label">'+platformBadge(def.id,18)+'<span>'+def.label+'</span></div>';
     html += renderEngagementCard(def.id);
   });
-  const posted=state.posts.filter(function(p){return p.status==="published"&&p.published_at&&!isSystemRow(p);}).sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at);});
+  const posted=publishedPosts();
   html += '<div class="card"><div class="card-header"><span class="card-title">Recently Posted</span><button class="btn btn-ghost btn-sm" onclick="navigate(\'results\')">View all →</button></div><div class="card-body">';
   if(posted.length===0){
     html += '<div class="empty" style="padding:24px 0"><div class="empty-title">Nothing published yet</div></div>';
@@ -1714,7 +2336,7 @@ function renderOverview() {
       const trackKey=getCadenceTrack(p);
       html += '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">'
         + '<span style="font-size:10px;color:var(--text3);font-family:var(--font-mono);flex-shrink:0">'+formatDate(p.published_at)+'</span>'
-        + '<span class="tag" style="background:'+trackColor(trackKey)+'18;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
+        + '<span class="tag" style="background:'+trackColor(trackKey)+'22;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
         + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" onclick="navigate(\'editor\',\''+p.id+'\')">'+safe(p.title)+'</span>'
         + lockedVerdictBadge(p)
         + metricsStatusTag(p)
@@ -1742,7 +2364,7 @@ function resultRowHTML(p) {
   let status;
   if(tracking) status=metricsStatusTag(p);
   else if(p.verdict) status=verdictBadge(p.verdict);
-  else status='<span class="tag" style="background:#6B728018;color:#6B7280">No data</span>';
+  else status='<span class="tag" style="background:#9AA3B222;color:#9AA3B2">No data</span>';
   return '<div class="res-row" onclick="navigate(\'editor\',\''+p.id+'\')">'
     + '<span class="res-date">'+formatDate(p.published_at)+'</span>'
     + '<span class="res-badge">'+platformBadge(p.platform,18)+'</span>'
@@ -1778,17 +2400,17 @@ function renderResults() {
     return pubTime(b)-pubTime(a);
   });
   const chips=[
-    {id:"all",label:"All",count:base.length,color:"#C25B3F"},
-    {id:"tracking",label:"Tracking",count:nTracking,color:"#3B82F6"},
-    {id:"rated",label:"Rated",count:nRated,color:"#6B7280"},
-    {id:"strong",label:"Strong",count:cnt.Strong,color:"#10B981"},
-    {id:"average",label:"Average",count:cnt.Average,color:"#F59E0B"},
-    {id:"weak",label:"Weak",count:cnt.Weak,color:"#DC2626"},
+    {id:"all",label:"All",count:base.length,color:"#FF8A3D"},
+    {id:"tracking",label:"Tracking",count:nTracking,color:"#9CB8E8"},
+    {id:"rated",label:"Rated",count:nRated,color:"#9AA3B2"},
+    {id:"strong",label:"Strong",count:cnt.Strong,color:"#8FD0A5"},
+    {id:"average",label:"Average",count:cnt.Average,color:"#F5C26B"},
+    {id:"weak",label:"Weak",count:cnt.Weak,color:"#FF8A7A"},
   ];
   let html='<div class="content"><div class="filters">';
   chips.forEach(function(c){
     const active=f===c.id;
-    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+c.color+";background:"+c.color+";color:white":"border-color:"+c.color+"44;color:"+c.color)+'" onclick="setResultsFilter(\''+c.id+'\')">'+c.label+' <span style="opacity:0.75;font-family:var(--font-mono);font-size:10px">'+c.count+'</span></button>';
+    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+c.color+";background:"+c.color+";color:#140E0A":"border-color:"+c.color+"44;color:"+c.color)+'" onclick="setResultsFilter(\''+c.id+'\')">'+c.label+' <span style="opacity:0.75;font-family:var(--font-mono);font-size:10px">'+c.count+'</span></button>';
   });
   html += '</div><div class="filters"><div class="platform-toggle">';
   enabledPlatforms().forEach(function(p){
@@ -1817,10 +2439,10 @@ function renderResults() {
 function cardDisplayDate(p) {
   // Scheduled date is more relevant than "last edited" once a post is Ready. Published posts keep showing when they
   // went out. Drafts have no scheduled date yet, so last-edited remains the only honest option.
-  if(p.status==="published"&&p.published_at) return {date:p.published_at,style:"background:#6B728018;color:#6B7280;margin-left:auto"};
+  if(p.status==="published"&&p.published_at) return {date:p.published_at,style:"background:#9AA3B222;color:#9AA3B2;margin-left:auto"};
   if(p.status==="ready"&&p.suggested_date){
-    if(isOverdue(p)) return {date:p.suggested_date,style:"background:#7F1D1D18;color:#7F1D1D;margin-left:auto"};
-    return {date:p.suggested_date,style:"background:#10B98118;color:#10B981;margin-left:auto"};
+    if(isOverdue(p)) return {date:p.suggested_date,style:"background:#FF8A7A22;color:#FF8A7A;margin-left:auto"};
+    return {date:p.suggested_date,style:"background:#8FD0A522;color:#8FD0A5;margin-left:auto"};
   }
   return {date:p.updated_at,style:null};
 }
@@ -1853,7 +2475,7 @@ function renderLibrary() {
     + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" oninput="const _p=this.selectionStart;state.search=this.value;renderMain();const _e=document.getElementById(\'lib-search-input\');if(_e){_e.focus();_e.setSelectionRange(_p,_p);}">';
   PILLARS.forEach(function(p){
     const active=state.filterPillar===p.id;
-    html += '<button class="pillar-dot-chip '+(active?"active":"")+'" style="'+(active?"background:"+p.color:"")+'" onclick="state.filterPillar=state.filterPillar===\''+p.id+'\'?null:\''+p.id+'\';renderMain()"><span class="dot" style="background:'+(active?"white":p.color)+'"></span>'+safe(p.short)+'</button>';
+    html += '<button class="pillar-dot-chip '+(active?"active":"")+'" style="'+(active?"background:"+lift(p.color):"")+'" onclick="state.filterPillar=state.filterPillar===\''+p.id+'\'?null:\''+p.id+'\';renderMain()"><span class="dot" style="background:'+(active?"#140E0A":lift(p.color))+'"></span>'+safe(p.short)+'</button>';
   });
   html += '<div class="platform-toggle">';
   enabledPlatforms().forEach(function(p){
@@ -1865,14 +2487,14 @@ function renderLibrary() {
   // Status filter: Unposted (default, everything except published), then each status, then All last.
   const sf=state.statusFilter;
   html += '<div class="filters">';
-  html += '<button class="status-filter-chip" style="'+(sf==="unposted"?"border-color:var(--accent);background:var(--accent);color:white":"")+'" onclick="setStatusFilter(\'unposted\')">Unposted</button>';
+  html += '<button class="status-filter-chip" style="'+(sf==="unposted"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" onclick="setStatusFilter(\'unposted\')">Unposted</button>';
   STATUSES.forEach(function(s){
     const active=sf===s.id;
-    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+s.color+";background:"+s.color+";color:white":"border-color:"+s.color+"44;color:"+s.color)+'" onclick="setStatusFilter(\''+s.id+'\')">'
+    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+s.color+";background:"+s.color+";color:#140E0A":"border-color:"+s.color+"44;color:"+s.color)+'" onclick="setStatusFilter(\''+s.id+'\')">'
       + (active?'':'<span class="dot" style="background:'+s.color+'"></span>')
       + s.label+'</button>';
   });
-  html += '<button class="status-filter-chip" style="'+(sf==="all"?"border-color:var(--accent);background:var(--accent);color:white":"")+'" onclick="setStatusFilter(\'all\')">All</button>';
+  html += '<button class="status-filter-chip" style="'+(sf==="all"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" onclick="setStatusFilter(\'all\')">All</button>';
   html += '</div>';
   if(filtered.length===0){
     html += '<div class="empty"><div class="empty-title">'+(realPostCount===0?"Library is empty":"No posts match")+'</div><div class="empty-sub">'+(realPostCount===0?"Add your first post.":"Try adjusting your filters.")+'</div>'+(realPostCount===0?'<button class="btn btn-primary" style="margin-top:8px" onclick="createNewPost()">+ New Post</button>':"")+'</div>';
@@ -1881,7 +2503,7 @@ function renderLibrary() {
       const pl=getPillar(p.pillar);
       const dd=cardDisplayDate(p);
       const embargoed=parseBool(p.embargoed);
-      return '<div class="post-card'+(embargoed?" post-card-embargoed":"")+'" onclick="navigate(\'editor\',\''+p.id+'\')"><div class="post-card-pillar-bar" style="background:'+(pl?pl.color:"var(--border)")+'"></div><div class="post-card-title">'+(safe(p.title)||'<em style="color:var(--text3);font-weight:400">Untitled post</em>')+'</div>'
+      return '<div class="post-card'+(embargoed?" post-card-embargoed":"")+'" onclick="navigate(\'editor\',\''+p.id+'\')"><div class="post-card-pillar-bar" style="background:'+(pl?lift(pl.color):"var(--border)")+'"></div><div class="post-card-title">'+(safe(p.title)||'<em style="color:var(--text3);font-weight:400">Untitled post</em>')+'</div>'
         + (p.body?'<div class="post-card-body">'+safe(p.body)+'</div>':"")
         + '<div class="post-card-meta">'+pillarTag(p.pillar)+statusTag(p.status)+platformBadge(p.platform,16)+photoBriefTag(p)+embargoTag(p)+(isOverdue(p)?overdueBadge():"")
         + (dd.style?'<span class="tag" style="'+dd.style+'">'+formatDate(dd.date)+'</span>':'<span class="post-card-date">'+formatDate(dd.date)+'</span>')
@@ -1945,9 +2567,9 @@ function calShiftWeek(delta) {
 }
 // Colour state per card: published = green. Past-dated + still Ready = missed (dark red). Otherwise platform colour.
 function calCardColor(post) {
-  if(post.status==="published") return {bg:"#10B98122",fg:"#0D7A57",border:"#10B98155"};
+  if(post.status==="published") return {bg:"#8FD0A526",fg:"#8FD0A5",border:"#8FD0A566"};
   const isPast = post.suggested_date && new Date(post.suggested_date).getTime() < new Date().setHours(0,0,0,0);
-  if(isPast && post.status==="ready") return {bg:"#7F1D1D22",fg:"#7F1D1D",border:"#7F1D1D66"};
+  if(isPast && post.status==="ready") return {bg:"#FF8A7A26",fg:"#FF8A7A",border:"#FF8A7A66"};
   const c=trackColor(getCadenceTrack(post));
   return {bg:c+"18",fg:c,border:null};
 }
@@ -2188,7 +2810,7 @@ function handleSuggestedDateChange(postId,dateStr) {
 function renderStatusChips() {
   return STATUSES.map(function(s){
     const active=editorState.status===s.id;
-    return '<button type="button" class="status-chip" data-status="'+s.id+'" aria-pressed="'+active+'" style="'+(active?"background:"+s.color+";border-color:"+s.color+";color:white":"color:"+s.color)+'" onclick="handleStatusChip(\''+s.id+'\')"><span style="width:7px;height:7px;border-radius:50%;background:'+(active?"white":s.color)+';flex-shrink:0"></span>'+s.label+'</button>';
+    return '<button type="button" class="status-chip" data-status="'+s.id+'" aria-pressed="'+active+'" style="'+(active?"background:"+s.color+";border-color:"+s.color+";color:#140E0A":"color:"+s.color)+'" onclick="handleStatusChip(\''+s.id+'\')"><span style="width:7px;height:7px;border-radius:50%;background:'+(active?"white":s.color)+';flex-shrink:0"></span>'+s.label+'</button>';
   }).join("");
 }
 // Words only. LinkedIn gets a colour guide (yellow well under, plain just under, green in range, red and bold over).
@@ -2205,7 +2827,7 @@ function wordCountHTML() {
   else if(words<100){ style="color:#C28A00;font-weight:600"; note=" · too short"; }
   else if(words<lo){ style=""; note=" · almost there"; }
   else if(words<=hi){ style="color:#0D9E6E;font-weight:600"; note=" · good length"; }
-  else { style="color:#DC2626;font-weight:700"; note=" · too long"; }
+  else { style="color:#FF8A7A;font-weight:700"; note=" · too long"; }
   return '<span'+(style?' style="'+style+'"':'')+'>'+label+note+'</span>'+range;
 }
 function updateWordCount() {
@@ -2274,10 +2896,10 @@ function renderEditor(post) {
     + brandHTML("eb-brand")+indicatorHTML("ai-mobile")
     + '<button class="btn btn-ghost btn-sm" id="editor-back-btn" onclick="goBackFromEditor(\''+post.id+'\')">← Back</button>'
     + '<div class="eb-title" style="flex:1;display:flex;align-items:center;gap:10px;min-width:0">'
-    + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+pl.color+';flex-shrink:0"></div>':"")
+    + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+lift(pl.color)+';flex-shrink:0"></div>':"")
     + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
-    + '<button class="btn btn-danger btn-sm eb-delete" onclick="deletePost(\''+post.id+'\')">Delete</button></div>'
+    + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" onclick="deletePost(\''+post.id+'\')">Delete</button></div>'
     + '<div class="editor-wrap"><div class="editor-form">'
     + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300" value="'+safe(e.title)+'" '+(e.title?"":"autofocus ")+'oninput="editorState.title=this.value;scheduleAutosave(\''+post.id+'\');const d=document.getElementById(\'editor-title-display\');if(d)d.textContent=this.value||\'Untitled post\'" placeholder="What\'s the core idea in a line?"></div>'
     + '<div class="form-row">'
@@ -2466,32 +3088,29 @@ function userInitials(name) {
 // Sidebar layout, following BOARD: brand block, split line, New Post, grouped nav with section labels,
 // then Release notes, Feedback, the signed-in person (tap to sign out), version and credit at the bottom.
 function renderSidebar() {
-  const counts=PILLARS.reduce(function(acc,p){acc[p.id]=state.posts.filter(function(x){return x.pillar===p.id&&!isSystemRow(x);}).length;return acc;},{});
   const pr=auth.profile||{};
   const fullName=pr.display_name||auth.username||"Signed in";
-  let html = '<div class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">'+starMark()+'ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
-    + '<div class="sidebar-new"><button class="btn btn-primary" onclick="createNewPost()">'+navIcon("plus")+'New Post<span class="btn-key">N</span></button></div>'
+  let html = '<div class="sidebar">'+sidebarSceneHTML()+'<div class="sidebar-body">'
+    + '<div class="sidebar-logo" data-tour="logo"><div class="sidebar-logo-name">'+starMark()+'ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
+    + '<div class="sidebar-new"><button class="btn btn-primary" data-tour="new" onclick="createNewPost()">'+navIcon("plus")+'New Post</button></div>'
     + '<nav class="sidebar-nav"><div class="sidebar-section-label">Views</div>';
   function navItem(item) {
     const active=state.view===item.id||(item.id==="overview"&&state.view==="results");
-    return '<button class="nav-item '+(active?"active":"")+'" onclick="navigate(\''+item.id+'\')">'+navIcon(item.id)+item.label+'<span class="nav-key">'+item.key+'</span></button>';
+    return '<button class="nav-item '+(active?"active":"")+'" data-tour="'+item.id+'" onclick="navigate(\''+item.id+'\')">'+navIcon(item.id)+item.label+'</button>';
   }
-  [{id:"overview",label:"Overview",key:"1"},{id:"library",label:"Post Library",key:"2"},{id:"calendar",label:"Calendar",key:"3"}].forEach(function(item){ html += navItem(item); });
-  html += '<div class="sidebar-section-label" style="margin-top:8px">Pillars</div>';
-  PILLARS.forEach(function(p){
-    html += '<button class="nav-item" onclick="state.filterPillar=\''+p.id+'\';navigate(\'library\')"><span class="nav-dot-wrap"><span class="nav-dot" style="background:'+p.color+'"></span></span>'+safe(p.short)+'<span class="nav-count">'+(counts[p.id]||0)+'</span></button>';
-  });
+  [{id:"overview",label:"Overview"},{id:"library",label:"Post Library"},{id:"calendar",label:"Calendar"}].forEach(function(item){ html += navItem(item); });
   html += '<div class="sidebar-section-label" style="margin-top:8px">'+(isAdminUser()?"Admin":"Account")+'</div>';
-  html += navItem({id:"settings",label:"Settings",key:"4"});
-  html += '</nav><div class="sidebar-footer">'
+  html += navItem({id:"settings",label:"Settings"});
+  html += '</nav><div class="sb-panel">'
+    + '<button class="nav-item tour" data-tour="tour" onclick="startTour()">'+navIcon("spark")+'Astronaut onboarding<span class="nav-new">NEW</span></button>'
     + '<button class="nav-item" onclick="openReleaseNotes()">'+navIcon("notes")+'Release notes</button>'
     + '<button class="nav-item" onclick="openFeedback()">'+navIcon("feedback")+'Feedback</button>'
     + '<button class="user-block" onclick="signOut()" title="Sign out" aria-label="Sign out '+safe(fullName)+'">'
     + '<span class="user-avatar">'+safe(userInitials(fullName))+'</span>'
-    + '<span class="user-text"><span class="user-name">'+safe(fullName)+'</span><span class="user-sub">Sign out</span></span>'
+    + '<span class="user-text"><span class="user-name">'+safe(fullName)+'</span><span class="user-sub"><span class="ej-long">INITIATE EJECT SEQUENCE</span><span class="ej-short">EJECT</span></span></span>'
     + navIcon("logout")+'</button>'
-    + '<div class="sidebar-meta"><div class="sidebar-version">'+safe(APP_VERSION.toUpperCase())+'</div><div class="sidebar-love">Built with love by Mr Flollop 🧡</div></div>'
-    + '</div></div>';
+    + '<div class="sidebar-meta"><div class="sidebar-version"><span>'+safe(APP_VERSION.toUpperCase())+' · BUILT WITH LOVE BY MR FLOLLOP 🧡</span></div></div>'
+    + '</div></div></div>';
   return html;
 }
 // Mobile-only. One floating button, tap to fan out every destination as labelled bubbles.
@@ -2544,14 +3163,10 @@ function renderSpeedDial() {
   html += '</div>';
   return html;
 }
-function renderSheetBar() {
-  const dotClass=state.sheetStatus==="connected"?"connected":state.sheetStatus==="loading"?"loading":"error";
-  const msg=sheetBarText();
-  return '<div class="sheet-bar"><div class="sheet-dot '+dotClass+'"></div><span>Arcturus Hub</span><span style="color:var(--border2)">·</span><span id="sheet-bar-msg" style="color:var(--text2)">'+safe(msg)+'</span><button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:10px;padding:3px 8px" onclick="loadFromSheet()">↻ Refresh</button></div>';
-}
 // Shared topbar for the non-editor views. On mobile the wordmark is followed by a small save-status dot.
 function topbarHTML(title,right) {
-  return '<div class="topbar"><span class="topbar-title">'+brandHTML()+indicatorHTML("ai-mobile ai-dot-only")+title+'</span>'+(right||"")+'</div>';
+  const v=VIEW_HUD[state.view]||VIEW_HUD.overview;
+  return '<div class="topbar"><span class="topbar-title">'+brandHTML()+indicatorHTML("ai-mobile ai-dot-only")+'<span class="tb-label">'+safe(String(title).toUpperCase())+'</span></span>'+(right||"")+hudHTML(v)+'</div>';
 }
 function renderMain() {
   try { renderMainInner(); } catch(e) { showCrash(e); }
@@ -2585,13 +3200,13 @@ function renderMainInner() {
       html='<div class="empty"><div class="empty-title">Post not found</div></div>';
     }
   }else if(state.view==="library"){
-    html=topbarHTML("Post Library")+open+renderLibrary()+'</div>';
+    html=topbarHTML("Post Library")+open+withHead(renderLibrary(),"Post library",librarySub())+'</div>';
   }else if(state.view==="calendar"){
-    html=topbarHTML("Calendar")+open+renderCalendar()+'</div>';
+    html=topbarHTML("Calendar")+open+withHead(renderCalendar(),"Calendar",calendarSub())+'</div>';
   }else if(state.view==="settings"){
-    html=topbarHTML("Settings")+open+renderSettings()+'</div>';
+    html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms, pillars and tracking.")+'</div>';
   }else if(state.view==="results"){
-    html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" onclick="navigate(\'overview\')">← Overview</button>')+open+renderResults()+'</div>';
+    html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" onclick="navigate(\'overview\')">← Overview</button>')+open+withHead(renderResults(),"All results","Every published post, with its numbers and verdict.")+'</div>';
   }else{
     html=topbarHTML("Overview")+open+renderOverview()+'</div>';
   }
@@ -2620,13 +3235,14 @@ function render() {
 }
 function renderInner() {
   const app=document.getElementById("app");
-  if(!auth.session){ lastViewKey=""; heldScroll=null; renderLogin(); renderWelcomeRoot(); renderOverlays(); return; }
+  if(!auth.session){ if(tour.on) endTour(false); lastViewKey=""; heldScroll=null; renderLogin(); renderWelcomeRoot(); renderOverlays(); return; }
   heldScroll=grabScroll();     // the page is about to be rebuilt, so note where it was scrolled to
-  app.innerHTML=renderSidebar()+'<div id="main-area" class="main"></div>'+renderSpeedDial()
+  app.innerHTML=appSpaceHTML()+renderSidebar()+'<div id="main-area" class="main"></div>'+renderSpeedDial()
     +(state.showUrlModal?renderUrlModal():"");
   renderMain();
   renderWelcomeRoot();
   renderOverlays();
+  if(state.pendingIntro && !state.loading && !tour.on && !tour.queued){ tour.queued=true; setTimeout(function(){ if(state.pendingIntro && auth.session) startIntro(); else tour.queued=false; },600); }
 }
 // ── SIGN-IN SCREEN (v9: a glass card in the middle of the sky) ────
 function renderLogin() {
@@ -2641,13 +3257,13 @@ function renderLogin() {
     + '<div class="lg-scroll"><main class="lg-card">'
     + '<div class="lg-brand">'+starMark()+'<h1 class="lg-word">ARCTURUS</h1><p class="lg-tag">Make socials <span>easier</span> to track.</p></div>'
     + '<form class="lg-form" onsubmit="event.preventDefault();doLogin(event);return false">'
-    + '<div class="lg-field"><label for="login-user">USERNAME</label><input class="lg-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
+    + '<div class="lg-field"><label for="login-user">LAUNCH SEQUENCE ID</label><input class="lg-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
     + '<div class="lg-field"><label for="login-pass">PASSCODE</label><input class="lg-input" id="login-pass" name="password" type="password" autocomplete="current-password"></div>'
     + '<label class="lg-remember"><input type="checkbox" id="login-remember" checked> Remember me on this device</label>'
     + '<div class="login-msg'+(isErr?' error':'')+'" id="login-msg" role="status">'+safe(msg)+'</div>'
     + '<button class="lg-btn" id="login-btn" type="submit">Sign in</button>'
     + '</form>'
-    + '<div class="lg-love">Built with love by Mr Flollop for the Sunday Treat team 🧡</div>'
+    + '<div class="lg-love">Built with love by Mr Flollop 🧡 for the Sunday Treat team.</div>'
     + '</main></div></div>';
   setTimeout(function(){
     const el = document.getElementById(last ? "login-pass" : "login-user");
@@ -2672,6 +3288,7 @@ async function doLogin(ev) {
 }
 async function doLoginInner(ev) {
   if (ev && ev.preventDefault) ev.preventDefault();
+  unlockAudio();
   const u = document.getElementById("login-user").value.trim().toLowerCase();
   const pw = document.getElementById("login-pass").value;
   const remember = document.getElementById("login-remember").checked;
@@ -2734,6 +3351,7 @@ function getPendingReleaseNotes() {
 // Called once a person is signed in. Brand new people get the Welcome screen instead of What's New.
 function afterSignIn() {
   state.whatsNewManual=false;
+  state.pendingIntro = lsGet(INTRO_KEY_PREFIX+auth.username)!=="1";
   if(state.showWelcome){ lsSet(LAST_SEEN_KEY,APP_VERSION); state.showWhatsNew=false; }
   else if(getPendingReleaseNotes().length>0){ state.showWhatsNew=true; }
   else { lsSet(LAST_SEEN_KEY,APP_VERSION); }
@@ -2796,19 +3414,21 @@ function feedbackModalHTML() {
 function whatsNewHTML() {
   const sorted=CHANGELOG.slice().sort(function(a,b){ return cmpVersion(b.version,a.version); });
   const releases=sorted.filter(function(r){ return cmpVersion(r.version,APP_VERSION)<=0; }).slice(0,3);   // always the last three releases
-  let h='<div class="modal-overlay" style="z-index:300" onclick="if(event.target===this)dismissWhatsNew()"><div class="modal whatsnew" role="dialog" aria-modal="true" aria-labelledby="wn-h">'
-    + '<div class="whatsnew-eyebrow" id="wn-h">'+(state.whatsNewManual?'Recent releases':'New in version')+'</div>';
+  const latest=releases[0];
+  const parts=String(latest.version).replace(/^v/i,"").split(".");
+  const big=parts.length>1 ? safe(parts.slice(0,-1).join("."))+'<span>.'+safe(parts[parts.length-1])+'</span>' : safe(parts[0]);
+  let h='<div class="wn" role="dialog" aria-modal="true" aria-labelledby="wn-h">'+spaceSceneHTML(true)
+    + '<div class="wn-in"><div class="wn-top"><div class="wn-brand">'+starMark()+'<span id="wn-h">WHAT\'S NEW IN ARCTURUS</span></div><div class="wn-date">'+safe(String(latest.date).toUpperCase())+'</div></div>'
+    + '<div class="wn-hero"><div class="wn-ver">'+big+'</div><div class="wn-what">What\'s new</div></div>'
+    + '<div class="wn-list">';
   releases.forEach(function(r,i){
-    h += '<div class="whatsnew-release'+(i>0?" older":"")+'">'
-      + '<div class="whatsnew-version">'+safe(r.version)+'</div>'
-      + '<div class="whatsnew-date">'+safe(r.date)+'</div>'
-      + '<ul class="whatsnew-list">';
+    if(i>0) h += '<div class="wn-rel"><b>'+safe(r.version)+'</b><span>'+safe(String(r.date).toUpperCase())+'</span></div>';
     r.items.forEach(function(item){
-      h += '<li><span class="wn-ico">'+navIcon(item.i)+'</span><span class="wn-txt"><strong>'+safe(item.t)+'</strong> '+safe(item.d)+'</span></li>';
+      h += '<div class="wn-item'+(i>0?' old':'')+'"><span class="ic">'+navIcon(item.i)+'</span><div><b>'+safe(item.t)+'</b><p>'+safe(item.d)+'</p></div></div>';
     });
-    h += '</ul></div>';
   });
-  h += '<div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn btn-primary" onclick="dismissWhatsNew()">'+(state.whatsNewManual?'Close':'Let\'s go')+'</button></div>'
+  h += '</div><div class="wn-foot"><span class="hint">ALL RELEASE NOTES LIVE UNDER RELEASE NOTES IN THE SIDEBAR</span>'
+    + '<div class="wn-btns"><button type="button" onclick="dismissWhatsNew()">Close</button><button type="button" class="go" onclick="startTour()">Show me around</button></div></div>'
     + '</div></div>';
   return h;
 }
@@ -2826,9 +3446,9 @@ function renderOverlays() {
   const root=document.getElementById("overlay-root");
   if(!root) return;
   const showFb=!!(state.showFeedbackModal && auth.session);
-  const showWn=!!(state.showWhatsNew && auth.session);
+  const showWn=!!(state.showWhatsNew && auth.session && !state.pendingIntro && !tour.on);
   const showPn=!!(state.postNow && state.postNow.ask && auth.session && !state.loading);
-  const sig=[showFb?1:0,state.feedbackSending?1:0,state.feedbackSent?1:0,state.feedbackError,showWn?(state.whatsNewManual?2:1):0,state.updateAvailable||"",showPn?state.postNow.id:"",state.postNowError].join("|");
+  const sig=[tour.on?1:0,state.pendingIntro?1:0,showFb?1:0,state.feedbackSending?1:0,state.feedbackSent?1:0,state.feedbackError,showWn?(state.whatsNewManual?2:1):0,state.updateAvailable||"",showPn?state.postNow.id:"",state.postNowError].join("|");
   if(sig===overlaySig) return;
   overlaySig=sig;
   let html="";
@@ -2880,10 +3500,11 @@ function closeWelcome() {
   renderWelcomeRoot();
 }
 function renderWelcomeRoot() {
-  if (state.showWelcome === welcomeShown) return;
-  welcomeShown = state.showWelcome;
+  const want = !!(state.showWelcome && !state.pendingIntro && !tour.on);
+  if (want === welcomeShown) return;
+  welcomeShown = want;
   const root = document.getElementById("welcome-root");
-  if (root) root.innerHTML = state.showWelcome ? welcomeHTML() : "";
+  if (root) root.innerHTML = want ? welcomeHTML() : "";
 }
 function welcomeHTML() {
   const name = auth.profile && auth.profile.display_name ? auth.profile.display_name : "";
@@ -3096,9 +3717,9 @@ function peopleInnerHTML() {
     adminState.users.forEach(function(u){
       const uq = idq(u.username);
       const busy = !!adminState.busy;
-      const status = u.active ? '<span class="tag" style="background:#10B98118;color:#10B981">Active</span>' : '<span class="tag" style="background:#DC262618;color:#DC2626">Off</span>';
-      const role = u.is_admin ? '<span class="tag" style="background:#C25B3F18;color:#C25B3F">Admin</span>' : '';
-      const noPass = u.has_passcode ? '' : '<span class="tag" style="background:#F59E0B18;color:#B45309">No passcode yet</span>';
+      const status = u.active ? '<span class="tag" style="background:#8FD0A522;color:#8FD0A5">Active</span>' : '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A">Off</span>';
+      const role = u.is_admin ? '<span class="tag" style="background:#FF8A3D22;color:#FF8A3D">Admin</span>' : '';
+      const noPass = u.has_passcode ? '' : '<span class="tag" style="background:#F5C26B22;color:#F5C26B">No passcode yet</span>';
       h += '<div class="people-row"><div><div class="people-name">'+safe(u.display_name)+status+role+noPass+'</div>'
         + '<div class="people-sub">'+safe(u.username)+(u.tab?' · '+safe(u.tab):'')+'</div></div>'
         + '<div class="people-actions">'
@@ -3227,7 +3848,7 @@ function renderSettings() {
   }
   html += trackingCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
-    + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b><br>Shortcuts: 1 Overview, 2 Library, 3 Calendar, 4 Settings, N new post.</div>'
+    + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b></div>'
     + '<div class="set-actions"><button class="btn btn-ghost" onclick="openReleaseNotes()">📝 Release notes</button><button class="btn btn-ghost" onclick="openFeedback()">💬 Send feedback</button></div></div></div></div>';
   html += '</div></div>';
   return html;
@@ -3237,6 +3858,7 @@ function renderSettings() {
 // 1/2/3/4 jump to Overview/Library/Calendar/Settings, N starts a new post. Ignored while typing in any field, or while
 // a modal is open, so it never fires mid-sentence.
 document.addEventListener("keydown", function(e) {
+  if (tour.on) return;
   if (e.key === "Escape" && state.showWelcome) { closeWelcome(); return; }
   if (e.key === "Escape" && state.showWhatsNew) { dismissWhatsNew(); return; }
   if (e.key === "Escape" && state.showFeedbackModal) { closeFeedback(); return; }
@@ -3265,6 +3887,238 @@ window.addEventListener("resize", function(){
     if(state.view==="calendar") renderMain();
   },150);
 });
+// ── v9.1: "INTRODUCING ARCTURUS 9" AND ASTRONAUT ONBOARDING ──────
+const INTRO_KEY_PREFIX = "arcturus_intro_9_";
+let tour = {on:false, phase:"", step:0, max:-1, ready:false, queued:false, timer:null};
+let arcAudio = null;
+// Browsers only let sound play after a tap or click, so this is also called when someone presses Sign in.
+function unlockAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!arcAudio) arcAudio = new AC();
+    if (arcAudio.state === "suspended") arcAudio.resume();
+  } catch (e) {}
+}
+document.addEventListener("pointerdown", unlockAudio, {once:true, passive:true});
+// One long score: strings swell in from nothing, crest on the ARCTURUS flash, then open out and ring away.
+function sting() {
+  try {
+    unlockAudio();
+    const ctx = arcAudio;
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.1;
+    const out = ctx.createGain(); out.gain.value = 0.8;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    out.connect(comp); comp.connect(ctx.destination);
+    const len = Math.floor(ctx.sampleRate * 6);
+    const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 2.4); }
+    const rev = ctx.createConvolver(); rev.buffer = ir;
+    const wet = ctx.createGain(); wet.gain.value = 0.7; const dry = ctx.createGain(); dry.gain.value = 0.55;
+    const bus = ctx.createGain(); bus.connect(dry); dry.connect(out); bus.connect(rev); rev.connect(wet); wet.connect(out);
+    // a bowed string: three detuned saws, slow attack, filter that opens as it swells, gentle vibrato
+    const bow = (freq, start, attack, hold, release, level, bright) => {
+      const end = start + attack + hold + release;
+      const g = ctx.createGain(); const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+      g.gain.setValueAtTime(0.0001, t0 + start);
+      g.gain.exponentialRampToValueAtTime(level, t0 + start + attack);
+      g.gain.setValueAtTime(level, t0 + start + attack + hold);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + end);
+      lp.frequency.setValueAtTime(260, t0 + start);
+      lp.frequency.exponentialRampToValueAtTime(bright, t0 + start + attack);
+      lp.frequency.exponentialRampToValueAtTime(320, t0 + end);
+      const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+      lfo.frequency.value = 4.6 + Math.random() * 1.2; lg.gain.value = freq * 0.0035; lfo.connect(lg);
+      [-8, 0, 8].forEach((cents) => {
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = cents + (Math.random() * 4 - 2);
+        lg.connect(o.frequency); o.connect(lp); o.start(t0 + start); o.stop(t0 + end + 0.2);
+      });
+      lfo.start(t0 + start); lfo.stop(t0 + end + 0.2);
+      lp.connect(g); g.connect(bus);
+    };
+    // deep drone under everything
+    [36.71, 73.42].forEach((f, k) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5 / (k + 1), t0 + 2.2); g.gain.setValueAtTime(0.5 / (k + 1), t0 + 5); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 11);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 11.2);
+    });
+    // chord one: Dm9, entering voice by voice and cresting at the ARCTURUS flash (2.0s)
+    [[73.42, 0], [110, 0.25], [146.83, 0.5], [174.61, 0.75], [220, 1.0], [261.63, 1.2]].forEach((v) => bow(v[0], v[1], 2.0 - v[1], 1.2, 3.2, 0.2, 2600));
+    [[293.66, 1.0], [349.23, 1.3], [440, 1.6], [587.33, 1.8]].forEach((v) => bow(v[0], v[1], 2.1 - v[1] + 0.2, 1.0, 3.4, 0.11, 4200));
+    // chord two: Bb add9, a long pull that opens the sky as the 9 lands
+    [[116.54, 3.4], [174.61, 3.7], [293.66, 4.0], [392, 4.3], [523.25, 4.6]].forEach((v) => bow(v[0], v[1], 2.6, 1.6, 3.6, 0.16, 3000));
+    // resolution: open fifths that hang and ring away
+    [[73.42, 6.4], [110, 6.6], [164.81, 6.9], [220, 7.2], [329.63, 7.5]].forEach((v) => bow(v[0], v[1], 2.4, 1.2, 3.8, 0.15, 2400));
+    // the riser: filtered air building into the flash
+    const nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate); const nd = nb.getChannelData(0);
+    for (let k = 0; k < nd.length; k++) nd[k] = Math.random() * 2 - 1;
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(240, t0); bp.frequency.exponentialRampToValueAtTime(5200, t0 + 2.0);
+    const ng = ctx.createGain(); ng.gain.setValueAtTime(0.0001, t0); ng.gain.exponentialRampToValueAtTime(0.22, t0 + 1.95); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.5);
+    ns.connect(bp); bp.connect(ng); ng.connect(bus); ns.start(t0); ns.stop(t0 + 2.6);
+    // one soft hit under the flash, and two bell tones for the 9
+    const boom = ctx.createOscillator(); const bg = ctx.createGain();
+    boom.type = 'sine'; boom.frequency.setValueAtTime(82, t0 + 2.0); boom.frequency.exponentialRampToValueAtTime(34, t0 + 4.2);
+    bg.gain.setValueAtTime(0.0001, t0 + 1.98); bg.gain.exponentialRampToValueAtTime(0.7, t0 + 2.06); bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 4.4);
+    boom.connect(bg); bg.connect(out); boom.start(t0 + 1.98); boom.stop(t0 + 4.5);
+    [[1174.66, 2.0], [1760, 2.9]].forEach((v) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = v[0];
+      g.gain.setValueAtTime(0.0001, t0 + v[1]); g.gain.exponentialRampToValueAtTime(0.09, t0 + v[1] + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + v[1] + 4);
+      o.connect(g); g.connect(bus); o.start(t0 + v[1]); o.stop(t0 + v[1] + 4.2);
+    });
+  } catch (e) {}
+}
+const TOUR_STEPS = [
+  {center:true, title:"Welcome aboard", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
+   body:"Arcturus is a red giant, the brightest star in the northern sky and a landmark sailors and stargazers have steered by for centuries. It felt like the right name for the place you steer your content from. Here is a new view of everything you post."},
+  {sel:'[data-tour="new"]', title:"Start here: New Post", ra:"14h 18m 22.4s", dec:"+19° 08′ 15″",
+   body:"Mission control for fresh ideas. Capture a thought the moment it strikes, give it a platform and a pillar, and it is logged before it drifts out of range."},
+  {sel:'[data-tour="overview"]', title:"Overview", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
+   body:"Your flight deck. See what is ready for launch, what is still in draft, how your reach is climbing and how long it has been since your last transmission. One glance and you know your bearings."},
+  {sel:'[data-tour="library"]', title:"Post Library", ra:"14h 16m 12.3s", dec:"+19° 14′ 08″",
+   body:"The database of everything you have ever put into orbit. Search by title or text, filter by status, platform or pillar, and pull any post back down to Earth to edit it, reuse it or see how it landed."},
+  {sel:'[data-tour="calendar"]', title:"Calendar", ra:"14h 17m 48.0s", dec:"+19° 05′ 41″",
+   body:"All about scheduling. Drag posts from the Needs a date tray onto a day to plan your launch window, and spot the gaps in your schedule before they turn into dead air."},
+  {sel:'[data-tour="settings"]', title:"Settings", ra:"14h 13m 05.6s", dec:"+19° 22′ 30″",
+   body:"The engine room. Your account, the platforms you post on, your pillars and your tracking. Set it up once and Arcturus keeps its course."},
+  {sel:'[data-tour="hud"]', title:"Where you are in the sky", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
+   body:"These coordinates show where you are in Arcturus, and every view has its own patch of sky. The bar along the bottom is your status signal: green means everything you do is being saved and transmitted safely back to Earth. If it changes colour, check your connection before you carry on."},
+  {sel:'[data-tour="tour"]', title:"Come back any time", ra:"14h 14m 44.8s", dec:"+19° 02′ 19″",
+   body:"Astronaut onboarding replays this walkthrough whenever you want a refresher. Release notes shows what is new in each version, and Feedback sends a message straight back to mission control."}
+];
+function tourRoot() { return document.getElementById("tour-root"); }
+function introHTML() {
+  return '<div class="in"><div class="stars"></div><div class="fx glow"></div><div class="fx warp"></div><div class="fx ring"></div><div class="fx ring two"></div><div class="fx scan"></div>'
+    + '<div class="hud1 tl">SOCIAL CONTENT DATABASE</div><div class="hud1 tr">RA 14h 15m 39.7s  DEC +19° 10′ 57″</div>'
+    + '<div class="hud1 bl">ARCTURUS · 37 LIGHT YEARS · ORANGE GIANT</div><div class="hud1 br"><i></i>SIGNAL LOCKED</div>'
+    + '<div class="mid"><div class="intro-t">INTRODUCING</div>'
+    + '<div class="row"><span class="big t">ARCTURUS</span><span class="big n">9</span></div>'
+    + '<div class="tagline">A new view of everything you post.</div>'
+    + '<button type="button" class="go" onclick="tourBegin()">START ASTRONAUT ONBOARD →</button></div>'
+    + '<div class="flash"></div><div class="flash two"></div></div>';
+}
+function startIntro() {
+  if (tour.on || !auth.session) return;
+  tour.on = true; tour.phase = "intro"; tour.queued = false;
+  const root = tourRoot(); if (!root) return;
+  root.classList.add("on");
+  root.innerHTML = introHTML();
+  renderWelcomeRoot(); renderOverlays();
+  sting();
+}
+// Starts the walkthrough from the sidebar or from What's New (no intro)
+function startTour() {
+  if (tour.on) return;
+  if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; }
+  tour.on = true; tour.phase = "tour";
+  const root = tourRoot(); if (!root) return;
+  root.classList.add("on");
+  renderOverlays();
+  tourBegin();
+}
+function tourBegin() {
+  tour.phase = "tour"; tour.max = -1; tour.ready = false;
+  if (state.view !== "overview") navigate("overview");
+  const root = tourRoot();
+  if (root) root.innerHTML = "";
+  setTimeout(function(){ tourShow(0, false); }, 90);
+}
+function clampN(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function tourShow(i, keep) {
+  const root = tourRoot(); if (!root || !tour.on) return;
+  clearTimeout(tour.timer);
+  tour.step = i;
+  const st = TOUR_STEPS[i], last = TOUR_STEPS.length - 1;
+  const firstView = i > tour.max;
+  if (firstView) tour.max = i;
+  const W = window.innerWidth, H = window.innerHeight;
+  const tipW = Math.min(380, W - 32);
+  const el = st.sel ? document.querySelector(st.sel) : null;
+  const r = el ? el.getBoundingClientRect() : null;
+  const hasT = !!(r && r.width > 2 && r.height > 2);
+  const pad = 6;
+  let h = '<div class="tr-wrap"><div class="tr-grid"></div>' + (keep ? '' : '<div class="tr-sweep"></div>');
+  if (hasT) h += '<div class="tr-spot" style="left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + 2 * pad) + 'px;height:' + (r.height + 2 * pad) + 'px"><i></i><i></i><i></i><i></i></div>';
+  else h += '<div class="tr-dim"></div>';
+  const ringSize = hasT ? Math.max(90, Math.min(220, r.width)) : 280;
+  const rcx = hasT ? r.left + r.width / 2 : W / 2, rcy = hasT ? r.top + r.height / 2 : H / 2;
+  if (!keep) h += '<div class="tr-wring" style="left:' + (rcx - ringSize / 2) + 'px;top:' + (rcy - ringSize / 2) + 'px;width:' + ringSize + 'px;height:' + ringSize + 'px"></div>';
+  const dots = TOUR_STEPS.map(function(_, k){ return '<span class="' + (k === i ? 'on' : '') + '"></span>'; }).join("");
+  const ready = keep ? tour.ready : !firstView;
+  const showFill = !ready && !keep;
+  h += '<div class="tr-tip" id="tr-tip" role="dialog" aria-modal="true" aria-label="Astronaut onboarding">'
+    + '<div class="tr-step">STEP ' + (i + 1) + ' OF ' + TOUR_STEPS.length + '</div>'
+    + '<div class="tr-title">' + safe(st.title) + '</div><div class="tr-body">' + safe(st.body) + '</div>'
+    + '<div class="tr-dots">' + dots + '</div>'
+    + '<div class="tr-btns"><button type="button" class="tr-back" onclick="tourBack()"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
+    + '<span class="tr-nextw"><button type="button" class="tr-next ' + (ready ? 'done' : (showFill ? 'fill' : '')) + '" id="tr-next" onclick="tourNext()"' + (ready ? '' : ' aria-disabled="true"') + '>'
+    + '<span class="tr-fill"></span><span class="tr-lab">' + (i === last ? 'Finish' : 'Next') + '</span></button>'
+    + (ready ? '' : '<span class="tr-lock" id="tr-lock"></span>') + '</span></div></div></div>';
+  root.innerHTML = h;
+  const tip = document.getElementById("tr-tip");
+  const th = tip.offsetHeight;
+  let tx, ty, path = "", tagX = 0, tagY = 0, ex = 0, ey = 0, sx = 0, sy = 0;
+  if (!hasT) { tx = (W - tipW) / 2; ty = Math.max(16, (H - th) / 2 - 10); }
+  else if (r.right + 110 + tipW + 24 <= W && r.left < W * 0.5) {
+    tx = r.right + 110; ty = clampN(r.top + r.height / 2 - th / 2, 16, H - th - 16);
+    sx = r.right + pad; sy = r.top + r.height / 2;
+    ex = tx; ey = clampN(sy, ty + 24, ty + th - 24);
+    const xm = sx + (ex - sx) * 0.45;
+    path = "M" + sx + " " + sy + " H" + xm + " V" + ey + " H" + ex;
+    tagX = Math.max(8, r.left - pad); tagY = Math.max(6, r.top - pad - 28);
+  } else {
+    tx = clampN(r.left + r.width / 2 - tipW / 2, 16, W - tipW - 16);
+    ty = Math.min(r.bottom + 90, H - th - 16);
+    sx = r.left + r.width / 2; sy = r.bottom + pad;
+    ex = clampN(sx, tx + 24, tx + tipW - 24); ey = ty;
+    const ym = sy + Math.max(20, (ey - sy) / 2);
+    path = "M" + sx + " " + sy + " V" + ym + " H" + ex + " V" + ey;
+    tagX = sx + 10; tagY = sy + 4;
+  }
+  tip.style.left = tx + "px"; tip.style.top = ty + "px"; tip.style.width = tipW + "px";
+  const wrap = root.querySelector(".tr-wrap");
+  if (hasT) {
+    wrap.insertAdjacentHTML("beforeend",
+      '<svg class="tr-svg" aria-hidden="true"><path class="tr-line" pathLength="1" d="' + path + '" fill="none" stroke="#FF8A3D" stroke-width="1.5"/>'
+      + '<circle cx="' + sx + '" cy="' + sy + '" r="3.5" fill="#FF8A3D"/><circle class="tr-end" cx="' + ex + '" cy="' + ey + '" r="4.5" fill="#FFD9A8"/></svg>'
+      + '<div class="tr-tag" style="left:' + tagX + 'px;top:' + tagY + 'px">RA ' + safe(st.ra) + '  DEC ' + safe(st.dec) + '</div>');
+  }
+  tip.style.animation = "none"; void tip.offsetWidth; tip.style.animation = "";
+  tip.classList.add("shown");
+  tour.ready = ready;
+  if (!ready) tour.timer = setTimeout(tourUnlock, 3000);
+}
+function tourUnlock() {
+  tour.ready = true;
+  const b = document.getElementById("tr-next");
+  if (b) { b.classList.remove("fill"); b.classList.add("done"); b.removeAttribute("aria-disabled"); }
+  const l = document.getElementById("tr-lock"); if (l && l.parentNode) l.parentNode.removeChild(l);
+}
+function tourNext() {
+  if (!tour.on || !tour.ready) return;
+  if (tour.step >= TOUR_STEPS.length - 1) endTour(true);
+  else tourShow(tour.step + 1, false);
+}
+function tourBack() {
+  if (!tour.on || tour.step <= 0) return;
+  tourShow(tour.step - 1, false);
+}
+function endTour(finished) {
+  clearTimeout(tour.timer);
+  tour.on = false; tour.phase = ""; tour.ready = false; tour.queued = false;
+  const root = tourRoot();
+  if (root) { root.classList.remove("on"); root.innerHTML = ""; }
+  if (finished && auth.username) lsSet(INTRO_KEY_PREFIX + auth.username, "1");
+  state.pendingIntro = false;
+  renderWelcomeRoot();
+  renderOverlays();
+}
+window.addEventListener("resize", function(){
+  if (tour.on && tour.phase === "tour") tourShow(tour.step, true);
+});
+
 // Boot: restore a saved session if there is one, otherwise show the sign-in screen
 (function boot() {
   let saved = loadSession();
