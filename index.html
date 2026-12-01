@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-euVxamyJg0VRBLQRr5ft8StxsKK0FxtaNNVmbQ9I2HY='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -12,7 +14,7 @@
 <title>Arcturus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Cabin:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://use.typekit.net/mqo1tup.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -26,8 +28,8 @@
   --sidebar-w:264px;--header-h:56px;--radius:8px;--bottom-nav-h:60px;
   --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
-  --font-body:'p22-underground','Cabin','Hanken Grotesk',sans-serif;
-  --font-display:'p22-underground','Cabin','Hanken Grotesk',sans-serif;
+  --font-body:'p22-underground','Hanken Grotesk',sans-serif;
+  --font-display:'p22-underground','Hanken Grotesk',sans-serif;
   --font-mono:'JetBrains Mono',monospace;
   --font-logo:'Syncopate',sans-serif;
   --ease:cubic-bezier(0.4,0,0.2,1);
@@ -1006,7 +1008,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.1.1";
+const APP_VERSION = "v9.2.0";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1107,7 +1109,7 @@ function renderSheetBar() {
   const s = signalInfo();
   return '<div class="sheet-bar ' + s.k + '" id="sheet-bar" role="status">' + SIG_ICON
     + '<span class="sg-label">' + safe(s.label) + '</span><span class="sg-text" id="sheet-bar-msg">' + safe(s.text) + '</span>'
-    + '<button class="sg-btn" onclick="loadFromSheet()">↻ Refresh</button></div>';
+    + '<button class="sg-btn" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button></div>';
 }
 function updateSheetBar() {
   const bar = document.getElementById("sheet-bar");
@@ -1135,7 +1137,7 @@ function lastTransmissionHTML() {
   const def = getPlatformDef(last.platform);
   const num = function(f){ const v = fmtNum(last[f]); return v === null ? "-" : v; };
   const excerpt = String(last.body || "").replace(/\s+/g, " ").trim().slice(0, 200);
-  return '<div class="card lt" onclick="navigate(\'editor\',\'' + last.id + '\')">'
+  return '<div class="card lt" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+last.id+'">'
     + '<div class="lt-main">' + orb + '<div><div class="lt-label">LAST TRANSMISSION</div><div class="lt-big">' + big + '</div></div></div>'
     + '<div class="lt-div"></div>'
     + '<div class="lt-post"><div class="lt-meta"><span class="lt-dot" style="background:' + platUI(def.id) + '"></span>' + safe(def.label) + ' · ' + safe(formatDate(last.published_at)) + '</div>'
@@ -1201,11 +1203,11 @@ function reachChartHTML() {
 }
 function upNextHTML() {
   const rows = sortPosts(state.posts.filter(function(p){ return !isSystemRow(p) && p.status === "ready"; })).slice(0, 5);
-  let h = '<div class="ov-h"><b>Up next</b><button class="link-btn" onclick="navigate(\'calendar\')">Calendar →</button></div><div style="margin-top:8px">';
+  let h = '<div class="ov-h"><b>Up next</b><button class="link-btn" data-on-click="call" data-fn="navigate" data-a="calendar">Calendar →</button></div><div style="margin-top:8px">';
   if (!rows.length) return h + '<div class="empty" style="padding:24px 0"><div class="empty-title">Nothing ready to launch</div><div class="empty-sub">Mark a draft as Ready and it lines up here.</div></div></div>';
   rows.forEach(function(p){
     const pl = getPillar(p.pillar);
-    h += '<div class="up-row" onclick="navigate(\'editor\',\'' + p.id + '\')"><span class="nav-dot" style="background:' + (pl ? lift(pl.color) : "#C9BBA6") + '"></span>'
+    h += '<div class="up-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'"><span class="nav-dot" style="background:' + (pl ? lift(pl.color) : "#C9BBA6") + '"></span>'
       + '<span class="t">' + (safe(p.title) || "Untitled post") + '</span>'
       + '<span class="d' + (p.suggested_date ? '' : ' nd') + '">' + (p.suggested_date ? safe(formatDateShort(p.suggested_date)) : "Needs a date") + '</span></div>';
   });
@@ -1316,6 +1318,12 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.0", date:"1 Dec 2026", items:[
+    {i:"spark", t:"Open at light speed.", d:"Your last posts are on screen the moment Arcturus opens, while the freshest copy is fetched from the Hub in the background."},
+    {i:"lock", t:"Shields up.", d:"Arcturus now only talks to the places it needs, and every screen is guarded by a new set of safety checks."},
+    {i:"overview", t:"Lighter on signal.", d:"Update checks and fonts are far smaller, which helps most on a weak phone connection."},
+    {i:"check", t:"Nothing gets lost.", d:"If a post is edited on two devices at once, your version is kept as a copy instead of overwriting the other. Deleted posts are also kept for 30 days."}
+  ]},
   {version:"v9.1.1", date:"1 Dec 2026", items:[
     {i:"spark", t:"Faster on phones and tablets.", d:"Moving between views no longer redraws the whole night sky, so switching screens is much quicker, especially on iPhone."},
     {i:"check", t:"Dropdowns fixed.", d:"Menus like Pillar and Platform show a single arrow again."},
@@ -1477,6 +1485,34 @@ function loadSession() {
 function clearSession() {
   try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
   try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
+  clearPostCache();
+}
+// v9.2: the last posts the Hub sent are kept on this device so Arcturus can open instantly. They live in the same
+// place as the sign-in (this device if "remember me" was on, this tab if not) and are wiped whenever you sign out.
+const CACHE_PREFIX = "arcturus_cache_";
+function cacheStore() { try { return localStorage.getItem(SESSION_KEY) ? localStorage : sessionStorage; } catch(e) { return null; } }
+function savePostCache(data) {
+  const st = cacheStore();
+  if (!st || !auth.username || !data) return;
+  try { st.setItem(CACHE_PREFIX + auth.username, JSON.stringify({v:1, at:Date.now(), posts:data.posts || [], growth:data.growth || [], profile:data.profile || null})); } catch(e) {}
+}
+function readPostCache() {
+  const st = cacheStore();
+  if (!st || !auth.username) return null;
+  try {
+    const c = JSON.parse(st.getItem(CACHE_PREFIX + auth.username) || "null");
+    if (c && c.v === 1 && Array.isArray(c.posts) && Array.isArray(c.growth)) return c;
+  } catch(e) {}
+  return null;
+}
+function clearPostCache() {
+  [function(){ return localStorage; }, function(){ return sessionStorage; }].forEach(function(get){
+    try {
+      const st = get(), dead = [];
+      for (let i = 0; i < st.length; i++) { const k = st.key(i); if (k && k.indexOf(CACHE_PREFIX) === 0) dead.push(k); }
+      dead.forEach(function(k){ st.removeItem(k); });
+    } catch(e) {}
+  });
 }
 function hubConfigured() { return typeof HUB_URL === "string" && HUB_URL.indexOf("https://") === 0; }
 // The hub compares this with the oldest version it will serve and tells an old copy to reload.
@@ -1514,6 +1550,7 @@ async function hubCall(action, payload, noSession) {
   if (!data.ok) {
     const err = new Error(data.error || "Request failed");
     err.code = data.code || "";
+    err.data = data;
     if (data.code === "auth" && !noSession) { err.auth = true; handleSessionEnded("Your session has ended. Please sign in again.", true); }
     if (data.code === "update") { err.update = true; state.updateAvailable = data.min || "latest"; renderOverlays(); }
     throw err;
@@ -1659,7 +1696,7 @@ function toggleEmbargo(postId) {
 }
 function renderEmbargoCheck() {
   const checked=!!editorState.embargoed;
-  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#FF8A7A;background:#FF8A7A14;color:#FF8A7A":"")+'" onclick="toggleEmbargo(\''+editorState._postId+'\')">🔒 Under embargo</button>';
+  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#FF8A7A;background:#FF8A7A14;color:#FF8A7A":"")+'" data-on-click="call" data-fn="toggleEmbargo" data-a="'+editorState._postId+'">🔒 Under embargo</button>';
 }
 let toastTimer;
 function showToast(msg,isError) {
@@ -1839,17 +1876,31 @@ function normalisePost(p) {
   const status = (p.status==="ready"||p.status==="published") ? p.status : "draft";
   return Object.assign({},p,{platform:platform,body:body,post_url:post_url,status:status,photo_brief:p.photo_brief||"",embargoed:parseBool(p.embargoed)});
 }
-async function loadFromSheet(cold) {
-  state.loading=true;state.sheetStatus="loading";state.sheetMessage="Loading…";render();
+// v9.2: when the last posts are already on this device (warm), they are shown straight away and the Hub refreshes them.
+function hydrateFromCache() {
+  const c = readPostCache();
+  if (!c || (!c.posts.length && !c.growth.length)) return false;
+  try {
+    if (c.profile) applyProfile(c.profile);
+    state.posts = c.posts.map(plainPost).filter(function(p){return !isGrowthRow(p);}).map(normalisePost);
+    state.growth = c.growth.map(plainPost);
+    reapplyOutbox(false);
+    return true;
+  } catch(e) { state.posts = []; state.growth = []; return false; }
+}
+async function loadFromSheet(cold, warm) {
+  state.loading=!warm;state.sheetStatus="loading";state.sheetMessage="Loading…";render();
   splashStage(2);
+  if(warm){ splashStage(3); hideSplash(); }
   try {
     const data=await sheetRead();
+    savePostCache(data);
     state.posts=(data.posts||[]).map(plainPost).filter(function(p){return !isGrowthRow(p);}).map(normalisePost);
     state.growth=(data.growth||[]).map(plainPost);
     reapplyOutbox(cold===true);
     if(editorState._postId){
       const open=state.posts.find(function(p){return p.id===editorState._postId;});
-      if(open) initEditor(open); else editorState={};
+      if(open){ if(!autosavePending) initEditor(open); } else editorState={};
     }
     restorePostNow();
     const warn=(data.warnings||[]).filter(Boolean).join(" ");
@@ -1861,7 +1912,7 @@ async function loadFromSheet(cold) {
   } catch(err) {
     if(err.auth||err.update) { state.loading=false; render(); hideSplash(); return; }   // sign-in screen or update prompt is already showing
     state.loading=false;state.sheetStatus="error";state.sheetMessage="Error: "+err.message;render();hideSplash();
-    showToast("Could not load your posts",true);
+    showToast(warm?"Could not refresh. Showing your last saved posts.":"Could not load your posts",true);
   }
 }
 // ── SAVING (v8.2) ─────────────────────────────────────────────────
@@ -1875,10 +1926,17 @@ let outbox = {};          // id -> {changes, create, del, at}
 let inflight = null;      // the one entry being sent right now: {id, entry}
 let pumpPromise = null, retryTimer = null, failCount = 0, saveToastShown = false;
 function outboxKey() { return "arcturus_outbox_" + (auth.username || ""); }
+// v9.2: a short fingerprint of some text (FNV-1a). The Hub makes the same one, so a save can say which text it started from.
+function h32(s){ s=String(s==null?"":s); let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(16); }
+const BASE_FIELDS = ["title","body","photo_brief"];
 function mergeEntry(older, newer) {
   if (newer.del) return {del:true, at:newer.at};
   if (older.del) return older;
-  return {changes:Object.assign({}, older.changes, newer.changes), create:!!(older.create || newer.create), at:newer.at};
+  // The oldest starting point wins: it is what the Hub last gave this device
+  const base = Object.assign({}, newer.base || {}, older.base || {});
+  const m = {changes:Object.assign({}, older.changes, newer.changes), create:!!(older.create || newer.create), at:newer.at};
+  if (Object.keys(base).length) m.base = base;
+  return m;
 }
 // Everything not yet confirmed by the hub: what is waiting plus what is being sent.
 function pendingEntries() {
@@ -1910,8 +1968,9 @@ function noteSaveState() {
   else setAutosaveIndicator("saved");
   updateSheetBar();
 }
-function queueSave(id, changes, isNew) {
+function queueSave(id, changes, isNew, base) {
   const e = {changes:changes, create:!!isNew, at:Date.now()};
+  if (base && Object.keys(base).length) e.base = base;
   outbox[id] = outbox[id] ? mergeEntry(outbox[id], e) : e;
   persistOutbox();
   noteSaveState();
@@ -1951,6 +2010,30 @@ function dropMissingPost(id) {
     state.view = state.editorReturn || "library"; state.editingId = null;
   }
   render();
+}
+// v9.2: the Hub refused a save because the same words were changed somewhere else first. Nothing is lost:
+// this device's version of the post is kept as a new draft copy, and the post itself takes the version already saved.
+function handleConflict(id, entry, data) {
+  const fields = data.fields || {};
+  const names = Object.keys(fields);
+  const post = state.posts.find(function(p){ return p.id===id; });
+  if (!post || !names.length) { persistOutbox(); return; }
+  const copy = blankPost({
+    title:(String(post.title || "Untitled post") + " (copy)").slice(0, 300), body:post.body || "", photo_brief:post.photo_brief || "",
+    pillar:post.pillar, platform:post.platform, suggested_date:post.suggested_date || "", embargoed:parseBool(post.embargoed), status:"draft"
+  });
+  state.posts.unshift(copy);
+  queueSave(copy.id, createFields(copy), true);
+  names.forEach(function(k){ post[k] = fields[k]; });
+  if (data.post) applyServerFields(id, data.post);
+  // Anything else that was in the same save still goes through, now without the check
+  const rest = {};
+  Object.keys(entry.changes || {}).forEach(function(k){ if (names.indexOf(k) === -1) rest[k] = entry.changes[k]; });
+  if (Object.keys(rest).length) queueSave(id, rest, false);
+  persistOutbox();
+  if (state.view==="editor" && editorState._postId===id) { clearTimeout(autosaveTimer); autosavePending=false; initEditor(post); }
+  render();
+  showToast("This post was also edited on another device. Your version is saved as a copy.", true);
 }
 // After posts arrive from the hub, puts back any changes that have not reached it yet.
 // On a cold start, a change that sat unsent for a long time gives way to a newer edit made somewhere else.
@@ -2001,7 +2084,9 @@ async function runPump() {
     try {
       if (entry.del) await hubCall("delete", {id:id});
       else {
-        const data = await hubCall("write", {post:Object.assign({id:id}, entry.changes), create:!!entry.create});
+        const payload = {post:Object.assign({id:id}, entry.changes), create:!!entry.create};
+        if (entry.base && !entry.create) payload.base = entry.base;
+        const data = await hubCall("write", payload);
         if (data.post) applyServerFields(id, data.post);
       }
       inflight = null;
@@ -2010,6 +2095,7 @@ async function runPump() {
     } catch(err) {
       inflight = null;
       if (err.code === "missing") { persistOutbox(); dropMissingPost(id); continue; }
+      if (err.code === "conflict" && entry.base) { handleConflict(id, entry, err.data || {}); continue; }
       // Not saved: put it back, underneath anything newer, and try again shortly
       outbox[id] = outbox[id] ? mergeEntry(entry, outbox[id]) : entry;
       persistOutbox();
@@ -2033,15 +2119,15 @@ function commitEditor(postId) {
     const db = document.getElementById("pub-date-block");
     if (db) db.innerHTML = renderPublishedDateBlock();
   }
-  const changes = {};
+  const changes = {}, base = {};
   EDIT_FIELDS.forEach(function(f){
     const now = f==="embargoed" ? !!editorState.embargoed : (editorState[f]==null ? "" : editorState[f]);
     const was = f==="embargoed" ? parseBool(post.embargoed) : (post[f]==null ? "" : post[f]);
-    if (now !== was) { changes[f] = now; post[f] = now; }
+    if (now !== was) { changes[f] = now; if (BASE_FIELDS.indexOf(f) !== -1) base[f] = h32(was); post[f] = now; }
   });
   if (!Object.keys(changes).length) return false;
   post.updated_at = new Date().toISOString();
-  queueSave(postId, changes, false);
+  queueSave(postId, changes, false, base);
   return true;
 }
 const AUTOSAVE_TEXT = {saving:"Transmitting…",saved:"Received",error:"Re-linking",pending:"On board"};
@@ -2056,7 +2142,7 @@ function indicatorHTML(extraClass) {
 }
 function sheetBarText() { return signalInfo().text; }
 function deletePost(id) {
-  if(!confirm("Delete this post? This can't be undone."))return;
+  if(!confirm("Delete this post? It is kept for 30 days in case you need it back."))return;
   clearTimeout(autosaveTimer);autosavePending=false;editorState={};
   state.posts=state.posts.filter(function(p){return p.id!==id;});
   if(state.postNow&&state.postNow.id===id) clearPostNow();
@@ -2357,7 +2443,7 @@ function renderOverview() {
     html += renderEngagementCard(def.id);
   });
   const posted=publishedPosts();
-  html += '<div class="card"><div class="card-header"><span class="card-title">Recently Posted</span><button class="btn btn-ghost btn-sm" onclick="navigate(\'results\')">View all →</button></div><div class="card-body">';
+  html += '<div class="card"><div class="card-header"><span class="card-title">Recently Posted</span><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="navigate" data-a="results">View all →</button></div><div class="card-body">';
   if(posted.length===0){
     html += '<div class="empty" style="padding:24px 0"><div class="empty-title">Nothing published yet</div></div>';
   } else {
@@ -2366,7 +2452,7 @@ function renderOverview() {
       html += '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">'
         + '<span style="font-size:10px;color:var(--text3);font-family:var(--font-mono);flex-shrink:0">'+formatDate(p.published_at)+'</span>'
         + '<span class="tag" style="background:'+trackColor(trackKey)+'22;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
-        + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" onclick="navigate(\'editor\',\''+p.id+'\')">'+safe(p.title)+'</span>'
+        + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'+safe(p.title)+'</span>'
         + lockedVerdictBadge(p)
         + metricsStatusTag(p)
         + '</div>';
@@ -2394,7 +2480,7 @@ function resultRowHTML(p) {
   if(tracking) status=metricsStatusTag(p);
   else if(p.verdict) status=verdictBadge(p.verdict);
   else status='<span class="tag" style="background:#9AA3B222;color:#9AA3B2">No data</span>';
-  return '<div class="res-row" onclick="navigate(\'editor\',\''+p.id+'\')">'
+  return '<div class="res-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'
     + '<span class="res-date">'+formatDate(p.published_at)+'</span>'
     + '<span class="res-badge">'+platformBadge(p.platform,18)+'</span>'
     + '<span class="res-title">'+(safe(p.title)||'<em style="color:var(--text3)">Untitled post</em>')+'</span>'
@@ -2439,14 +2525,14 @@ function renderResults() {
   let html='<div class="content"><div class="filters">';
   chips.forEach(function(c){
     const active=f===c.id;
-    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+c.color+";background:"+c.color+";color:#140E0A":"border-color:"+c.color+"44;color:"+c.color)+'" onclick="setResultsFilter(\''+c.id+'\')">'+c.label+' <span style="opacity:0.75;font-family:var(--font-mono);font-size:10px">'+c.count+'</span></button>';
+    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+c.color+";background:"+c.color+";color:#140E0A":"border-color:"+c.color+"44;color:"+c.color)+'" data-on-click="call" data-fn="setResultsFilter" data-a="'+c.id+'">'+c.label+' <span style="opacity:0.75;font-family:var(--font-mono);font-size:10px">'+c.count+'</span></button>';
   });
   html += '</div><div class="filters"><div class="platform-toggle">';
   enabledPlatforms().forEach(function(p){
     const active=state.resultsPlatform===p.id;
-    html += '<button class="platform-toggle-btn '+(active?"active":"")+'" aria-label="'+safe(p.label)+'" onclick="setResultsPlatform(\''+p.id+'\')">'+platformBadge(p.id,14)+'</button>';
+    html += '<button class="platform-toggle-btn '+(active?"active":"")+'" aria-label="'+safe(p.label)+'" data-on-click="call" data-fn="setResultsPlatform" data-a="'+p.id+'">'+platformBadge(p.id,14)+'</button>';
   });
-  html += '</div><select class="sort-select" onchange="state.resultsSort=this.value;renderMain()">'
+  html += '</div><select class="sort-select" data-on-change="resultsSort">'
     + '<option value="newest"'+(state.resultsSort==="newest"?" selected":"")+'>Newest first</option>'
     + '<option value="best"'+(state.resultsSort==="best"?" selected":"")+'>Highest engagement</option>'
     + '<option value="worst"'+(state.resultsSort==="worst"?" selected":"")+'>Lowest engagement</option>'
@@ -2501,38 +2587,38 @@ function renderLibrary() {
   const realPostCount=state.posts.filter(function(p){return !isSystemRow(p);}).length;
   let html = '<div class="content">'
     + '<div class="filters">'
-    + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" oninput="const _p=this.selectionStart;state.search=this.value;renderMain();const _e=document.getElementById(\'lib-search-input\');if(_e){_e.focus();_e.setSelectionRange(_p,_p);}">';
+    + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">';
   PILLARS.forEach(function(p){
     const active=state.filterPillar===p.id;
-    html += '<button class="pillar-dot-chip '+(active?"active":"")+'" style="'+(active?"background:"+lift(p.color):"")+'" onclick="state.filterPillar=state.filterPillar===\''+p.id+'\'?null:\''+p.id+'\';renderMain()"><span class="dot" style="background:'+(active?"#140E0A":lift(p.color))+'"></span>'+safe(p.short)+'</button>';
+    html += '<button class="pillar-dot-chip '+(active?"active":"")+'" style="'+(active?"background:"+lift(p.color):"")+'" data-on-click="filterPillar" data-a="'+p.id+'"><span class="dot" style="background:'+(active?"#140E0A":lift(p.color))+'"></span>'+safe(p.short)+'</button>';
   });
   html += '<div class="platform-toggle">';
   enabledPlatforms().forEach(function(p){
     const active=state.filterPlatform===p.id;
-    html += '<button class="platform-toggle-btn '+(active?"active":"")+'" aria-label="'+safe(p.label)+'" onclick="state.filterPlatform=state.filterPlatform===\''+p.id+'\'?null:\''+p.id+'\';renderMain()">'+platformBadge(p.id,14)+'</button>';
+    html += '<button class="platform-toggle-btn '+(active?"active":"")+'" aria-label="'+safe(p.label)+'" data-on-click="filterPlatform" data-a="'+p.id+'">'+platformBadge(p.id,14)+'</button>';
   });
   html += '</div>'
     + '<span style="margin-left:auto;font-size:12px;color:var(--text3);font-family:var(--font-mono)">'+filtered.length+' post'+(filtered.length!==1?"s":"")+'</span></div>';
   // Status filter: Unposted (default, everything except published), then each status, then All last.
   const sf=state.statusFilter;
   html += '<div class="filters">';
-  html += '<button class="status-filter-chip" style="'+(sf==="unposted"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" onclick="setStatusFilter(\'unposted\')">Unposted</button>';
+  html += '<button class="status-filter-chip" style="'+(sf==="unposted"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" data-on-click="call" data-fn="setStatusFilter" data-a="unposted">Unposted</button>';
   STATUSES.forEach(function(s){
     const active=sf===s.id;
-    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+s.color+";background:"+s.color+";color:#140E0A":"border-color:"+s.color+"44;color:"+s.color)+'" onclick="setStatusFilter(\''+s.id+'\')">'
+    html += '<button class="status-filter-chip" style="'+(active?"border-color:"+s.color+";background:"+s.color+";color:#140E0A":"border-color:"+s.color+"44;color:"+s.color)+'" data-on-click="call" data-fn="setStatusFilter" data-a="'+s.id+'">'
       + (active?'':'<span class="dot" style="background:'+s.color+'"></span>')
       + s.label+'</button>';
   });
-  html += '<button class="status-filter-chip" style="'+(sf==="all"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" onclick="setStatusFilter(\'all\')">All</button>';
+  html += '<button class="status-filter-chip" style="'+(sf==="all"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" data-on-click="call" data-fn="setStatusFilter" data-a="all">All</button>';
   html += '</div>';
   if(filtered.length===0){
-    html += '<div class="empty"><div class="empty-title">'+(realPostCount===0?"Library is empty":"No posts match")+'</div><div class="empty-sub">'+(realPostCount===0?"Add your first post.":"Try adjusting your filters.")+'</div>'+(realPostCount===0?'<button class="btn btn-primary" style="margin-top:8px" onclick="createNewPost()">+ New Post</button>':"")+'</div>';
+    html += '<div class="empty"><div class="empty-title">'+(realPostCount===0?"Library is empty":"No posts match")+'</div><div class="empty-sub">'+(realPostCount===0?"Add your first post.":"Try adjusting your filters.")+'</div>'+(realPostCount===0?'<button class="btn btn-primary" style="margin-top:8px" data-on-click="call" data-fn="createNewPost">+ New Post</button>':"")+'</div>';
   } else {
     function postCardHTML(p) {
       const pl=getPillar(p.pillar);
       const dd=cardDisplayDate(p);
       const embargoed=parseBool(p.embargoed);
-      return '<div class="post-card'+(embargoed?" post-card-embargoed":"")+'" onclick="navigate(\'editor\',\''+p.id+'\')"><div class="post-card-pillar-bar" style="background:'+(pl?lift(pl.color):"var(--border)")+'"></div><div class="post-card-title">'+(safe(p.title)||'<em style="color:var(--text3);font-weight:400">Untitled post</em>')+'</div>'
+      return '<div class="post-card'+(embargoed?" post-card-embargoed":"")+'" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'"><div class="post-card-pillar-bar" style="background:'+(pl?lift(pl.color):"var(--border)")+'"></div><div class="post-card-title">'+(safe(p.title)||'<em style="color:var(--text3);font-weight:400">Untitled post</em>')+'</div>'
         + (p.body?'<div class="post-card-body">'+safe(p.body)+'</div>':"")
         + '<div class="post-card-meta">'+pillarTag(p.pillar)+statusTag(p.status)+platformBadge(p.platform,16)+photoBriefTag(p)+embargoTag(p)+(isOverdue(p)?overdueBadge():"")
         + (dd.style?'<span class="tag" style="'+dd.style+'">'+formatDate(dd.date)+'</span>':'<span class="post-card-date">'+formatDate(dd.date)+'</span>')
@@ -2608,8 +2694,8 @@ function calCardHTML(post) {
   const overdue = isOverdue(post);
   const style = "background:"+c.bg+";color:"+c.fg+(c.border?";border:1px solid "+c.border:"")+(draggable?"":";cursor:pointer");
   return '<div class="cal-card" '+(draggable?'draggable="true"':'')+' style="'+style+'" '
-    + (draggable?'ondragstart="draggedPostId=\''+post.id+'\';event.dataTransfer.effectAllowed=\'move\'" ':'')
-    + 'onclick="event.stopPropagation();navigate(\'editor\',\''+post.id+'\')" title="'+(overdue?"Overdue: ":"")+safe(post.title)+'">'
+    + (draggable?'data-on-dragstart="dragPost" data-a="'+post.id+'" ':'')
+    + 'data-on-click="stopNavEditor" data-a="'+post.id+'" title="'+(overdue?"Overdue: ":"")+safe(post.title)+'">'
     + (overdue?'<span style="flex-shrink:0">⚠️</span>':platformBadge(post.platform,10))
     + '<span style="overflow:hidden;text-overflow:ellipsis">'+safe(post.title||"Untitled")+'</span></div>';
 }
@@ -2634,18 +2720,18 @@ function renderCalendarAgenda() {
     unscheduled.forEach(function(p){
       html += '<div class="cal-agenda-row" style="border-bottom:1px solid var(--border)">'
         + platformBadge(p.platform,16)
-        + '<span style="flex:1;min-width:0;font-size:13px;cursor:pointer" onclick="navigate(\'editor\',\''+p.id+'\')">'+safe(p.title||"Untitled")+'</span>'
-        + '<input type="date" class="form-input" style="width:150px;flex-shrink:0;padding:6px 8px" onchange="updateSuggestedDate(\''+p.id+'\',this.value)">'
+        + '<span style="flex:1;min-width:0;font-size:13px;cursor:pointer" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'+safe(p.title||"Untitled")+'</span>'
+        + '<input type="date" class="form-input" style="width:150px;flex-shrink:0;padding:6px 8px" data-on-change="suggestedDateSet" data-a="'+p.id+'">'
         + '</div>';
     });
   }
   html += '</div>';
   html += '<div class="cal-header">'
-    + '<button class="cal-nav-btn" onclick="calShiftWeek(-1)">‹</button>'
+    + '<button class="cal-nav-btn" data-on-click="calPrev">‹</button>'
     + '<span class="cal-month-label" style="font-size:19px">'+calRangeLabel(start)+'</span>'
-    + '<button class="cal-nav-btn" onclick="calShiftWeek(1)">›</button>'
+    + '<button class="cal-nav-btn" data-on-click="calNext">›</button>'
     + '</div>'
-    + '<button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-bottom:14px" onclick="state.calWeekOffset=0;renderMain()">Today</button>';
+    + '<button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-bottom:14px" data-on-click="calToday">Today</button>';
   const days=[];
   for(let i=0;i<56;i++){
     const d=new Date(start); d.setDate(start.getDate()+i);
@@ -2664,10 +2750,10 @@ function renderCalendarAgenda() {
     postsOnDay.forEach(function(p){
       const overdue=isOverdue(p);
       const c=calCardColor(p);
-      html += '<div class="cal-agenda-row" onclick="navigate(\'editor\',\''+p.id+'\')" style="cursor:pointer;border-left:3px solid '+c.fg+'">'
+      html += '<div class="cal-agenda-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'" style="cursor:pointer;border-left:3px solid '+c.fg+'">'
         + (overdue?'<span>⚠️</span>':platformBadge(p.platform,16))
         + '<span style="flex:1;min-width:0;font-size:13px">'+safe(p.title||"Untitled")+'</span>'
-        + (p.status==="ready"?'<input type="date" class="form-input" style="width:150px;flex-shrink:0;padding:6px 8px" value="'+dateStr+'" onclick="event.stopPropagation()" onchange="event.stopPropagation();updateSuggestedDate(\''+p.id+'\',this.value)">':'<span class="tag" style="background:#10B98118;color:#10B981">Published</span>')
+        + (p.status==="ready"?'<input type="date" class="form-input" style="width:150px;flex-shrink:0;padding:6px 8px" value="'+dateStr+'" data-on-click="stop" data-on-change="suggestedDateSetStop" data-a="'+p.id+'">':'<span class="tag" style="background:#10B98118;color:#10B981">Published</span>')
         + '</div>';
     });
     html += '</div>';
@@ -2682,14 +2768,14 @@ function renderCalendarDesktop() {
   const scheduled=getCalendarGridPosts();
   const unscheduled=getUnscheduledReadyPosts();
   let html='<div class="content">';
-  html += '<div class="cal-tray" id="cal-tray" ondragover="event.preventDefault();document.getElementById(\'cal-tray\').classList.add(\'drag-over\')" ondragleave="document.getElementById(\'cal-tray\').classList.remove(\'drag-over\')" ondrop="handleTrayDrop(event)">';
+  html += '<div class="cal-tray" id="cal-tray" data-on-dragover="trayOver" data-on-dragleave="trayLeave" data-on-drop="trayDrop">';
   html += '<div class="section-heading" style="margin-bottom:0">Unscheduled: drag onto a day</div>';
   if(unscheduled.length===0){
     html += '<div style="font-size:12px;color:var(--text3);margin-top:8px">Nothing waiting. Every Ready post has a date.</div>';
   } else {
     html += '<div class="cal-tray-cards">';
     unscheduled.forEach(function(p){
-      html += '<div class="cal-tray-card" draggable="true" ondragstart="draggedPostId=\''+p.id+'\';event.dataTransfer.effectAllowed=\'move\'" onclick="navigate(\'editor\',\''+p.id+'\')">'
+      html += '<div class="cal-tray-card" draggable="true" data-on-dragstart="dragPost" data-a="'+p.id+'" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'
         + platformBadge(p.platform,13)+safe(p.title||"Untitled")+'</div>';
     });
     html += '</div>';
@@ -2697,10 +2783,10 @@ function renderCalendarDesktop() {
   html += '</div>';
   const start=calWindowStart();
   html += '<div class="cal-header">'
-    + '<button class="cal-nav-btn" onclick="calShiftWeek(-1)">‹</button>'
+    + '<button class="cal-nav-btn" data-on-click="calPrev">‹</button>'
     + '<span class="cal-month-label">'+calRangeLabel(start)+'</span>'
-    + '<button class="cal-nav-btn" onclick="calShiftWeek(1)">›</button>'
-    + '<button class="btn btn-ghost btn-sm" onclick="state.calWeekOffset=0;renderMain()">Today</button>'
+    + '<button class="cal-nav-btn" data-on-click="calNext">›</button>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="calToday">Today</button>'
     + '</div>';
   const todayKey=new Date().toDateString();
   const cells=[];
@@ -2717,9 +2803,9 @@ function renderCalendarDesktop() {
     const showMonth = d.getDate()===1 || i===0;
     const dayLabel = showMonth ? d.getDate()+' '+d.toLocaleDateString("en-GB",{month:"short"}) : String(d.getDate());
     html += '<div class="cal-cell'+(isToday?" today":"")+'" '
-      + 'ondragover="event.preventDefault();this.classList.add(\'drag-over\')" '
-      + 'ondragleave="this.classList.remove(\'drag-over\')" '
-      + 'ondrop="handleCalDrop(event,\''+dateStr+'\')">'
+      + 'data-on-dragover="cellOver" '
+      + 'data-on-dragleave="cellLeave" '
+      + 'data-on-drop="calDrop" data-a="'+dateStr+'">'
       + '<span class="cal-cell-date">'+dayLabel+'</span>';
     postsOnDay.slice(0,2).forEach(function(p){ html += calCardHTML(p); });
     if(postsOnDay.length>2){
@@ -2779,13 +2865,13 @@ function saveUrlFromModal() {
 }
 function renderUrlModal() {
   const platLabel=getPlatformDef(editorState.platform).label;
-  return '<div class="modal-overlay" onclick="state.showUrlModal=false;render()"><div class="modal" onclick="event.stopPropagation()" style="width:400px">'
+  return '<div class="modal-overlay" data-on-click="urlModalClose"><div class="modal" data-on-click="stop" style="width:400px">'
     + '<div class="modal-title">'+platLabel+' URL</div>'
     + '<div class="modal-sub">Paste the live post link once it is up, or type NA if you are not tracking this one.</div>'
     + '<div class="form-group"><input class="form-input" id="url-modal-input" maxlength="2000" value="'+safe(editorState.post_url||"")+'" placeholder="https://..." autofocus></div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">'
-    + '<button class="btn btn-ghost" onclick="state.showUrlModal=false;render()">Cancel</button>'
-    + '<button class="btn btn-primary" onclick="saveUrlFromModal()">Save</button>'
+    + '<button class="btn btn-ghost" data-on-click="urlModalClose">Cancel</button>'
+    + '<button class="btn btn-primary" data-on-click="call" data-fn="saveUrlFromModal">Save</button>'
     + '</div></div></div>';
 }
 function renderPostUrlBlock() {
@@ -2794,10 +2880,10 @@ function renderPostUrlBlock() {
     const isUrl = /^https?:\/\//.test(editorState.post_url);
     return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
       + (isUrl ? '<a href="'+safe(editorState.post_url)+'" target="_blank" rel="noopener" class="post-url-link">View post ↗</a>' : '<span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">'+safe(editorState.post_url)+'</span>')
-      + '<button class="btn btn-ghost btn-sm" onclick="openUrlPrompt()">✏️ Edit</button>'
+      + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openUrlPrompt">✏️ Edit</button>'
       + '</div>';
   }
-  return '<button class="btn btn-ghost btn-sm" onclick="openUrlPrompt()">+ Add '+platLabel+' URL</button>';
+  return '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openUrlPrompt">+ Add '+platLabel+' URL</button>';
 }
 function handleStatusChip(val) {
   const wasPublished = editorState.status==="published";
@@ -2839,7 +2925,7 @@ function handleSuggestedDateChange(postId,dateStr) {
 function renderStatusChips() {
   return STATUSES.map(function(s){
     const active=editorState.status===s.id;
-    return '<button type="button" class="status-chip" data-status="'+s.id+'" aria-pressed="'+active+'" style="'+(active?"background:"+s.color+";border-color:"+s.color+";color:#140E0A":"color:"+s.color)+'" onclick="handleStatusChip(\''+s.id+'\')"><span style="width:7px;height:7px;border-radius:50%;background:'+(active?"white":s.color)+';flex-shrink:0"></span>'+s.label+'</button>';
+    return '<button type="button" class="status-chip" data-status="'+s.id+'" aria-pressed="'+active+'" style="'+(active?"background:"+s.color+";border-color:"+s.color+";color:#140E0A":"color:"+s.color)+'" data-on-click="call" data-fn="handleStatusChip" data-a="'+s.id+'"><span style="width:7px;height:7px;border-radius:50%;background:'+(active?"white":s.color)+';flex-shrink:0"></span>'+s.label+'</button>';
   }).join("");
 }
 // Words only. LinkedIn gets a colour guide (yellow well under, plain just under, green in range, red and bold over).
@@ -2871,13 +2957,13 @@ function renderPublishedDateBlock() {
     const dtLocal = toLocalInputValue(editorState.published_at);
     return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
       + '<input type="datetime-local" class="form-input" id="published-date-input" style="width:220px" value="'+dtLocal+'">'
-      + '<button class="btn btn-primary btn-sm" onclick="savePublishedDate()">Save</button>'
-      + '<button class="btn btn-ghost btn-sm" onclick="editorState.editingPublishedDate=false;document.getElementById(\'pub-date-block\').innerHTML=renderPublishedDateBlock()">Cancel</button>'
+      + '<button class="btn btn-primary btn-sm" data-on-click="call" data-fn="savePublishedDate">Save</button>'
+      + '<button class="btn btn-ghost btn-sm" data-on-click="pubDateCancel">Cancel</button>'
       + '</div>';
   }
   return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
     + '<div class="published-date-field"><div class="published-date-dot"></div><span>Published '+formatDateTime(editorState.published_at)+'</span></div>'
-    + '<button class="btn btn-ghost btn-sm" onclick="editorState.editingPublishedDate=true;document.getElementById(\'pub-date-block\').innerHTML=renderPublishedDateBlock()">✏️ Edit</button>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="pubDateEdit">✏️ Edit</button>'
     + '</div>';
 }
 function savePublishedDate() {
@@ -2923,21 +3009,21 @@ function renderEditor(post) {
   // On mobile the topbar shows the wordmark and save indicator top left, with Back and Delete top right.
   let html = '<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0"><div class="topbar editor-topbar">'
     + brandHTML("eb-brand")+indicatorHTML("ai-mobile")
-    + '<button class="btn btn-ghost btn-sm" id="editor-back-btn" onclick="goBackFromEditor(\''+post.id+'\')">← Back</button>'
+    + '<button class="btn btn-ghost btn-sm" id="editor-back-btn" data-on-click="call" data-fn="goBackFromEditor" data-a="'+post.id+'">← Back</button>'
     + '<div class="eb-title" style="flex:1;display:flex;align-items:center;gap:10px;min-width:0">'
     + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+lift(pl.color)+';flex-shrink:0"></div>':"")
     + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
-    + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" onclick="deletePost(\''+post.id+'\')">Delete</button></div>'
+    + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" data-on-click="call" data-fn="deletePost" data-a="'+post.id+'">Delete</button></div>'
     + '<div class="editor-wrap"><div class="editor-form">'
-    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300" value="'+safe(e.title)+'" '+(e.title?"":"autofocus ")+'oninput="editorState.title=this.value;scheduleAutosave(\''+post.id+'\');const d=document.getElementById(\'editor-title-display\');if(d)d.textContent=this.value||\'Untitled post\'" placeholder="What\'s the core idea in a line?"></div>'
+    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300" value="'+safe(e.title)+'" '+(e.title?"":"autofocus ")+'data-on-input="editorTitle" data-a="'+post.id+'" placeholder="What\'s the core idea in a line?"></div>'
     + '<div class="form-row">'
-    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select" onchange="editorState.pillar=this.value;scheduleAutosave(\''+post.id+'\')">';
+    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select" data-on-change="editorPillar" data-a="'+post.id+'">';
   const pillarOpts=PILLARS.slice();
   if(pl&&pillarOpts.indexOf(pl)===-1) pillarOpts.push(pl);
   pillarOpts.forEach(function(p){ html += '<option value="'+p.id+'" '+(e.pillar===p.id?"selected":"")+'>'+safe(p.label||p.short)+(p.hidden?" (hidden)":"")+'</option>'; });
   html += '</select></div>'
-    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select" onchange="handlePlatformChange(this.value)">';
+    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select" data-on-change="platformChange">';
   // The platforms switched on in Settings, plus this post's own platform if that one has since been switched off
   const platOpts=enabledPlatforms().slice();
   if(!platOpts.some(function(p){return p.id===e.platform;})) platOpts.push(getPlatformDef(e.platform));
@@ -2945,13 +3031,13 @@ function renderEditor(post) {
   html += '</select></div></div>'
     + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips">'+renderStatusChips()+'</div></div>'
     + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check">'+renderEmbargoCheck()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" onchange="handleSuggestedDateChange(\''+post.id+'\',this.value)"></div>'
-    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" oninput="editorState.photo_brief=this.value;scheduleAutosave(\''+post.id+'\')" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
+    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" data-on-change="suggestedDateChange" data-a="'+post.id+'"></div>'
+    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
     + '<div class="form-group"><label class="form-label">Body Text</label>'
     + '<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px">'
-    + '<button class="btn btn-copy" onclick="copyToClipboard(editorState.body,this,\'Copied\')">📋 Copy text</button>'
+    + '<button class="btn btn-copy" data-on-click="copyBody">📋 Copy text</button>'
     + '</div>'
-    + '<textarea class="form-input form-textarea tall" maxlength="49000" oninput="editorState.body=this.value;scheduleAutosave(\''+post.id+'\');updateWordCount()" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
+    + '<textarea class="form-input form-textarea tall" maxlength="49000" data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
     + '<div class="word-count-row"><span class="word-count-text" id="word-count-display">'+wordCountHTML()+'</span></div>'
     + '</div>'
     + '<div id="postnow-wrap">'+postNowHTML()+'</div>'
@@ -2961,7 +3047,7 @@ function renderEditor(post) {
   if(otherPlatforms.length){
     html += '<hr class="section-divider"><div class="section-heading">Duplicate</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">';
     otherPlatforms.forEach(function(p){
-      html += '<button class="btn btn-ghost btn-sm" onclick="duplicatePost(\''+post.id+'\',\''+p.id+'\')">'+platformBadge(p.id,14)+'Duplicate for '+safe(p.label)+'</button>';
+      html += '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="duplicatePost" data-a="'+post.id+'" data-b="'+p.id+'">'+platformBadge(p.id,14)+'Duplicate for '+safe(p.label)+'</button>';
     });
     html += '</div>';
   }
@@ -3001,8 +3087,8 @@ function postNowHTML() {
   return '<div class="postnow"><div class="postnow-text"><b>'+(waiting?"Posted it?":"Ready to post?")+'</b>'
     + (waiting?"Add the link and Arcturus will mark it as Published.":"Post now copies your text and opens "+safe(def.label)+". Paste it in, post it, then come back here.")+'</div>'
     + '<div class="postnow-actions">'
-    + (waiting?'<button type="button" class="btn btn-primary" onclick="askPostNow()">Add the link</button>':"")
-    + '<button type="button" class="btn '+(waiting?"btn-ghost":"btn-primary")+'" onclick="postNow()">'+platformBadge(def.id,16)+(waiting?"Open "+safe(def.label)+" again":"Post now")+'</button>'
+    + (waiting?'<button type="button" class="btn btn-primary" data-on-click="call" data-fn="askPostNow">Add the link</button>':"")
+    + '<button type="button" class="btn '+(waiting?"btn-ghost":"btn-primary")+'" data-on-click="call" data-fn="postNow">'+platformBadge(def.id,16)+(waiting?"Open "+safe(def.label)+" again":"Post now")+'</button>'
     + '</div></div>';
 }
 function postNow() {
@@ -3097,15 +3183,15 @@ function postNowModalHTML() {
   const pn=state.postNow;
   const post=state.posts.find(function(p){return p.id===pn.id;})||{};
   const def=getPlatformDef(pn.platform||post.platform);
-  return '<div class="modal-overlay" style="z-index:290" onclick="if(event.target===this)dismissPostNow()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pn-h" style="width:440px">'
+  return '<div class="modal-overlay" style="z-index:290" data-on-click="backdropPostNow"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pn-h" style="width:440px">'
     + '<div class="modal-title" id="pn-h">Did it go out?</div>'
     + '<div class="modal-sub">If <b>'+(safe(post.title)||"your post")+'</b> is now live on '+safe(def.label)+', paste its link here so its results can be tracked. You can also add the link later.</div>'
-    + '<div class="form-group"><input class="form-input" id="postnow-url" maxlength="2000" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();confirmPostNow();}"></div>'
+    + '<div class="form-group"><input class="form-input" id="postnow-url" maxlength="2000" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..." data-on-keydown="postNowKey"></div>'
     + '<div class="postnow-hint">'+safe(POST_NOW_LINK_HELP[def.id]||"")+'</div>'
     + '<div class="login-msg'+(state.postNowError?' error':'')+'" role="status">'+safe(state.postNowError)+'</div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end">'
-    + '<button class="btn btn-ghost" onclick="dismissPostNow()">Not yet</button>'
-    + '<button class="btn btn-primary" onclick="confirmPostNow()">Mark as Published</button>'
+    + '<button class="btn btn-ghost" data-on-click="call" data-fn="dismissPostNow">Not yet</button>'
+    + '<button class="btn btn-primary" data-on-click="call" data-fn="confirmPostNow">Mark as Published</button>'
     + '</div></div></div>';
 }
 function userInitials(name) {
@@ -3121,20 +3207,20 @@ function renderSidebarBody() {
   const fullName=pr.display_name||auth.username||"Signed in";
   let html = ''
     + '<div class="sidebar-logo" data-tour="logo"><div class="sidebar-logo-name">'+starMark()+'ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
-    + '<div class="sidebar-new"><button class="btn btn-primary" data-tour="new" onclick="createNewPost()">'+navIcon("plus")+'New Post</button></div>'
+    + '<div class="sidebar-new"><button class="btn btn-primary" data-tour="new" data-on-click="call" data-fn="createNewPost">'+navIcon("plus")+'New Post</button></div>'
     + '<nav class="sidebar-nav"><div class="sidebar-section-label">Views</div>';
   function navItem(item) {
     const active=state.view===item.id||(item.id==="overview"&&state.view==="results");
-    return '<button class="nav-item '+(active?"active":"")+'" data-tour="'+item.id+'" onclick="navigate(\''+item.id+'\')">'+navIcon(item.id)+item.label+'</button>';
+    return '<button class="nav-item '+(active?"active":"")+'" data-tour="'+item.id+'" data-on-click="call" data-fn="navigate" data-a="'+item.id+'">'+navIcon(item.id)+item.label+'</button>';
   }
   [{id:"overview",label:"Overview"},{id:"library",label:"Post Library"},{id:"calendar",label:"Calendar"}].forEach(function(item){ html += navItem(item); });
   html += '<div class="sidebar-section-label" style="margin-top:8px">'+(isAdminUser()?"Admin":"Account")+'</div>';
   html += navItem({id:"settings",label:"Settings"});
   html += '</nav><div class="sb-panel">'
-    + '<button class="nav-item tour" data-tour="tour" onclick="startTour()">'+navIcon("spark")+'Astronaut onboarding<span class="nav-new">NEW</span></button>'
-    + '<button class="nav-item" onclick="openReleaseNotes()">'+navIcon("notes")+'Release notes</button>'
-    + '<button class="nav-item" onclick="openFeedback()">'+navIcon("feedback")+'Feedback</button>'
-    + '<button class="user-block" onclick="signOut()" title="Sign out" aria-label="Sign out '+safe(fullName)+'">'
+    + '<button class="nav-item tour" data-tour="tour" data-on-click="call" data-fn="startTour">'+navIcon("spark")+'Astronaut onboarding<span class="nav-new">NEW</span></button>'
+    + '<button class="nav-item" data-on-click="call" data-fn="openReleaseNotes">'+navIcon("notes")+'Release notes</button>'
+    + '<button class="nav-item" data-on-click="call" data-fn="openFeedback">'+navIcon("feedback")+'Feedback</button>'
+    + '<button class="user-block" data-on-click="call" data-fn="signOut" title="Sign out" aria-label="Sign out '+safe(fullName)+'">'
     + '<span class="user-avatar">'+safe(userInitials(fullName))+'</span>'
     + '<span class="user-text"><span class="user-name">'+safe(fullName)+'</span><span class="user-sub"><span class="ej-long">INITIATE EJECT SEQUENCE</span><span class="ej-short">EJECT</span></span></span>'
     + navIcon("logout")+'</button>'
@@ -3186,12 +3272,12 @@ function renderSpeedDial() {
     {action:"overview", label:"Overview", icon:"🏠"},
     {action:"new", label:"New Post", icon:"➕"},
   ];
-  let html = '<div class="speed-dial-scrim'+(open?" open":"")+'" onclick="toggleSpeedDial()"></div>';
+  let html = '<div class="speed-dial-scrim'+(open?" open":"")+'" data-on-click="call" data-fn="toggleSpeedDial"></div>';
   html += '<div class="speed-dial'+(open?" open":"")+'">';
   items.forEach(function(it){
-    html += '<div class="speed-dial-item"><span class="speed-dial-label" onclick="speedDialGo(\''+it.action+'\')">'+it.label+'</span><button type="button" class="speed-dial-btn secondary" aria-label="'+it.label+'" onclick="speedDialGo(\''+it.action+'\')">'+it.icon+'</button></div>';
+    html += '<div class="speed-dial-item"><span class="speed-dial-label" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+it.label+'</span><button type="button" class="speed-dial-btn secondary" aria-label="'+it.label+'" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+it.icon+'</button></div>';
   });
-  html += '<button type="button" class="speed-dial-main" aria-label="Menu" aria-expanded="'+open+'" onclick="toggleSpeedDial()">'+(open?CLOSE_SVG:BURGER_SVG)+'</button>';
+  html += '<button type="button" class="speed-dial-main" aria-label="Menu" aria-expanded="'+open+'" data-on-click="call" data-fn="toggleSpeedDial">'+(open?CLOSE_SVG:BURGER_SVG)+'</button>';
   html += '</div>';
   return html;
 }
@@ -3238,7 +3324,7 @@ function renderMainInner() {
   }else if(state.view==="settings"){
     html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms, pillars and tracking.")+'</div>';
   }else if(state.view==="results"){
-    html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" onclick="navigate(\'overview\')">← Overview</button>')+open+withHead(renderResults(),"All results","Every published post, with its numbers and verdict.")+'</div>';
+    html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="navigate" data-a="overview">← Overview</button>')+open+withHead(renderResults(),"All results","Every published post, with its numbers and verdict.")+'</div>';
   }else{
     html=topbarHTML("Overview")+open+renderOverview()+'</div>';
   }
@@ -3258,8 +3344,8 @@ function showCrash(err) {
     +'<h1 class="login-title">Something went wrong</h1>'
     +'<p class="login-lede">Arcturus could not draw this screen. Your posts are safe in the Hub. Please send Oli the text below.</p>'
     +'<pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-bottom:16px;max-height:200px;overflow:auto">'+detail+'</pre>'
-    +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="location.reload()">Reload</button>'
-    +'<button class="btn btn-ghost" onclick="handleSessionEnded(\'You have signed out.\',false)">Sign out</button></div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" data-on-click="reload">Reload</button>'
+    +'<button class="btn btn-ghost" data-on-click="signedOutGo">Sign out</button></div>'
     +'</div></main></div>';
 }
 function render() {
@@ -3297,7 +3383,7 @@ function renderLogin() {
   app.innerHTML = '<div class="lg">'+spaceSceneHTML()
     + '<div class="lg-scroll"><main class="lg-card">'
     + '<div class="lg-brand">'+starMark()+'<h1 class="lg-word">ARCTURUS</h1><p class="lg-tag">Make socials <span>easier</span> to track.</p></div>'
-    + '<form class="lg-form" onsubmit="event.preventDefault();doLogin(event);return false">'
+    + '<form class="lg-form" data-on-submit="loginSubmit">'
     + '<div class="lg-field"><label for="login-user">LAUNCH SEQUENCE ID</label><input class="lg-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
     + '<div class="lg-field"><label for="login-pass">PASSCODE</label><input class="lg-input" id="login-pass" name="password" type="password" autocomplete="current-password"></div>'
     + '<label class="lg-remember"><input type="checkbox" id="login-remember" checked> Remember me on this device</label>'
@@ -3432,7 +3518,7 @@ function feedbackTransmitHTML(sent) {
 }
 function feedbackModalHTML() {
   const sending=state.feedbackSending, sent=state.feedbackSent;
-  let h='<div class="modal-overlay" onclick="if(event.target===this)closeFeedback()">';
+  let h='<div class="modal-overlay" data-on-click="backdropFeedback">';
   if(sending||sent){
     h += '<div class="modal fbx-modal" role="dialog" aria-modal="true" aria-label="Feedback">'+feedbackTransmitHTML(sent)+'</div></div>';
     return h;
@@ -3442,13 +3528,13 @@ function feedbackModalHTML() {
     + '<div class="fb-eyebrow">FEEDBACK · '+safe(APP_VERSION.toUpperCase())+'</div>'
     + '<h2 class="fb-head" id="fb-h">What would make it <em>better</em>?</h2>'
     + '<div class="modal-sub">Goes straight to Oli by email, tagged with the version you are using. Bugs, ideas, anything that got in your way.</div>'
-    + '<div class="form-group"><textarea class="form-input form-textarea" id="feedback-input" style="min-height:150px" placeholder="Tell me what happened, or what you wish it did." oninput="state.feedbackDraft=this.value;updateFeedbackCount()">'+safe(state.feedbackDraft)+'</textarea></div>'
+    + '<div class="form-group"><textarea class="form-input form-textarea" id="feedback-input" style="min-height:150px" placeholder="Tell me what happened, or what you wish it did." data-on-input="feedbackInput">'+safe(state.feedbackDraft)+'</textarea></div>'
     + '<div class="login-msg'+(state.feedbackError?' error':'')+'" role="status">'+safe(state.feedbackError)
-    + (state.feedbackError&&state.feedbackError.indexOf("Could not send")===0?' <button class="link-btn" type="button" onclick="emailFeedback()">Email it instead</button>':'')
+    + (state.feedbackError&&state.feedbackError.indexOf("Could not send")===0?' <button class="link-btn" type="button" data-on-click="call" data-fn="emailFeedback">Email it instead</button>':'')
     + '</div>'
     + '<div class="fb-foot"><span class="fb-count" id="fb-count">'+n+' character'+(n!==1?'s':'')+'</span>'
-    + '<div style="display:flex;gap:8px"><button class="btn btn-ghost" onclick="closeFeedback()">Cancel</button>'
-    + '<button class="btn fb-go" onclick="sendFeedback()">Transmit</button></div></div>'
+    + '<div style="display:flex;gap:8px"><button class="btn btn-ghost" data-on-click="call" data-fn="closeFeedback">Cancel</button>'
+    + '<button class="btn fb-go" data-on-click="call" data-fn="sendFeedback">Transmit</button></div></div>'
     + '</div></div>';
   return h;
 }
@@ -3469,7 +3555,7 @@ function whatsNewHTML() {
     });
   });
   h += '</div><div class="wn-foot"><span class="hint">ALL RELEASE NOTES LIVE UNDER RELEASE NOTES IN THE SIDEBAR</span>'
-    + '<div class="wn-btns"><button type="button" onclick="dismissWhatsNew()">Close</button><button type="button" class="go" onclick="startTour()">Show me around</button></div></div>'
+    + '<div class="wn-btns"><button type="button" data-on-click="call" data-fn="dismissWhatsNew">Close</button><button type="button" class="go" data-on-click="call" data-fn="startTour">Show me around</button></div></div>'
     + '</div></div>';
   return h;
 }
@@ -3479,7 +3565,7 @@ function updateModalHTML() {
   return '<div class="modal-overlay" style="z-index:310"><div class="modal" role="dialog" aria-modal="true" style="width:380px">'
     + '<div class="modal-title">Update available</div>'
     + '<div class="modal-sub">'+what+' Reload to pick it up. Anything you are editing is kept safe, and you may be asked to sign in again.</div>'
-    + '<div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn btn-primary" id="update-reload-btn" onclick="reloadForUpdate()">Reload now</button></div>'
+    + '<div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn btn-primary" id="update-reload-btn" data-on-click="call" data-fn="reloadForUpdate">Reload now</button></div>'
     + '</div></div>';
 }
 let overlaySig="";
@@ -3514,12 +3600,21 @@ async function checkForUpdate(force) {
   if(!force && now-lastUpdateCheck<60000) return;
   lastUpdateCheck=now;
   try {
-    const url=location.href.split("#")[0].split("?")[0]+"?v="+now;
-    const res=await fetch(url,{cache:"no-store"});
-    if(!res.ok) return;
-    const m=(await res.text()).match(/const APP_VERSION\s*=\s*"([^"]+)"/);
-    if(m && cmpVersion(m[1],APP_VERSION)>0){
-      state.updateAvailable=m[1];
+    const base=location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/,"");
+    let latest="";
+    // v9.2: a tiny version.json says what is live. If it is missing, fall back to reading the page itself.
+    try {
+      const r=await fetch(base+"version.json?v="+now,{cache:"no-store"});
+      if(r.ok){ const j=await r.json(); if(j && typeof j.version==="string") latest=j.version; }
+    } catch(e) {}
+    if(!latest){
+      const res=await fetch(base+"index.html?v="+now,{cache:"no-store"});
+      if(!res.ok) return;
+      const m=(await res.text()).match(/const APP_VERSION\s*=\s*"([^"]+)"/);
+      if(m) latest=m[1];
+    }
+    if(latest && cmpVersion(latest,APP_VERSION)>0){
+      state.updateAvailable=latest;
       renderOverlays();
     }
   } catch(e) {}
@@ -3557,7 +3652,7 @@ function welcomeHTML() {
     ["Results fill themselves in","Views, likes and comments are copied in by a tracking task that Oli sets up. A post is Tracking for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
     ["Make it yours","In Settings you can rename your pillars, change their colours and hide the ones you do not use."],
   ];
-  let html = '<div class="modal-overlay" onclick="if(event.target===this)closeWelcome()"><div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h">'
+  let html = '<div class="modal-overlay" data-on-click="backdropWelcome"><div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h">'
     + '<div class="welcome-eyebrow">'+(name?'Welcome, '+safe(name):'Welcome')+'</div>'
     + '<h2 class="welcome-title" id="welcome-h">How Arcturus works</h2>'
     + '<p class="welcome-lede">Arcturus is where you plan, write and track your social posts. It runs in your browser and keeps everything in one shared Google Sheet, with a private tab for each person.</p>'
@@ -3569,7 +3664,7 @@ function welcomeHTML() {
   steps.forEach(function(st,i){
     html += '<li class="welcome-step"><span class="welcome-num">'+(i+1)+'</span><div><b>'+st[0]+'</b><p>'+st[1]+'</p></div></li>';
   });
-  html += '</ol><div class="welcome-actions"><button class="btn btn-primary" onclick="closeWelcome()">'+(auth.session?'Get started':'Close')+'</button></div></div></div>';
+  html += '</ol><div class="welcome-actions"><button class="btn btn-primary" data-on-click="call" data-fn="closeWelcome">'+(auth.session?'Get started':'Close')+'</button></div></div></div>';
   return html;
 }
 
@@ -3594,10 +3689,10 @@ function pillarRowHTML(p) {
     ? (n > 0 ? posts + " still use this pillar. They keep it, but it is hidden from menus and filters." : (p.label ? "Hidden. No posts use it." : "Not in use. Add a name and switch it on to use it."))
     : posts;
   return '<div class="pe-row'+(off?' off':'')+'" id="pe-'+p.id+'">'
-    + '<input type="color" class="pe-colour" value="'+safe(p.color)+'" aria-label="Colour for pillar '+p.id.slice(1)+'" oninput="peSet(\''+p.id+'\',\'color\',this.value)">'
-    + '<div class="pe-fields"><input class="form-input" maxlength="60" placeholder="Pillar name" aria-label="Pillar name" value="'+safe(p.label)+'" oninput="peSet(\''+p.id+'\',\'label\',this.value)">'
-    + '<input class="form-input" maxlength="14" placeholder="Short name" aria-label="Short name" value="'+safe(p.short)+'" oninput="peSet(\''+p.id+'\',\'short\',this.value)"></div>'
-    + '<button type="button" class="pe-toggle'+(off?'':' on')+'" aria-pressed="'+(!off)+'" onclick="peToggle(\''+p.id+'\')">'+(off?'Hidden':'Shown')+'</button>'
+    + '<input type="color" class="pe-colour" value="'+safe(p.color)+'" aria-label="Colour for pillar '+p.id.slice(1)+'" data-on-input="peColor" data-a="'+p.id+'">'
+    + '<div class="pe-fields"><input class="form-input" maxlength="60" placeholder="Pillar name" aria-label="Pillar name" value="'+safe(p.label)+'" data-on-input="peLabel" data-a="'+p.id+'">'
+    + '<input class="form-input" maxlength="14" placeholder="Short name" aria-label="Short name" value="'+safe(p.short)+'" data-on-input="peShort" data-a="'+p.id+'"></div>'
+    + '<button type="button" class="pe-toggle'+(off?'':' on')+'" aria-pressed="'+(!off)+'" data-on-click="call" data-fn="peToggle" data-a="'+p.id+'">'+(off?'Hidden':'Shown')+'</button>'
     + '<div class="pe-note">'+note+'</div></div>';
 }
 function peMarkDirty() {
@@ -3671,7 +3766,7 @@ function platformsCardHTML() {
     + '<div class="plat-row">';
   PLATFORMS_DEF.forEach(function(p){
     const isOn = on.indexOf(p.id) !== -1;
-    h += '<button type="button" class="plat-opt'+(isOn?' on':'')+'" aria-pressed="'+isOn+'" onclick="togglePlatform(\''+p.id+'\')">'
+    h += '<button type="button" class="plat-opt'+(isOn?' on':'')+'" aria-pressed="'+isOn+'" data-on-click="call" data-fn="togglePlatform" data-a="'+p.id+'">'
       + platformBadge(p.id,22)+safe(p.label)+'<span class="plat-state">'+(isOn?'On':'Off')+'</span></button>';
   });
   h += '</div></div></div>';
@@ -3742,13 +3837,13 @@ function adminSignOutUser(username) {
 function adminDismissReveal() { adminState.reveal = null; refreshPeople(); }
 function adminCopyPasscode(btn) { copyToClipboard(adminState.reveal ? adminState.reveal.passcode : "", btn, "Passcode copied"); }
 function peopleInnerHTML() {
-  let h = '<div class="card-header"><span class="card-title">People</span><button class="btn btn-ghost btn-sm" onclick="adminState.loaded=false;loadAdminUsers()" '+(adminState.loading?"disabled":"")+'>↻ Refresh</button></div><div class="card-body">';
+  let h = '<div class="card-header"><span class="card-title">People</span><button class="btn btn-ghost btn-sm" data-on-click="adminReload" '+(adminState.loading?"disabled":"")+'>↻ Refresh</button></div><div class="card-body">';
   h += '<div class="set-text" style="margin-bottom:10px">Everyone who can sign in to Arcturus. Each person has their own private Posts and Growth tabs in the Hub. Only you see this list.</div>';
   if (adminState.reveal) {
     const r = adminState.reveal;
     h += '<div class="passcode-box"><p><b>'+(r.kind==="new"?"Added ":"New passcode for ")+safe(r.name)+'</b> · username <b>'+safe(r.username)+'</b></p>'
       + '<b class="code">'+safe(r.passcode)+'</b>'
-      + '<div class="set-actions"><button class="btn btn-primary btn-sm" onclick="adminCopyPasscode(this)">Copy passcode</button><button class="btn btn-ghost btn-sm" onclick="adminDismissReveal()">Done</button></div>'
+      + '<div class="set-actions"><button class="btn btn-primary btn-sm" data-on-click="adminCopyPasscode">Copy passcode</button><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="adminDismissReveal">Done</button></div>'
       + '<p style="margin-top:10px">This is the only time the passcode is shown. Send it to them privately, and not in a group chat.</p></div>';
   }
   if (adminState.error) h += '<div class="login-msg error" role="status">'+safe(adminState.error)+'</div>';
@@ -3764,16 +3859,16 @@ function peopleInnerHTML() {
       h += '<div class="people-row"><div><div class="people-name">'+safe(u.display_name)+status+role+noPass+'</div>'
         + '<div class="people-sub">'+safe(u.username)+(u.tab?' · '+safe(u.tab):'')+'</div></div>'
         + '<div class="people-actions">'
-        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' onclick="adminResetPasscode(\''+uq+'\')">New passcode</button>'
-        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' onclick="adminSignOutUser(\''+uq+'\')">Sign out</button>'
-        + (u.is_self ? '' : '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' onclick="adminSetActive(\''+uq+'\','+(u.active?'false':'true')+')">'+(u.active?'Switch off':'Switch on')+'</button>')
+        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminResetPasscode" data-a="'+uq+'">New passcode</button>'
+        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminSignOutUser" data-a="'+uq+'">Sign out</button>'
+        + (u.is_self ? '' : '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="adminSetActive" data-a="'+uq+'" data-b="'+(u.active?'false':'true')+'">'+(u.active?'Switch off':'Switch on')+'</button>')
         + '</div></div>';
     });
   }
   h += '<div class="section-heading" style="margin:20px 0 0">Add someone</div>'
-    + '<div class="add-person"><div><label class="form-label" for="add-name">Name</label><input class="form-input" id="add-name" maxlength="40" placeholder="e.g. Kurt" value="'+safe(adminState.name)+'" oninput="adminState.name=this.value"></div>'
-    + '<div><label class="form-label" for="add-user">Username</label><input class="form-input" id="add-user" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. kurt" value="'+safe(adminState.username)+'" oninput="adminState.username=this.value"></div>'
-    + '<button class="btn btn-primary" '+(adminState.busy?'disabled':'')+' onclick="adminAddPerson()">'+(adminState.busy==="add"?"Adding…":"Add person")+'</button></div>'
+    + '<div class="add-person"><div><label class="form-label" for="add-name">Name</label><input class="form-input" id="add-name" maxlength="40" placeholder="e.g. Kurt" value="'+safe(adminState.name)+'" data-on-input="adminName"></div>'
+    + '<div><label class="form-label" for="add-user">Username</label><input class="form-input" id="add-user" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. kurt" value="'+safe(adminState.username)+'" data-on-input="adminUsername"></div>'
+    + '<button class="btn btn-primary" '+(adminState.busy?'disabled':'')+' data-on-click="call" data-fn="adminAddPerson">'+(adminState.busy==="add"?"Adding…":"Add person")+'</button></div>'
     + '<div class="pe-msg" style="margin-top:8px">Adding someone makes their private tabs in the Hub and a one-time passcode.</div>';
   h += '</div>';
   return h;
@@ -3859,8 +3954,8 @@ function trackingCardHTML() {
   steps.forEach(function(st){ h += '<li><b>'+st[0]+'</b><p>'+st[1]+'</p></li>'; });
   h += '</ol>'
     + '<label class="form-label" for="track-prompt">Your Claude scheduled-task prompt</label>'
-    + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="12" onfocus="this.select()">'+safe(trackingPrompt())+'</textarea>'
-    + '<div class="pe-foot"><button class="btn btn-primary" onclick="copyTrackingPrompt(this)" '+(ready?'':'disabled')+'>Copy prompt</button>'
+    + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="12" data-on-focus="focusSelect">'+safe(trackingPrompt())+'</textarea>'
+    + '<div class="pe-foot"><button class="btn btn-primary" data-on-click="copyTracking" '+(ready?'':'disabled')+'>Copy prompt</button>'
     + '<span class="pe-msg">'+(ready?'Treat this prompt like a password. It holds your personal tracking key.':'Your tracking key is not ready yet. Ask Oli.')+'</span></div>'
     + '<div class="set-text" style="margin-top:12px"><b>Safe by design.</b> The key can only add numbers to your own posts and follower counts. It cannot read the Hub sheet, change what you have written, or reach anyone else\'s posts. If it ever leaks, ask Oli for a new one.</div>'
     + '</div></div>';
@@ -3873,13 +3968,13 @@ function renderSettings() {
   let html = '<div class="content"><div class="settings-wrap">';
   html += '<div class="card"><div class="card-header"><span class="card-title">Account</span></div><div class="card-body"><div class="set-row">'
     + '<div class="set-text">Signed in as <b>'+who+'</b>'+(pr.username?' ('+safe(pr.username)+')':'')+(admin?' · <b>Admin</b>':'')+'. Sign out here if you are on a shared device. If you ever change something in the Hub sheet by hand, press Refresh to bring it in.</div>'
-    + '<div class="set-actions"><button class="btn btn-ghost" onclick="loadFromSheet()">↻ Refresh</button><button class="btn btn-ghost" onclick="openWelcome()">How Arcturus works</button><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div></div></div></div>';
+    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button><button class="btn btn-ghost" data-on-click="call" data-fn="openWelcome">How Arcturus works</button><button class="btn btn-ghost" data-on-click="call" data-fn="signOut">Sign out</button></div></div></div></div>';
   html += platformsCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">Pillars</span></div><div class="card-body">'
     + '<div class="set-text" style="margin-bottom:6px">Name your pillars, pick a colour for each and hide the ones you do not use. Renaming changes the label on every post that uses the pillar. Hiding one keeps its posts and only removes it from menus and filters.</div>';
   settingsState.pillars.forEach(function(p){ html += pillarRowHTML(p); });
-  html += '<div class="pe-foot"><button class="btn btn-primary" id="pe-save" onclick="peSave()" '+(settingsState.dirty?'':'disabled')+'>Save pillars</button>'
-    + '<button class="btn btn-ghost" id="pe-reset" onclick="peReset()" '+(settingsState.dirty?'':'disabled')+'>Undo changes</button>'
+  html += '<div class="pe-foot"><button class="btn btn-primary" id="pe-save" data-on-click="call" data-fn="peSave" '+(settingsState.dirty?'':'disabled')+'>Save pillars</button>'
+    + '<button class="btn btn-ghost" id="pe-reset" data-on-click="call" data-fn="peReset" '+(settingsState.dirty?'':'disabled')+'>Undo changes</button>'
     + '<span class="pe-msg" id="pe-msg" role="status"></span></div></div></div>';
   if (admin) {
     html += '<div class="card" id="people-card">'+peopleInnerHTML()+'</div>';
@@ -3890,7 +3985,7 @@ function renderSettings() {
   html += trackingCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
     + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b></div>'
-    + '<div class="set-actions"><button class="btn btn-ghost" onclick="openReleaseNotes()">📝 Release notes</button><button class="btn btn-ghost" onclick="openFeedback()">💬 Send feedback</button></div></div></div></div>';
+    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="openReleaseNotes">📝 Release notes</button><button class="btn btn-ghost" data-on-click="call" data-fn="openFeedback">💬 Send feedback</button></div></div></div></div>';
   html += '</div></div>';
   return html;
 }
@@ -4037,7 +4132,7 @@ function introHTML() {
     + '<div class="mid"><div class="intro-t">INTRODUCING</div>'
     + '<div class="row"><span class="big t">ARCTURUS</span><span class="big n">9</span></div>'
     + '<div class="tagline">A new view of everything you post.</div>'
-    + '<button type="button" class="go" onclick="tourBegin()">START ASTRONAUT ONBOARD →</button></div>'
+    + '<button type="button" class="go" data-on-click="call" data-fn="tourBegin">START ASTRONAUT ONBOARD →</button></div>'
     + '<div class="flash"></div><div class="flash two"></div></div>';
 }
 function startIntro() {
@@ -4093,8 +4188,8 @@ function tourShow(i, keep) {
     + '<div class="tr-step">STEP ' + (i + 1) + ' OF ' + TOUR_STEPS.length + '</div>'
     + '<div class="tr-title">' + safe(st.title) + '</div><div class="tr-body">' + safe(st.body) + '</div>'
     + '<div class="tr-dots">' + dots + '</div>'
-    + '<div class="tr-btns"><button type="button" class="tr-back" onclick="tourBack()"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
-    + '<span class="tr-nextw"><button type="button" class="tr-next ' + (ready ? 'done' : (showFill ? 'fill' : '')) + '" id="tr-next" onclick="tourNext()"' + (ready ? '' : ' aria-disabled="true"') + '>'
+    + '<div class="tr-btns"><button type="button" class="tr-back" data-on-click="call" data-fn="tourBack"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
+    + '<span class="tr-nextw"><button type="button" class="tr-next ' + (ready ? 'done' : (showFill ? 'fill' : '')) + '" id="tr-next" data-on-click="call" data-fn="tourNext"' + (ready ? '' : ' aria-disabled="true"') + '>'
     + '<span class="tr-fill"></span><span class="tr-lab">' + (i === last ? 'Finish' : 'Next') + '</span></button>'
     + (ready ? '' : '<span class="tr-lock" id="tr-lock"></span>') + '</span></div></div></div>';
   root.innerHTML = h;
@@ -4160,6 +4255,88 @@ window.addEventListener("resize", function(){
   if (tour.on && tour.phase === "tour") tourShow(tour.step, true);
 });
 
+// ── EVENTS (v9.2) ─────────────────────────────────────────────────
+// Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
+// and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
+const SAFE_CALLS = {adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext};
+const $ = function(id){ return document.getElementById(id); };
+const ACTIONS = {
+  call: function(el, ev, d){
+    const fn = SAFE_CALLS[d.fn];
+    if (!fn) return;
+    const args = [];
+    ["a","b","c"].forEach(function(k){ if (d[k] !== undefined) args.push(d[k]); });
+    fn.apply(null, args);
+  },
+  resultsSort: function(el){ state.resultsSort = el.value; renderMain(); },
+  libSearch: function(el){
+    const p = el.selectionStart; state.search = el.value; renderMain();
+    const e = $("lib-search-input"); if (e) { e.focus(); e.setSelectionRange(p, p); }
+  },
+  filterPillar: function(el, ev, d){ state.filterPillar = state.filterPillar === d.a ? null : d.a; renderMain(); },
+  filterPlatform: function(el, ev, d){ state.filterPlatform = state.filterPlatform === d.a ? null : d.a; renderMain(); },
+  suggestedDateSet: function(el, ev, d){ updateSuggestedDate(d.a, el.value); },
+  suggestedDateSetStop: function(el, ev, d){ ev.stopPropagation(); updateSuggestedDate(d.a, el.value); },
+  calPrev: function(){ calShiftWeek(-1); },
+  calNext: function(){ calShiftWeek(1); },
+  calToday: function(){ state.calWeekOffset = 0; renderMain(); },
+  stop: function(el, ev){ ev.stopPropagation(); },
+  trayOver: function(el, ev){ ev.preventDefault(); $("cal-tray").classList.add("drag-over"); },
+  trayLeave: function(){ $("cal-tray").classList.remove("drag-over"); },
+  trayDrop: function(el, ev){ handleTrayDrop(ev); },
+  dragPost: function(el, ev, d){ draggedPostId = d.a; ev.dataTransfer.effectAllowed = "move"; },
+  cellOver: function(el, ev){ ev.preventDefault(); el.classList.add("drag-over"); },
+  cellLeave: function(el){ el.classList.remove("drag-over"); },
+  calDrop: function(el, ev, d){ handleCalDrop(ev, d.a); },
+  urlModalClose: function(){ state.showUrlModal = false; render(); },
+  pubDateCancel: function(){ editorState.editingPublishedDate = false; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
+  pubDateEdit: function(){ editorState.editingPublishedDate = true; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
+  editorPillar: function(el, ev, d){ editorState.pillar = el.value; scheduleAutosave(d.a); },
+  platformChange: function(el){ handlePlatformChange(el.value); },
+  suggestedDateChange: function(el, ev, d){ handleSuggestedDateChange(d.a, el.value); },
+  editorPhotoBrief: function(el, ev, d){ editorState.photo_brief = el.value; scheduleAutosave(d.a); },
+  editorBody: function(el, ev, d){ editorState.body = el.value; scheduleAutosave(d.a); updateWordCount(); },
+  editorTitle: function(el, ev, d){
+    editorState.title = el.value; scheduleAutosave(d.a);
+    const t = $("editor-title-display"); if (t) t.textContent = el.value || "Untitled post";
+  },
+  copyBody: function(el){ copyToClipboard(editorState.body, el, "Copied"); },
+  backdropPostNow: function(el, ev){ if (ev.target === el) dismissPostNow(); },
+  backdropFeedback: function(el, ev){ if (ev.target === el) closeFeedback(); },
+  backdropWelcome: function(el, ev){ if (ev.target === el) closeWelcome(); },
+  postNowKey: function(el, ev){ if (ev.key === "Enter") { ev.preventDefault(); confirmPostNow(); } },
+  reload: function(){ location.reload(); },
+  signedOutGo: function(){ handleSessionEnded("You have signed out.", false); },
+  loginSubmit: function(el, ev){ ev.preventDefault(); doLogin(ev); },
+  feedbackInput: function(el){ state.feedbackDraft = el.value; updateFeedbackCount(); },
+  peColor: function(el, ev, d){ peSet(d.a, "color", el.value); },
+  peLabel: function(el, ev, d){ peSet(d.a, "label", el.value); },
+  peShort: function(el, ev, d){ peSet(d.a, "short", el.value); },
+  adminReload: function(){ adminState.loaded = false; loadAdminUsers(); },
+  adminCopyPasscode: function(el){ adminCopyPasscode(el); },
+  adminSetActive: function(el, ev, d){ adminSetActive(d.a, d.b === "true"); },
+  adminName: function(el){ adminState.name = el.value; },
+  adminUsername: function(el){ adminState.username = el.value; },
+  focusSelect: function(el){ el.select(); },
+  copyTracking: function(el){ copyTrackingPrompt(el); },
+  stopNavEditor: function(el, ev, d){ ev.stopPropagation(); navigate("editor", d.a); }
+};
+["click","input","change","keydown","submit","dragstart","dragover","dragleave","drop","focusin"].forEach(function(type){
+  const attr = "data-on-" + (type === "focusin" ? "focus" : type);
+  document.addEventListener(type, function(ev){
+    let el = ev.target && ev.target.nodeType === 1 ? ev.target : (ev.target && ev.target.parentElement);
+    while (el) {
+      const name = el.getAttribute && el.getAttribute(attr);
+      if (name) {
+        const fn = ACTIONS[name];
+        if (fn) { try { fn(el, ev, el.dataset); } catch(e) { console.error(e); } }
+        if (ev.cancelBubble) break;
+      }
+      el = el.parentElement;
+    }
+  });
+});
+
 // Boot: restore a saved session if there is one, otherwise show the sign-in screen
 (function boot() {
   let saved = loadSession();
@@ -4174,9 +4351,11 @@ window.addEventListener("resize", function(){
     auth.session = saved;
     auth.username = saved.split(".")[0];
     loadOutbox();
+    const warm = hydrateFromCache();
+    state.loading = !warm;
     afterSignIn();
     render();
-    loadFromSheet(true);
+    loadFromSheet(true, warm);
   } else {
     render();
     hideSplash();
