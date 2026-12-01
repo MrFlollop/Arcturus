@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-euVxamyJg0VRBLQRr5ft8StxsKK0FxtaNNVmbQ9I2HY='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fkteJVBpxo8PxzWx5EUOrLj0RDUqrIvndvnfXpA061M='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -126,7 +126,7 @@ body{position:fixed;inset:0;width:100%}
 .perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .perf-stat{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;text-align:center}
 .perf-stat-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-family:var(--font-mono);margin-bottom:4px}
-.perf-stat-value{font-family:var(--font-display);font-size:26px;color:var(--text);line-height:1}
+.perf-stat-value{font-family:var(--font-display);font-size:20px;color:var(--text);line-height:1}
 .editor-wrap{flex:1;position:relative;min-height:0;overflow:hidden}
 .editor-form{position:absolute;inset:0;padding:24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .form-group{margin-bottom:18px;min-width:0}
@@ -256,7 +256,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   .editor-form{padding:16px}
   .pillar-bar-row{grid-template-columns:96px minmax(0,1fr) 60px;gap:8px}
   .alltime-grid .stat-card{padding:12px}
-  .alltime-grid .stat-value{font-size:32px}
+  .alltime-grid .stat-value{font-size:24px}
   .res-head{display:none}
   .res-row{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"badge title status" ". date date" ". metrics metrics";row-gap:4px;column-gap:10px;padding:12px 14px}
   .res-badge{grid-area:badge;align-self:start;padding-top:1px}
@@ -646,9 +646,9 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
 .hud-dot{animation:pulse 2.4s ease-in-out infinite}
 .content{padding:0 44px 30px}
 .editor-form{padding:8px 44px 30px}
-.view-h1{margin:22px 0 0;font-weight:600;font-size:44px;line-height:1.04;letter-spacing:-0.01em;color:var(--text)}
-.view-h1.big{font-size:52px}
-.view-sub{margin-top:10px;font-weight:300;font-size:19px;color:#D8CBB8;line-height:1.35}
+.view-h1{margin:22px 0 0;font-weight:600;font-size:32px;line-height:1.04;letter-spacing:-0.01em;color:var(--text)}
+.view-h1.big{font-size:36px}
+.view-sub{margin-top:8px;font-weight:300;font-size:15px;color:#D8CBB8;line-height:1.35}
 .view-gap{height:26px}
 .ov-greet{margin:22px 0 0}
 
@@ -659,11 +659,11 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
 .card-header{border-bottom-color:var(--border)}
 .card-title{color:var(--text2);letter-spacing:0.12em}
 .stat-label,.perf-stat-label{letter-spacing:0.16em;color:#C9BBA6}
-.stat-value{font-weight:600;font-size:44px;line-height:1.1;min-height:44px;color:var(--text)}
+.stat-value{font-weight:600;font-size:30px;line-height:1.1;min-height:30px;color:var(--text)}
 .perf-stat-value,.cal-month-label,.whatsnew-version{font-weight:600}
 .post-card{border-radius:12px}
 .post-card:hover{background-color:rgba(255,236,216,0.14);box-shadow:0 14px 40px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,236,216,0.18)}
-.post-card-title{font-weight:600;font-size:15px}
+.post-card-title{font-weight:600;font-size:14px}
 .post-card-body{font-weight:300;color:#D8CBB8}
 .cal-cell.today{border-color:rgba(255,138,61,0.8);background:rgba(255,106,43,0.16);box-shadow:0 0 18px rgba(255,106,43,0.22)}
 .cal-cell.drag-over,.cal-tray.drag-over{border-color:var(--accent2);background:rgba(255,106,43,0.18)}
@@ -748,33 +748,33 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
 .lt-orb .r3{inset:24px;background:var(--accent2)}
 .lt-label,.mini-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;color:var(--text2)}
 .lt-big{margin-top:6px;color:var(--text)}
-.lt-big .lt-hl{display:block;font-weight:600;font-size:52px;line-height:1.02;letter-spacing:-0.01em}
-.lt-big .lt-since{display:block;font-weight:400;font-size:19px;margin-top:4px;color:var(--text2)}
+.lt-big .lt-hl{display:block;font-weight:600;font-size:36px;line-height:1.02;letter-spacing:-0.01em}
+.lt-big .lt-since{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--text2)}
 .lt-main{min-width:240px}
 .lt-hl{color:#FF8A3D}
 .lt-div{width:1px;align-self:stretch;background:rgba(243,233,220,0.14)}
 .lt-post{flex:1 1 280px;min-width:0}
-.lt-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.lt-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text2)}
 .lt-dot{width:8px;height:8px;border-radius:50%;flex:none}
-.lt-title{font-weight:600;font-size:20px;margin-top:8px;color:var(--text)}
-.lt-x{font-weight:300;font-size:14px;line-height:1.5;margin-top:4px;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lt-title{font-weight:600;font-size:16px;margin-top:8px;color:var(--text)}
+.lt-x{font-weight:300;font-size:13px;line-height:1.5;margin-top:4px;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lt-stats{display:flex;gap:26px}
-.lt-stats .v{font-weight:600;font-size:26px;margin-top:4px;color:var(--text)}
+.lt-stats .v{font-weight:600;font-size:20px;margin-top:4px;color:var(--text)}
 .chip-mono{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;padding:3px 7px;border-radius:4px;background:rgba(255,255,255,0.1);color:var(--text);flex:none}
 .stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .stat4 .stat-card{padding:18px 20px}
-.stat-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.stat-sub{font-size:12px;color:var(--text2);margin-top:2px}
 .ov-row{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
 .ov-chart{padding:20px 22px;flex:1.7 1 440px;min-width:0}
 .ov-next{padding:20px 22px;flex:1 1 280px;min-width:0}
 .ov-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.ov-h b{font-weight:600;font-size:18px;color:var(--text)}
+.ov-h b{font-weight:600;font-size:15px;color:var(--text)}
 .ov-chart svg{width:100%;height:auto;margin-top:10px;display:block;overflow:visible}
-.chart-note{font-size:12px;color:var(--text3);margin-top:6px}
+.chart-note{font-size:11px;color:var(--text3);margin-top:6px}
 .up-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(243,233,220,0.14);cursor:pointer}
 .up-row:last-child{border-bottom:0}
-.up-row .t{flex:1;font-size:14px;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.up-row .d{font-size:12px;color:var(--text2);flex:none}
+.up-row .t{flex:1;font-size:13px;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-row .d{font-size:11px;color:var(--text2);flex:none}
 .up-row .d.nd{color:var(--accent2)}
 .ov-sec{margin-top:30px}
 .ov-sec-h{font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:var(--text2);margin:0 0 12px}
@@ -806,9 +806,17 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
 @keyframes f3{0%{transform:translate(0,0);opacity:0}12%{opacity:0.85}88%{opacity:0.85}100%{transform:translate(-22px,12px);opacity:0}}
 @keyframes glow{0%,100%{opacity:0.75}50%{opacity:1}}
 
-/* CROSSHAIR (mouse only) */
-#xhair{position:fixed;left:0;top:0;width:28px;height:28px;z-index:3000;pointer-events:none;opacity:0;filter:drop-shadow(0 0 1.5px rgba(0,0,0,0.85));will-change:transform}
+/* CROSSHAIR (mouse only): one cross, no circle, with a live readout like a scope tracking a target */
+#xhair{position:fixed;left:0;top:0;width:40px;height:40px;z-index:3000;pointer-events:none;opacity:0;color:#FFD9A8;filter:drop-shadow(0 0 3px rgba(255,138,61,0.5)) drop-shadow(0 0 1px rgba(0,0,0,0.9));will-change:transform;transition:opacity 0.15s}
 #xhair.on{opacity:1}
+#xhair .xh-r{position:absolute;inset:0;transition:transform 0.3s cubic-bezier(0.2,0.8,0.2,1),color 0.2s}
+#xhair svg{display:block;width:40px;height:40px;overflow:visible}
+#xhair .xh-d{animation:pulse 2.4s ease-in-out infinite}
+#xhair .xh-t{position:absolute;left:32px;top:32px;white-space:nowrap;font-family:var(--font-mono);font-weight:500;font-size:9px;line-height:1;letter-spacing:0.14em;color:#E3D5C0;opacity:0.7;text-shadow:0 1px 6px rgba(0,0,0,0.85);transition:color 0.2s}
+#xhair.lock{color:#FF8A3D}
+#xhair.lock .xh-r{transform:rotate(45deg) scale(0.7)}
+#xhair.lock .xh-t{color:#FF8A3D;opacity:0.95}
+@media (prefers-reduced-motion:reduce){#xhair .xh-r{transition:none}#xhair .xh-d{animation:none}}
 body.xh-on,body.xh-on *{cursor:none!important}
 body.xh-on input,body.xh-on textarea{cursor:text!important}
 body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],body.xh-on input[type=date],body.xh-on input[type=datetime-local]{cursor:default!important}
@@ -934,16 +942,16 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .hud-c{font-size:10px}
   .content{padding:0 16px 24px}
   .editor-form{padding:8px 16px 24px}
-  .view-h1{font-size:34px;margin-top:16px}
-  .view-h1.big{font-size:38px}
-  .view-sub{font-size:16px}
+  .view-h1{font-size:26px;margin-top:16px}
+  .view-h1.big{font-size:28px}
+  .view-sub{font-size:14px}
   .lt{padding:18px;gap:16px;margin-top:20px}
-  .lt-big .lt-hl{font-size:44px}
+  .lt-big .lt-hl{font-size:30px}
   .lt-div{display:none}
   .lt-stats{width:100%}
   .stat4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat4 .stat-card{padding:14px}
-  .stat-value{font-size:36px;min-height:36px}
+  .stat-value{font-size:26px;min-height:26px}
   .sheet-bar{padding:0 16px;height:auto;min-height:44px;flex-wrap:wrap;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   .sheet-bar .sg-text{white-space:normal}
   .wn-in{padding-left:20px;padding-right:20px}
@@ -1217,23 +1225,42 @@ function reachRowHTML() {
   return '<div class="ov-row"><div class="card ov-chart">' + reachChartHTML() + '</div><div class="card ov-next">' + upNextHTML() + '</div></div>';
 }
 
-// CROSSHAIR: a reticle that follows the mouse. Not on touch screens, and hidden over fields so typing stays easy.
+// CROSSHAIR: a single cross that tracks the mouse, with a small coordinate readout. It eases after the pointer, and when
+// it passes over something clickable it turns orange, rotates and tightens, as if locking on. Not on touch screens, and
+// hidden over fields so typing stays easy.
 (function initCrosshair() {
   if (!window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const LOCKABLE = "a,button,select,summary,label,[role=button],[data-on-click],[data-on-change],.post-card,.cal-cell,.cal-card,.cal-tray-card,.up-row";
+  function pad(n) { return String(Math.max(0, Math.round(n))).padStart(4, "0"); }
   function mount() {
     if (document.getElementById("xhair")) return;
     const xh = document.createElement("div");
     xh.id = "xhair";
-    xh.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FFF3E0" stroke-width="1.5" aria-hidden="true"><circle cx="14" cy="14" r="6"/><path d="M14 0v8M14 20v8M0 14h8M20 14h8"/></svg>';
+    xh.innerHTML = '<div class="xh-r"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M20 3v11M20 26v11M3 20h11M26 20h11"/><circle class="xh-d" cx="20" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="xh-t"></div>';
     document.body.appendChild(xh);
     document.body.classList.add("xh-on");
-    let raf = 0, mx = 0, my = 0;
-    function frame() { raf = 0; xh.style.transform = "translate(" + (mx - 14) + "px," + (my - 14) + "px)"; hudMove(mx, my); }
+    const readout = xh.querySelector(".xh-t");
+    let raf = 0, mx = 0, my = 0, cx = 0, cy = 0, seen = false, locked = false, lastText = "";
+    function frame() {
+      raf = 0;
+      cx += (mx - cx) * (calm ? 1 : 0.38); cy += (my - cy) * (calm ? 1 : 0.38);
+      const settled = Math.abs(mx - cx) < 0.3 && Math.abs(my - cy) < 0.3;
+      if (settled) { cx = mx; cy = my; }
+      xh.style.transform = "translate(" + (cx - 20) + "px," + (cy - 20) + "px)";
+      const txt = (locked ? "LOCK  " : "") + "X " + pad(mx) + "  Y " + pad(my);
+      if (txt !== lastText) { readout.textContent = txt; lastText = txt; }
+      hudMove(mx, my);
+      if (!settled) raf = requestAnimationFrame(frame);
+    }
     document.addEventListener("mousemove", function(e){
       mx = e.clientX; my = e.clientY;
+      if (!seen) { cx = mx; cy = my; seen = true; }
       xh.classList.add("on");
       const t = e.target;
       xh.style.visibility = (t && t.closest && t.closest("input,textarea,select")) ? "hidden" : "visible";
+      locked = !!(t && t.closest && t.closest(LOCKABLE));
+      xh.classList.toggle("lock", locked);
       if (!raf) raf = requestAnimationFrame(frame);
     }, {passive:true});
     document.addEventListener("mouseleave", function(){ xh.classList.remove("on"); });
@@ -1322,7 +1349,9 @@ const CHANGELOG = [
     {i:"spark", t:"Open at light speed.", d:"Your last posts are on screen the moment Arcturus opens, while the freshest copy is fetched from the Hub in the background."},
     {i:"lock", t:"Shields up.", d:"Arcturus now only talks to the places it needs, and every screen is guarded by a new set of safety checks."},
     {i:"overview", t:"Lighter on signal.", d:"Update checks and fonts are far smaller, which helps most on a weak phone connection."},
-    {i:"check", t:"Nothing gets lost.", d:"If a post is edited on two devices at once, your version is kept as a copy instead of overwriting the other. Deleted posts are also kept for 30 days."}
+    {i:"check", t:"Nothing gets lost.", d:"If a post is edited on two devices at once, your version is kept as a copy instead of overwriting the other. Deleted posts are also kept for 30 days."},
+    {i:"spark", t:"A sharper crosshair.", d:"The circle is gone. It is now a single cross with a live readout that eases after your mouse and locks on, turning orange, when it passes over something you can click."},
+    {i:"overview", t:"Quieter type.", d:"The headline, numbers and card text on your Overview are smaller, so the page reads as a calm dashboard and not a poster."}
   ]},
   {version:"v9.1.1", date:"1 Dec 2026", items:[
     {i:"spark", t:"Faster on phones and tablets.", d:"Moving between views no longer redraws the whole night sky, so switching screens is much quicker, especially on iPhone."},
@@ -2312,7 +2341,7 @@ function renderGrowthChartGeneric(entries, opts) {
   if(entries.length===0){
     return '<div class="empty" style="padding:'+(compact?"8px 0":"20px 0")+'"><div class="empty-title">No growth data yet</div><div class="empty-sub">Your tracking task adds the '+safe(opts.sourceLabel)+' count each day. The line appears from the second one.</div></div>';
   }
-  const numSize = compact ? 28 : 38;
+  const numSize = compact ? 22 : 28;
   if(entries.length===1){
     return '<div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:var(--font-display);font-size:'+numSize+'px">'+entries[0].value.toLocaleString("en-GB")+'</span><span style="font-size:12px;color:var(--text3)">'+unitLabel+' as of '+formatDate(entries[0].date)+'</span></div>';
   }
@@ -2381,7 +2410,7 @@ function renderEngagementCard(platformId) {
   if(!snap){
     html += '<div class="empty" style="padding:16px 0"><div class="empty-title">No scored posts yet</div></div>';
   } else {
-    html += '<div style="font-family:var(--font-display);font-size:32px;line-height:1">'+(snap.avgER*100).toFixed(1)+'%</div>';
+    html += '<div style="font-family:var(--font-display);font-size:26px;line-height:1">'+(snap.avgER*100).toFixed(1)+'%</div>';
     html += '<div style="font-size:11px;color:var(--text3);margin-bottom:12px">average engagement rate, last '+snap.sampleSize+' scored post'+(snap.sampleSize!==1?"s":"")+'</div>';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">';
     ["Strong","Average","Weak"].forEach(function(v){
