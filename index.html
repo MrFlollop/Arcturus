@@ -11,21 +11,23 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <title>Arcturus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#F7F4EF;--bg2:#EFEBE4;--bg3:#E6E0D6;
-  --surface:#FFFFFF;--border:#DDD7CC;--border2:#C8C0B2;
+  --bg:#F4EEE6;--bg2:#ECE4D8;--bg3:#E3D8C8;
+  --surface:#FFFBF5;--border:#E3D8C8;--border2:#CFC2B0;
   --text:#1A1714;--text2:#5C554C;--text3:#8C877F;
   --accent:#C25B3F;--accent2:#A04830;
-  --sidebar-w:220px;--header-h:56px;--radius:8px;--bottom-nav-h:60px;
+  --star:#FF6A2B;
+  --sidebar-w:236px;--header-h:56px;--radius:8px;--bottom-nav-h:60px;
   --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
-  --font-body:'DM Sans',sans-serif;
-  --font-display:'DM Serif Display',serif;
-  --font-mono:'DM Mono',monospace;
-  --font-logo:'Bebas Neue',sans-serif;
+  --font-body:'Hanken Grotesk',sans-serif;
+  --font-display:'Instrument Serif',serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-logo:'Syncopate',sans-serif;
   --ease:cubic-bezier(0.4,0,0.2,1);
 }
 html,body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;height:100%;overscroll-behavior:none;overflow:hidden}
@@ -33,27 +35,32 @@ html,body{font-family:var(--font-body);background:var(--bg);color:var(--text);fo
 body{position:fixed;inset:0;width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 .app{display:flex;height:100%;overflow:hidden}
-.sidebar{width:var(--sidebar-w);background:var(--text);color:var(--bg);display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
-.sidebar-logo{padding:44px 20px 13px;border-bottom:1px solid rgba(255,255,255,0.08);-webkit-app-region:drag}
-.sidebar-logo-name{font-family:var(--font-logo);font-size:22px;letter-spacing:0.06em;color:#F7F4EF;line-height:1;display:flex;align-items:center;gap:6px}
-.sidebar-logo-sub{font-size:9px;color:#C25B3F;letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;font-family:var(--font-mono)}
+.sidebar{width:var(--sidebar-w);position:relative;background:radial-gradient(90% 34% at 0% 100%,rgba(255,106,43,0.2),transparent 72%),linear-gradient(180deg,#130c09 0%,#0b0807 60%,#07060a 100%);color:#E9D9C4;display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+.sidebar::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.7;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.8),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.5),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.8),transparent);background-size:251px 223px,307px 281px,401px 359px}
+.sidebar>*{position:relative}
+.sidebar-logo{padding:44px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08);-webkit-app-region:drag}
+.sidebar-logo-name{font-family:var(--font-logo);font-weight:700;font-size:13px;letter-spacing:0.3em;color:#F3E9DC;line-height:1;display:flex;align-items:center;gap:10px}
+.sidebar-logo-name .star{width:30px;height:30px;flex-shrink:0}
+.sidebar-logo-sub{font-size:9px;color:#FF8A3D;letter-spacing:0.12em;text-transform:uppercase;margin-top:10px;font-family:var(--font-mono)}
 .sidebar-nav{padding:12px 10px;flex:1;overflow-y:auto}
-.sidebar-section-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,244,239,0.28);font-family:var(--font-mono);padding:10px 10px 4px}
-.nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;font-family:var(--font-body);color:rgba(247,244,239,0.62);transition:background 0.15s var(--ease),color 0.15s var(--ease);border:none;background:none;width:100%;text-align:left}
-.nav-item:hover{background:rgba(255,255,255,0.06);color:#F7F4EF}
-.nav-item.active{background:rgba(194,91,63,0.25);color:#F7F4EF}
+.sidebar-section-label{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(243,233,220,0.34);font-family:var(--font-mono);padding:10px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;font-family:var(--font-body);color:#B7A892;transition:background 0.15s var(--ease),color 0.15s var(--ease);border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#F3E9DC}
+.nav-item.active{background:rgba(255,106,43,0.14);box-shadow:inset 2px 0 0 var(--star);color:#FFE3C8}
 .nav-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
-.nav-count{margin-left:auto;font-size:10px;font-family:var(--font-mono);color:rgba(247,244,239,0.32);background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:3px}
-.nav-key{margin-left:auto;font-size:10px;font-family:var(--font-mono);color:rgba(247,244,239,0.38);border:1px solid rgba(255,255,255,0.16);border-radius:4px;padding:0 5px;line-height:16px}
-.btn-key{margin-left:6px;font-size:10px;font-family:var(--font-mono);background:rgba(255,255,255,0.22);border-radius:4px;padding:0 5px;line-height:16px}
+.nav-count{margin-left:auto;font-size:10px;font-family:var(--font-mono);color:rgba(243,233,220,0.4);background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:3px}
+.nav-key{margin-left:auto;font-size:10px;font-family:var(--font-mono);color:rgba(243,233,220,0.42);border:1px solid rgba(255,255,255,0.16);border-radius:4px;padding:0 5px;line-height:16px}
+.btn-key{margin-left:6px;font-size:10px;font-family:var(--font-mono);background:rgba(0,0,0,0.18);border-radius:4px;padding:0 5px;line-height:16px}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .topbar{height:var(--header-h);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;background:var(--surface);flex-shrink:0;flex-grow:0;padding-top:env(safe-area-inset-top)}
-.topbar-title{font-family:var(--font-display);font-size:17px;flex:1;color:var(--text);display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+.topbar-title{font-family:var(--font-display);font-size:22px;flex:1;color:var(--text);display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;font-family:var(--font-body);cursor:pointer;border:none;transition:background 0.15s var(--ease),border-color 0.15s var(--ease),color 0.15s var(--ease),transform 0.1s var(--ease);white-space:nowrap}
 .btn:active{transform:scale(0.97)}
 .btn-primary{background:var(--accent);color:white}
 .btn-primary:hover{background:var(--accent2)}
 .btn-primary:disabled{opacity:0.6;cursor:default}
+.sidebar-new .btn-primary{background:var(--star);color:#140E0A;font-weight:600}
+.sidebar-new .btn-primary:hover{background:#FF8A3D}
 .btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
 .btn-ghost:hover{background:var(--bg2);border-color:var(--border2);color:var(--text)}
 .btn-ghost:disabled{opacity:0.5;cursor:default}
@@ -67,11 +74,15 @@ body{position:fixed;inset:0;width:100%}
 .view-enter{flex:1;position:relative;min-height:0;overflow:hidden}
 .view-enter.fresh{animation:viewFade 0.22s var(--ease)}
 @keyframes viewFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.ov-hero{margin:0 0 20px}
+.ov-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--text2)}
+.ov-greet{margin:8px 0 0;font-family:var(--font-display);font-weight:400;font-size:48px;line-height:1.05;color:var(--text)}
+.ov-greet em{font-style:italic;color:var(--accent)}
 .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .alltime-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
 .stat-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-family:var(--font-mono);margin-bottom:8px;line-height:1.3}
-.stat-value{font-family:var(--font-display);font-size:32px;line-height:1;display:block;min-height:38px}
+.stat-value{font-family:var(--font-display);font-size:38px;line-height:1;display:block;min-height:38px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
 .card-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);font-family:var(--font-mono)}
@@ -111,7 +122,7 @@ body{position:fixed;inset:0;width:100%}
 .perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .perf-stat{background:var(--bg2);border-radius:var(--radius);padding:10px 12px;text-align:center}
 .perf-stat-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-family:var(--font-mono);margin-bottom:4px}
-.perf-stat-value{font-family:var(--font-display);font-size:22px;color:var(--text);line-height:1}
+.perf-stat-value{font-family:var(--font-display);font-size:26px;color:var(--text);line-height:1}
 .editor-wrap{flex:1;position:relative;min-height:0;overflow:hidden}
 .editor-form{position:absolute;inset:0;padding:24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .form-group{margin-bottom:18px;min-width:0}
@@ -154,9 +165,9 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
 @keyframes overlayFade{from{opacity:0}to{opacity:1}}
 .modal{background:var(--surface);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.15);width:480px;max-width:100%;padding:24px;max-height:90vh;overflow-y:auto;animation:modalRise 0.18s var(--ease)}
 @keyframes modalRise{from{opacity:0;transform:translateY(8px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-title{font-family:var(--font-display);font-size:20px;margin-bottom:16px;color:var(--text)}
+.modal-title{font-family:var(--font-display);font-size:26px;line-height:1.15;margin-bottom:16px;color:var(--text)}
 .modal-sub{font-size:12px;color:var(--text3);margin-top:-10px;margin-bottom:16px;line-height:1.5}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#F7F4EF;padding:10px 16px;border-radius:var(--radius);font-size:12px;font-family:var(--font-mono);z-index:200;opacity:0;transform:translateY(8px);transition:all 0.2s var(--ease);pointer-events:none}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#F4EEE6;padding:10px 16px;border-radius:var(--radius);font-size:12px;font-family:var(--font-mono);z-index:200;opacity:0;transform:translateY(8px);transition:all 0.2s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:#DC2626}
 .loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px}
@@ -194,7 +205,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
 .cal-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .cal-nav-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all 0.15s var(--ease)}
 .cal-nav-btn:hover{background:var(--bg2);border-color:var(--border2)}
-.cal-month-label{font-family:var(--font-display);font-size:19px;flex:1}
+.cal-month-label{font-family:var(--font-display);font-size:23px;flex:1}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px}
 .cal-weekday{font-size:10px;font-family:var(--font-mono);color:var(--text3);text-align:center;padding-bottom:4px;letter-spacing:0.06em;text-transform:uppercase}
 .cal-cell{height:88px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:border-color 0.15s var(--ease),background 0.15s var(--ease)}
@@ -218,7 +229,9 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   .app{padding-bottom:0}
   .main{width:100%}
   .topbar{padding:0 16px;height:calc(var(--header-h) + max(24px,env(safe-area-inset-top)));padding-top:max(24px,env(safe-area-inset-top))}
-  .topbar-brand{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-logo);font-size:15px;letter-spacing:0.04em;color:var(--accent);margin-right:8px;flex-shrink:0}
+  .topbar-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-logo);font-weight:700;font-size:10px;letter-spacing:0.24em;color:var(--text);margin-right:10px;flex-shrink:0}
+  .brand-tile{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#130c09;flex-shrink:0}
+  .brand-tile .star{width:22px;height:22px}
   .ai-mobile{display:inline-flex;margin-right:10px}
   .ai-desktop{display:none!important}
   /* editor topbar on mobile: wordmark + save indicator top left, Back and Delete top right */
@@ -231,6 +244,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   /* iOS zooms into any field under 16px on focus */
   input,select,textarea{font-size:16px!important}
   .content{padding:16px}
+  .ov-greet{font-size:38px}
   .stats-grid{grid-template-columns:repeat(2,1fr);gap:8px}
   .post-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:minmax(0,1fr)}
@@ -238,7 +252,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   .editor-form{padding:16px}
   .pillar-bar-row{grid-template-columns:96px minmax(0,1fr) 60px;gap:8px}
   .alltime-grid .stat-card{padding:12px}
-  .alltime-grid .stat-value{font-size:28px}
+  .alltime-grid .stat-value{font-size:32px}
   .res-head{display:none}
   .res-row{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"badge title status" ". date date" ". metrics metrics";row-gap:4px;column-gap:10px;padding:12px 14px}
   .res-badge{grid-area:badge;align-self:start;padding-top:1px}
@@ -251,7 +265,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   .speed-dial{position:fixed;right:20px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
   .speed-dial-item{display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px) scale(0.9);pointer-events:none;transition:opacity 0.15s var(--ease),transform 0.15s var(--ease)}
   .speed-dial.open .speed-dial-item{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-  .speed-dial-label{background:var(--text);color:#F7F4EF;font-size:13px;font-family:var(--font-body);padding:7px 14px;border-radius:20px;white-space:nowrap;box-shadow:var(--shadow-md)}
+  .speed-dial-label{background:var(--text);color:#F4EEE6;font-size:13px;font-family:var(--font-body);padding:7px 14px;border-radius:20px;white-space:nowrap;box-shadow:var(--shadow-md)}
   .speed-dial-btn{width:44px;height:44px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:var(--shadow-md);cursor:pointer}
   .speed-dial-btn.secondary{background:var(--surface);color:var(--text)}
   .speed-dial-main{width:56px;height:56px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-size:26px;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(194,91,63,0.45);transition:transform 0.2s var(--ease),background 0.15s var(--ease);flex-shrink:0;pointer-events:auto}
@@ -260,18 +274,13 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
   .speed-dial-scrim{position:fixed;inset:0;background:rgba(0,0,0,0.15);z-index:55;opacity:0;pointer-events:none;transition:opacity 0.15s var(--ease)}
   .speed-dial-scrim.open{opacity:1;pointer-events:auto}
 }
-/* LOGIN, WELCOME, SETTINGS */
+/* LOGIN (crash screen), WELCOME, SETTINGS */
 a.btn{text-decoration:none}
 .link-btn{background:none;border:none;padding:0;font:inherit;font-size:12px;color:var(--accent2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .login-wrap{position:absolute;inset:0;display:flex;background:var(--bg);overflow:hidden}
-.login-aside{flex:1 1 46%;background:var(--text);color:#F7F4EF;padding:48px;padding-top:max(48px,env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:space-between;min-width:0}
-.login-mark{font-family:var(--font-logo);font-size:34px;letter-spacing:0.06em;line-height:1}
-.login-tag{font-family:var(--font-display);font-size:clamp(30px,4vw,46px);line-height:1.1;max-width:14ch}
-.login-tag em{font-style:italic;color:#E8896B}
-.login-foot{font-size:10px;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:rgba(247,244,239,0.5)}
 .login-main{flex:1 1 54%;overflow-y:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:center;padding:32px 24px;min-width:0}
 .login-card{width:100%;max-width:360px}
-.login-title{font-family:var(--font-display);font-size:30px;line-height:1.1;margin-bottom:22px}
+.login-title{font-family:var(--font-display);font-weight:400;font-size:36px;line-height:1.1;margin-bottom:22px}
 .login-lede{color:var(--text2);margin-bottom:22px;line-height:1.55;font-size:13px}
 .login-row{display:flex;align-items:center;gap:8px;margin:2px 0 18px;font-size:12px;color:var(--text2)}
 .login-row input{width:16px;height:16px;accent-color:var(--accent)}
@@ -287,7 +296,7 @@ a.btn{text-decoration:none}
 .trk-needs b{color:var(--text)}
 .modal.welcome{width:640px;padding:28px 28px 0}
 .welcome-eyebrow{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);font-family:var(--font-mono);margin-bottom:6px}
-.welcome-title{font-family:var(--font-display);font-size:28px;line-height:1.1;margin-bottom:10px;font-weight:400}
+.welcome-title{font-family:var(--font-display);font-size:34px;line-height:1.1;margin-bottom:10px;font-weight:400}
 .welcome-lede{color:var(--text2);line-height:1.6;margin-bottom:18px;max-width:56ch}
 .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:22px}
 .flow-node{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -347,9 +356,6 @@ a.btn{text-decoration:none}
 .add-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px}
 @media (max-width:860px){
   .login-wrap{flex-direction:column}
-  .login-aside{flex:0 0 auto;padding:16px;padding-top:max(24px,env(safe-area-inset-top))}
-  .login-mark{font-size:26px}
-  .login-tag,.login-foot{display:none}
   .login-main{align-items:flex-start;padding:24px 16px}
   .flow{grid-template-columns:minmax(0,1fr)}
   .flow-arrow{justify-self:center;transform:rotate(90deg)}
@@ -374,24 +380,23 @@ a.btn{text-decoration:none}
 .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:0.85}
 .nav-dot-wrap{width:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .sidebar-footer{padding:10px 10px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:2px}
-.user-block{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 10px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;background:rgba(255,255,255,0.04);color:#F7F4EF;cursor:pointer;text-align:left;font-family:var(--font-body);transition:background 0.15s var(--ease),border-color 0.15s var(--ease)}
+.user-block{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 10px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;background:rgba(255,255,255,0.04);color:#F3E9DC;cursor:pointer;text-align:left;font-family:var(--font-body);transition:background 0.15s var(--ease),border-color 0.15s var(--ease)}
 .user-block:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.2)}
 .user-block .nav-icon{opacity:0.5}
 .user-block:hover .nav-icon{opacity:0.9}
-.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:0.02em;flex-shrink:0}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--star);color:#140E0A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:0.02em;flex-shrink:0}
 .user-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .user-name{font-size:13px;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
-.user-sub{font-size:9px;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:rgba(247,244,239,0.4);margin-top:2px}
+.user-sub{font-size:9px;font-family:var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:rgba(243,233,220,0.45);margin-top:2px}
 .sidebar-meta{padding:12px 10px 0}
-.sidebar-version{font-size:9px;color:rgba(247,244,239,0.3);letter-spacing:0.08em;font-family:var(--font-mono)}
-.sidebar-love{font-size:11px;font-style:italic;color:rgba(247,244,239,0.45);line-height:1.4;margin-top:4px}
-.fb-type-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.sidebar-version{font-size:9px;color:rgba(243,233,220,0.4);letter-spacing:0.12em;font-family:var(--font-mono)}
+.sidebar-love{font-family:var(--font-display);font-size:14px;font-style:italic;color:rgba(243,233,220,0.55);line-height:1.35;margin-top:4px}
 .whatsnew{width:460px}
 .whatsnew-eyebrow{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);font-family:var(--font-mono);margin-bottom:10px}
 .whatsnew-release{margin-bottom:18px}
 .whatsnew-release + .whatsnew-release{border-top:1px solid var(--border);padding-top:16px}
-.whatsnew-version{font-family:var(--font-display);font-size:32px;line-height:1.1;color:var(--text)}
-.whatsnew-release.older .whatsnew-version{font-size:20px}
+.whatsnew-version{font-family:var(--font-display);font-size:40px;line-height:1.05;color:var(--text)}
+.whatsnew-release.older .whatsnew-version{font-size:26px}
 .whatsnew-date{font-size:11px;color:var(--text3);font-family:var(--font-mono);margin:4px 0 14px}
 .whatsnew-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0;padding:0}
 .whatsnew-list li{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--text2)}
@@ -399,18 +404,7 @@ a.btn{text-decoration:none}
 .wn-ico .nav-icon{width:16px;height:16px;margin:0}
 .wn-txt{min-width:0;padding-top:4px}
 .whatsnew-list li strong{color:var(--text);font-weight:600}
-/* LOADING SPLASH */
-.splash{position:fixed;inset:0;z-index:1000;background:var(--text);color:#F7F4EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity 0.5s var(--ease),visibility 0.5s var(--ease)}
-.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-mark{font-family:var(--font-logo);font-size:44px;letter-spacing:0.08em;line-height:1;display:flex;align-items:center;gap:12px;animation:splashRise 0.6s var(--ease) both}
-.splash-dot{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--accent);animation:splashPulse 1.4s ease-in-out infinite}
-.splash-bar{width:120px;height:2px;border-radius:1px;background:rgba(247,244,239,0.14);overflow:hidden;position:relative}
-.splash-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--accent);border-radius:1px;animation:splashSlide 1.2s ease-in-out infinite}
-.splash-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(247,244,239,0.45);animation:splashRise 0.8s var(--ease) both}
-@keyframes splashRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@keyframes splashPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.78);opacity:0.7}}
-@keyframes splashSlide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-/* v8.2: TAPS, SAVE AND PUBLISH MOMENTS, POST NOW, FEEDBACK ON ITS WAY */
+/* v8.2: TAPS, SAVE AND PUBLISH MOMENTS, POST NOW */
 button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulation}
 .autosave-dot.saved.ping{animation:savedPing 0.8s var(--ease)}
 @keyframes savedPing{0%{box-shadow:0 0 0 0 rgba(76,175,80,0.6)}100%{box-shadow:0 0 0 8px rgba(76,175,80,0)}}
@@ -421,58 +415,266 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .postnow-text b{display:block;color:var(--text);font-size:13px}
 .postnow-actions{display:flex;gap:8px;flex-wrap:wrap}
 .postnow-hint{font-size:11px;color:var(--text3);font-family:var(--font-mono);line-height:1.5;margin:-8px 0 14px}
-.fb-send{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 0 26px;text-align:center}
-.fb-track{position:relative;width:240px;max-width:100%;height:40px}
-.fb-track::before{content:"";position:absolute;left:44px;right:44px;top:50%;border-top:2px dashed var(--border2)}
-.fb-end{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:0.02em}
-.fb-end.you{left:0;background:var(--bg3);color:var(--text2)}
-.fb-end.oli{right:0;background:var(--text);color:var(--bg);transition:background 0.3s var(--ease)}
-.fb-plane{position:absolute;top:50%;left:44px;width:22px;height:22px;margin-top:-11px;color:var(--accent);animation:fbFly 1.2s var(--ease) infinite}
-.fb-plane svg{display:block;width:22px;height:22px}
-@keyframes fbFly{0%{transform:translate(0,0) scale(0.7);opacity:0}15%{opacity:1}50%{transform:translate(65px,-9px) scale(1)}85%{opacity:1}100%{transform:translate(130px,0) scale(0.7);opacity:0}}
-.fb-send.done .fb-plane{display:none}
-.fb-send.done .fb-track::before{border-top-style:solid;border-top-color:var(--accent)}
-.fb-send.done .fb-end.oli{background:var(--accent);color:#fff;animation:chipPop 0.45s var(--ease)}
-.fb-send-title{font-family:var(--font-display);font-size:20px;line-height:1.2;color:var(--text)}
-.fb-send-sub{font-size:12px;color:var(--text3);margin-top:-10px}
-@media (prefers-reduced-motion:reduce){.fb-plane{animation:none;left:calc(50% - 11px)}}
+
+/* ============ v9: SPACE SCENE, shared by the loading screen and the sign-in ============ */
+.sp-defs{position:absolute;width:0;height:0;overflow:hidden}
+.space{position:absolute;inset:0;overflow:hidden;background:#07060a;isolation:isolate;pointer-events:none}
+.space .sp{position:absolute}
+.sp-bg{inset:0;background:radial-gradient(120% 90% at 82% 0%,#2b1409 0%,#130c09 42%,#07060a 100%)}
+.sp-stars{inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 211px 189px,rgba(255,255,255,0.45),transparent);background-size:251px 223px,307px 281px,401px 359px,173px 199px}
+.sp-dust{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;-webkit-mask-image:var(--m);mask-image:var(--m)}
+.sp-dust.da{opacity:0.9;--m:radial-gradient(55% 75% at 86% 8%,#000 0%,transparent 78%);animation:spDrift 26s ease-in-out infinite alternate}
+.sp-dust.db{--m:radial-gradient(60% 80% at 86% 8%,#000 0%,transparent 80%)}
+.sp-halo{left:50%;top:6.5%;width:760px;height:560px;margin-left:-380px;background:radial-gradient(closest-side,rgba(255,106,43,0.2),transparent)}
+.sp-rim{left:-30%;right:-30%;top:77%;height:170%;border-radius:50%;background:radial-gradient(90% 40% at 62% 0%,#D4601A 0%,#8a3208 30%,transparent 70%);box-shadow:0 -4px 26px rgba(255,120,40,0.55),0 -18px 64px rgba(255,106,43,0.22);animation:spGlow 7s ease-in-out infinite}
+.sp-sun{left:-30%;right:-30%;top:77%;height:170%;border-radius:50%;overflow:hidden;filter:url(#fz);background:radial-gradient(90% 40% at 62% 0%,#FFB060 0%,#FF7A2B 7%,#E0500F 22%,#B23C0B 40%,#7a2a0a 60%,#3a1408 84%,#0b0605 100%)}
+.sp-sun .l{position:absolute;left:-80px;top:-80px;width:calc(100% + 160px);height:calc(100% + 160px);mix-blend-mode:screen;-webkit-mask-image:var(--m);mask-image:var(--m)}
+.sp-sun .g3{mix-blend-mode:multiply;--m:linear-gradient(180deg,#000 0%,#000 40%,transparent 75%);animation:spB 31s ease-in-out infinite alternate}
+.sp-sun .g4{--m:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.8) 40%,transparent 75%);animation:spA 23s ease-in-out infinite alternate}
+.sp-sun .g5{--m:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.85) 45%,transparent 80%);animation:spB 34s ease-in-out infinite alternate}
+.sp-sun .g6{--m:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.7) 45%,transparent 80%);animation:spA 27s ease-in-out infinite alternate}
+.sp-sun .p1{--m:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.6) 28%,transparent 62%);opacity:0.55;animation:spA 19s ease-in-out infinite alternate}
+.sp-sun .p2{--m:linear-gradient(180deg,#000 0%,rgba(0,0,0,0.6) 30%,transparent 66%);opacity:0.5;animation:spB 26s ease-in-out infinite alternate}
+.sp-sun .p3{--m:linear-gradient(180deg,#000 0%,transparent 42%);opacity:0.5;animation:spC 13s ease-in-out infinite alternate}
+.sp-embers{left:0;right:0;top:45.5%;bottom:0;-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,0.7) 35%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,0.7) 35%,transparent 100%)}
+.sp-embers i{position:absolute;inset:0}
+.sp-embers .e1{background-image:radial-gradient(2.2px 2.2px at 40px 60px,#FFC38A,transparent),radial-gradient(1.6px 1.6px at 150px 170px,#FFA050,transparent),radial-gradient(2.6px 2.6px at 260px 20px,#FFD9A8,transparent),radial-gradient(1.8px 1.8px at 340px 220px,#FF9A3C,transparent);background-size:380px 300px;animation:spRise1 16s linear infinite}
+.sp-embers .e2{background-image:radial-gradient(1.4px 1.4px at 90px 40px,rgba(255,200,150,0.8),transparent),radial-gradient(1.2px 1.2px at 210px 130px,rgba(255,150,80,0.8),transparent),radial-gradient(1.6px 1.6px at 70px 210px,rgba(255,220,180,0.7),transparent),radial-gradient(1.2px 1.2px at 280px 90px,rgba(255,160,90,0.8),transparent);background-size:310px 240px;animation:spRise2 27s linear infinite}
+.sp-label{position:absolute;left:44px;top:calc(40px + env(safe-area-inset-top));font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;color:#B7A892}
+.sp-cap{position:absolute;left:40px;bottom:calc(36px + env(safe-area-inset-bottom));max-width:calc(100% - 80px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;line-height:1.55;font-weight:500;color:#F3E9DC;background:rgba(10,6,4,0.62);padding:8px 14px;border-radius:4px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sp-corner{position:absolute;width:18px;height:18px;border:0 solid rgba(243,233,220,0.5)}
+.sp-corner.tl{left:22px;top:calc(22px + env(safe-area-inset-top));border-top-width:1px;border-left-width:1px}
+.sp-corner.tr{right:22px;top:calc(22px + env(safe-area-inset-top));border-top-width:1px;border-right-width:1px}
+.sp-corner.bl{left:22px;bottom:calc(22px + env(safe-area-inset-bottom));border-bottom-width:1px;border-left-width:1px}
+.sp-corner.br{right:22px;bottom:calc(22px + env(safe-area-inset-bottom));border-bottom-width:1px;border-right-width:1px}
+.sp-grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:0.14}
+@keyframes spDrift{0%{transform:translate(0,0)}100%{transform:translate(-22px,12px)}}
+@keyframes spA{0%{transform:translate(0,0)}100%{transform:translate(-46px,-16px)}}
+@keyframes spB{0%{transform:translate(0,0)}100%{transform:translate(38px,-22px)}}
+@keyframes spC{0%{transform:translate(0,0)}100%{transform:translate(-24px,-30px)}}
+@keyframes spRise1{from{background-position:0 0}to{background-position:-60px -300px}}
+@keyframes spRise2{from{background-position:0 0}to{background-position:40px -240px}}
+@keyframes spGlow{0%,100%{opacity:0.75}50%{opacity:1}}
+@keyframes spPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.space *,.splash *,.fbx *{animation:none!important}}
+/* On phones the drifting layers stay still, so the soft edge of the star is drawn once and not on every frame */
+@media (max-width:860px){
+  .sp-sun .l,.sp-dust.da{animation:none}
+  .sp-label{left:28px}
+  .sp-cap{left:24px;right:24px;max-width:none;font-size:10px;letter-spacing:0.1em;bottom:calc(30px + env(safe-area-inset-bottom))}
+  .sp-rim,.sp-sun{left:-120%;right:-120%}
+}
+
+/* v9: LOADING SCREEN */
+.splash{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#07060a;color:#F3E9DC;transition:opacity 0.6s var(--ease),visibility 0.6s var(--ease)}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.sp-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(34px,8vh,70px);padding:60px 20px 9vh}
+.sp-hero{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.sp-hero .star{width:96px;height:96px}
+.sp-word{font-family:var(--font-logo);font-weight:700;font-size:34px;letter-spacing:0.42em;margin-right:-0.42em;color:#F3E9DC}
+.sp-tag{font-family:var(--font-display);font-style:italic;font-size:27px;line-height:1.2;color:#E9D9C4}
+.sp-tag span{color:var(--star)}
+.sp-load{width:min(560px,100%)}
+.sp-load-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:#B7A892}
+.sp-link{display:flex;align-items:center;gap:8px}
+.sp-link i{width:6px;height:6px;border-radius:50%;background:var(--star);animation:spPulse 1.6s ease-in-out infinite}
+.sp-track{position:relative;height:2px;margin-top:18px;background:rgba(243,233,220,0.16)}
+.sp-fill{position:absolute;left:0;top:0;height:2px;width:6%;background:linear-gradient(90deg,rgba(255,106,43,0),var(--star));transition:width 1.4s cubic-bezier(0.45,0.05,0.4,0.95)}
+.sp-fill b{position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FFE3C8;box-shadow:0 0 14px 5px var(--star)}
+.sp-track u{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#07060a;border:1px solid rgba(243,233,220,0.5)}
+.sp-track u.n0{left:0}.sp-track u.n1{left:30%}.sp-track u.n2{left:62%}.sp-track u.n3{right:0}
+.sp-stages{position:relative;height:72px;margin-top:22px}
+.sp-stage{position:absolute;top:0;opacity:0.5;transition:opacity 0.5s var(--ease)}
+.sp-stage.on{opacity:1}
+.sp-stage.s1{left:0;width:160px}.sp-stage.s2{left:30%;width:170px}.sp-stage.s3{left:62%;width:200px}
+.sp-stage em{display:block;font-style:normal;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--star)}
+.sp-stage span{display:block;font-size:15px;margin-top:6px;color:#F3E9DC}
+@media (max-width:860px){
+  .sp-hero .star{width:80px;height:80px}
+  .sp-word{font-size:24px}
+  .sp-tag{font-size:21px}
+}
+@media (max-width:600px){
+  .sp-stage.s1{width:30%}.sp-stage.s2{left:32%;width:32%}.sp-stage.s3{left:66%;width:34%}
+  .sp-stage em{font-size:10px;letter-spacing:0.1em}
+  .sp-stage span{font-size:12px;line-height:1.35}
+  .sp-load-head{font-size:10px;letter-spacing:0.1em}
+}
+
+/* v9: SIGN IN */
+.lg{position:absolute;inset:0;overflow:hidden;background:#07060a;color:#F3E9DC}
+.lg-scroll{position:absolute;inset:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;display:flex;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+.lg-card{margin:auto;width:420px;max-width:100%;padding:36px 36px 30px;border-radius:14px;background:rgba(14,9,7,0.58);border:1px solid rgba(255,200,160,0.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 30px 90px rgba(0,0,0,0.55),0 0 80px rgba(255,106,43,0.12)}
+.lg-brand{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.lg-brand .star{width:64px;height:64px}
+.lg-word{font-family:var(--font-logo);font-weight:700;font-size:26px;letter-spacing:0.42em;margin-right:-0.42em;color:#F3E9DC}
+.lg-tag{font-family:var(--font-display);font-style:italic;font-size:23px;line-height:1.2;color:#E9D9C4}
+.lg-tag span{color:var(--star)}
+.lg-form{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.lg-field{display:flex;flex-direction:column;gap:7px}
+.lg-field label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:#B7A892}
+.lg-input{height:48px;width:100%;padding:0 16px;border:1px solid rgba(243,233,220,0.22);border-radius:6px;background:rgba(243,233,220,0.06);font-family:var(--font-body);font-size:16px;color:#F3E9DC;outline:none}
+.lg-input:focus{outline:2px solid var(--star);outline-offset:2px}
+.lg-input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #1b120d inset;-webkit-text-fill-color:#F3E9DC;caret-color:#F3E9DC}
+.lg-remember{display:flex;align-items:center;gap:10px;font-size:14px;color:#B7A892;cursor:pointer}
+.lg-remember input{width:17px;height:17px;accent-color:var(--star);margin:0}
+.lg .login-msg{color:#B7A892;margin-bottom:0}
+.lg .login-msg.error{color:#FF9A80}
+.lg-btn{height:50px;width:100%;border:0;border-radius:6px;background:var(--star);color:#140E0A;font-family:var(--font-body);font-weight:600;font-size:16px;letter-spacing:0.02em;cursor:pointer;box-shadow:0 0 30px rgba(255,106,43,0.35);transition:background 0.15s var(--ease),transform 0.1s var(--ease)}
+.lg-btn:hover{background:#FF8A3D}
+.lg-btn:active{transform:scale(0.98)}
+.lg-btn:disabled{opacity:0.7;cursor:default}
+.lg-love{margin-top:22px;text-align:center;font-size:13px;line-height:1.5;color:#B7A892}
+@media (max-width:860px){
+  .lg-card{padding:30px 22px 24px}
+  .lg-word{font-size:22px}
+}
+
+/* v9: FEEDBACK (write it, then watch it travel) */
+.fb-modal .modal-sub{margin-top:0}
+.fb-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--text2)}
+.fb-head{margin:8px 0 14px;font-family:var(--font-display);font-size:34px;line-height:1.05;color:var(--text)}
+.fb-head em{font-style:italic}
+.fb-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.fb-count{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:var(--text3)}
+.fb-go{background:var(--star);color:#140E0A;font-weight:600}
+.fb-go:hover{background:#FF8A3D}
+.modal.fbx-modal{width:440px;padding:0;background:#07060a;border:1px solid rgba(255,200,160,0.18);color:#F3E9DC;overflow:hidden}
+.fbx{position:relative;aspect-ratio:7/5;display:flex;align-items:center;justify-content:center;background:radial-gradient(110% 100% at 80% 0%,#2b1409 0%,#130c09 46%,#07060a 100%)}
+.fbx-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent);background-size:251px 223px,307px 281px,401px 359px}
+.fbx .sp-dust{--m:radial-gradient(60% 70% at 80% 10%,#000 0%,transparent 80%)}
+.fbx-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fbx-top{position:absolute;left:0;right:0;top:6%;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:0.24em;color:#E9D9C4}
+.fbx-trail{stroke-dasharray:1;animation:fbxTrail 1.05s cubic-bezier(0.5,0,0.3,1) both}
+.fbx-ring{transform-box:fill-box;transform-origin:center;animation:fbxRing 1.5s ease-out infinite}
+.fbx-done{position:relative;text-align:center;padding:0 20px;animation:fbxIn 0.5s var(--ease) both}
+.fbx-got{font-family:var(--font-mono);font-size:11px;letter-spacing:0.24em;color:#FFC08A}
+.fbx-thanks{margin-top:12px;font-family:var(--font-display);font-size:64px;line-height:1;color:#F3E9DC}
+.fbx-thanks em{font-style:italic;color:var(--star)}
+.fbx-sub{margin-top:12px;font-size:16px;color:#E9D9C4}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes fbxTrail{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fbxRing{0%{transform:scale(0.4);opacity:0}15%{opacity:0.9}100%{transform:scale(2.4);opacity:0}}
+@keyframes fbxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:860px){.fb-head{font-size:30px}.fbx-thanks{font-size:52px}}
+@media (max-height:640px){.lg .sp-cap{display:none}}
 </style>
 </head>
 <body>
-<div id="splash" class="splash" role="status" aria-live="polite"><div class="splash-mark"><span class="splash-dot"></span>ARCTURUS</div><div class="splash-bar"></div><div class="splash-sub" id="splash-sub">Getting your posts ready</div></div>
+<!-- Shared drawing parts: the star logo gradient and the textures used by the loading screen, sign-in and feedback. Drawn once. -->
+<svg class="sp-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="starg"><stop offset="0" stop-color="#FFF3E0"/><stop offset=".16" stop-color="#FFC27A"/><stop offset=".4" stop-color="#FF7A2B"/><stop offset=".72" stop-color="#FF6A2B" stop-opacity=".3"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>
+<radialGradient id="fbst"><stop offset="0" stop-color="#FFE3C8"/><stop offset=".35" stop-color="#FF6A2B"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>
+<filter id="fz" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.11" numOctaves="3" seed="4" result="n"><animate attributeName="baseFrequency" dur="18s" values="0.05 0.11;0.058 0.126;0.047 0.104;0.05 0.11" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="d1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .16  0 0 0 2.4 -1"/></filter>
+<filter id="d2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .6  0 0 0 0 .3  0 0 0 14 -8.4"/></filter>
+<filter id="f1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.012" numOctaves="5" seed="31"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .16  0 0 0 2.2 -.9"/></filter>
+<filter id="g3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0032 0.012" numOctaves="5" seed="33"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .12  0 0 0 0 .02  0 0 0 2.8 -1.05"/></filter>
+<filter id="g4" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0045 0.014" numOctaves="5" seed="48"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .36  0 0 0 0 .1  0 0 0 2 -1.05"/></filter>
+<filter id="g5" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .3  0 0 0 0 .08  0 0 0 2.4 -1.1"/></filter>
+<filter id="g6" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="1" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .45  0 0 0 0 .18  0 0 0 12 -8.2"/></filter>
+<filter id="p1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".62 .035" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .66  0 0 0 0 .28  0 0 0 12 -6.2"/></filter>
+<filter id="p2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="1" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .56  0 0 0 0 .2  0 0 0 11 -5.6"/></filter>
+<filter id="p3" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="13"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .88  0 0 0 0 .64  0 0 0 14 -10.2"/></filter>
+<filter id="g2"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs></svg>
+<div id="splash" class="splash" role="status" aria-live="polite" aria-label="Arcturus is loading">
+<div id="splash-scene"></div>
+<div class="sp-center">
+<div class="sp-hero">
+<svg class="star" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="31" fill="url(#starg)"/><path d="M32 1 L34.2 29.8 L63 32 L34.2 34.2 L32 63 L29.8 34.2 L1 32 L29.8 29.8 Z" fill="#FFD9A8" opacity=".9"/><path d="M32 13 L33.4 30.6 L51 32 L33.4 33.4 L32 51 L30.6 33.4 L13 32 L30.6 30.6 Z" fill="#FFE9CC" opacity=".55" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7.5" fill="#FFF3E0"/></svg>
+<div class="sp-word">ARCTURUS</div>
+<div class="sp-tag">Make socials <span>easier</span> to track.</div>
+</div>
+<div class="sp-load">
+<div class="sp-load-head"><span>LAUNCH SEQUENCE</span><span class="sp-link"><i></i><span id="sp-link-text">OPENING HUB LINK</span></span></div>
+<div class="sp-track"><div class="sp-fill" id="sp-fill"><b></b></div><u class="n0"></u><u class="n1"></u><u class="n2"></u><u class="n3"></u></div>
+<div class="sp-stages">
+<div class="sp-stage s1" id="sp-s1"><em>01 SIGNAL</em><span>Signing you in</span></div>
+<div class="sp-stage s2" id="sp-s2"><em>02 PAYLOAD</em><span>Fetching your posts</span></div>
+<div class="sp-stage s3" id="sp-s3"><em>03 ORBIT</em><span>Setting up your calendar</span></div>
+</div>
+</div>
+</div>
+</div>
 <div id="app" class="app"></div>
 <div id="welcome-root"></div>
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v8.2.0";
-// Loading splash. It stays up until the first screen is ready (or 15 seconds at most), and never flashes by in under 0.7 seconds.
+const APP_VERSION = "v9.0.0";
+// ── SPACE SCENE (v9) ─────────────────────────────────────────────
+// The orange star, its gas and dust. Used by the loading screen and the sign-in. The textures live in one hidden
+// drawing at the top of the page, so each scene is only a handful of layers.
+function starMark() {
+  return '<svg class="star" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="31" fill="url(#starg)"/><path d="M32 1 L34.2 29.8 L63 32 L34.2 34.2 L32 63 L29.8 34.2 L1 32 L29.8 29.8 Z" fill="#FFD9A8" opacity=".9"/><path d="M32 13 L33.4 30.6 L51 32 L33.4 33.4 L32 51 L30.6 33.4 L13 32 L30.6 30.6 Z" fill="#FFE9CC" opacity=".55" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7.5" fill="#FFF3E0"/></svg>';
+}
+function brandHTML(extra) {
+  return '<span class="topbar-brand'+(extra?" "+extra:"")+'"><span class="brand-tile">'+starMark()+'</span>ARCTURUS</span>';
+}
+function spaceSceneHTML() {
+  const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#'+f+')"/>'; };
+  const layer = function(c){ return '<svg class="l '+c+'" preserveAspectRatio="none" aria-hidden="true">'+rect(c)+'</svg>'; };
+  const caption = "ARCTURUS " + APP_VERSION.toUpperCase() + "  |  An orange giant, the brightest star in the northern sky, 37 light years from Earth.";
+  return '<div class="space" aria-hidden="true">'
+    + '<div class="sp sp-bg"></div><div class="sp sp-stars"></div>'
+    + '<svg class="sp-dust da">'+rect("d1")+'</svg><svg class="sp-dust db">'+rect("d2")+'</svg>'
+    + '<div class="sp sp-halo"></div><div class="sp sp-rim"></div>'
+    + '<div class="sp sp-sun">'+layer("g3")+layer("g4")+layer("g5")+layer("g6")+layer("p1")+layer("p2")+layer("p3")+'</div>'
+    + '<div class="sp sp-embers"><i class="e1"></i><i class="e2"></i></div>'
+    + '<div class="sp-label">SOCIAL CONTENT DATABASE</div>'
+    + '<i class="sp-corner tl"></i><i class="sp-corner tr"></i><i class="sp-corner bl"></i><i class="sp-corner br"></i>'
+    + '<div class="sp-cap">'+safe(caption)+'</div>'
+    + '<svg class="sp-grain">'+rect("g2")+'</svg>'
+    + '</div>';
+}
+// Loading screen. It follows the real steps of opening the app and never flashes by in under a second and a half.
 const splashStart = Date.now();
 let splashGone = false;
+(function initSplash(){
+  const holder = document.getElementById("splash-scene");
+  if (holder) holder.innerHTML = spaceSceneHTML();
+  setTimeout(function(){ splashStage(1); }, 60);
+})();
+function splashStage(n) {
+  const fill = document.getElementById("sp-fill");
+  if (!fill) return;
+  const widths = {1:14, 2:48, 3:82, 4:100};
+  const words = {1:"OPENING HUB LINK", 2:"FETCHING PAYLOAD", 3:"ENTERING ORBIT", 4:"LINK SECURE"};
+  fill.style.width = (widths[n] || 14) + "%";
+  [1,2,3].forEach(function(i){
+    const s = document.getElementById("sp-s"+i);
+    if (s) s.classList.toggle("on", i <= Math.min(n,3));
+  });
+  const t = document.getElementById("sp-link-text");
+  if (t) t.textContent = words[n] || "";
+}
 function hideSplash() {
   if (splashGone) return;
   splashGone = true;
-  const wait = Math.max(0, 700 - (Date.now() - splashStart));
+  splashStage(4);
+  const wait = Math.max(700, 1600 - (Date.now() - splashStart));
   setTimeout(function(){
     const el = document.getElementById("splash");
     if (!el) return;
     el.classList.add("hide");
-    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 600);
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 700);
   }, wait);
 }
 setTimeout(hideSplash, 15000);
 // Update flow. Every update signs people out once, then shows What's New after they sign back in.
 const SIGNED_IN_BUILD_KEY = "arcturus_signed_in_build";
 const LAST_SEEN_KEY = "arcturus_last_seen_version";
-const FEEDBACK_TYPES = [
-  {id:"idea",label:"Idea"},
-  {id:"bug",label:"Bug"},
-  {id:"other",label:"Other"},
-];
 // Release notes shown in the What's New pop-up (after an update, and any time from the Release notes button).
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.0.0", date:"30 Nov 2026", items:[
+    {i:"spark", t:"A new look.", d:"Arcturus now lives in space, with a new star logo, new type, a launch screen and a sign-in that sits in the middle of the sky."},
+    {i:"overview", t:"A warmer Overview.", d:"Your Overview now opens with a friendly greeting."},
+    {i:"feedback", t:"Feedback is simpler.", d:"No more choosing a type. Write your note, send it, and watch it travel to Oli."},
+    {i:"check", t:"Post now only asks once.", d:"After you post, Arcturus asks whether it went out one time. Choose Not yet and it leaves you alone until you tap Add the link."}
+  ]},
   {version:"v8.2.0", date:"16 Nov 2026", items:[
     {i:"check", t:"Smoother on iPhone.", d:"Scrolling and tapping now work across the whole screen, and the page keeps its place when you open the menu or change a date."},
     {i:"spark", t:"Post now.", d:"A new button in the editor copies your text and opens LinkedIn, Instagram or TikTok. When you come back, Arcturus asks for the link."},
@@ -589,7 +791,7 @@ let state = {
   loading:true,sheetStatus:"loading",sheetMessage:"Connecting…",
   calWeekOffset:0,
   loginMessage:"",loginError:false,showWelcome:false,
-  showFeedbackModal:false,feedbackType:"idea",feedbackDraft:"",feedbackError:"",feedbackSending:false,feedbackSent:false,showWhatsNew:false,whatsNewManual:false,updateAvailable:"",
+  showFeedbackModal:false,feedbackDraft:"",feedbackError:"",feedbackSending:false,feedbackSent:false,showWhatsNew:false,whatsNewManual:false,updateAvailable:"",
   postNow:null,postNowError:"",
 };
 let editorState = {};
@@ -783,7 +985,7 @@ function isOverdue(post) {
   return post.status==="ready" && post.suggested_date && new Date(post.suggested_date).getTime() < new Date().setHours(0,0,0,0);
 }
 function overdueBadge() {
-  return '<span class="tag" style="background:#7F1D1D18;color:#7F1D1D" title="Scheduled date has passed — reschedule or publish">⚠️ Overdue</span>';
+  return '<span class="tag" style="background:#7F1D1D18;color:#7F1D1D" title="Scheduled date has passed. Reschedule or publish.">⚠️ Overdue</span>';
 }
 function toggleEmbargo(postId) {
   editorState.embargoed=!editorState.embargoed;
@@ -857,7 +1059,7 @@ async function copyToClipboard(text,btnEl,label) {
       if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok=true; }
     } catch(err) { ok=false; }
   }
-  if(!ok){ showToast("Copy failed — try selecting manually",true); return; }
+  if(!ok){ showToast("Copy failed, try selecting manually",true); return; }
   if(btnEl){
     if(!btnEl.dataset.orig) btnEl.dataset.orig=btnEl.textContent;
     btnEl.textContent="Copied ✓";
@@ -922,7 +1124,7 @@ function getGrowthEntries(platformId) {
     .filter(function(g){ return g.date && !isNaN(g.value); })
     .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
 }
-// NOTE: verdicts are computed SEPARATELY per platform — each platform's baseline
+// NOTE: verdicts are computed SEPARATELY per platform. Each platform's baseline
 // only ever looks at that platform's own prior scored posts, never mixed together,
 // since engagement ranges aren't comparable between platforms.
 // The tracking task refreshes views/likes/comments/shares from day one through day 42. A verdict is deliberately
@@ -977,6 +1179,7 @@ function normalisePost(p) {
 }
 async function loadFromSheet(cold) {
   state.loading=true;state.sheetStatus="loading";state.sheetMessage="Loading…";render();
+  splashStage(2);
   try {
     const data=await sheetRead();
     state.posts=(data.posts||[]).map(plainPost).filter(function(p){return !isGrowthRow(p);}).map(normalisePost);
@@ -988,7 +1191,9 @@ async function loadFromSheet(cold) {
     }
     restorePostNow();
     const warn=(data.warnings||[]).filter(Boolean).join(" ");
-    state.loading=false;state.sheetStatus=warn?"error":"connected";state.sheetMessage=warn?warn:"Connected";render();hideSplash();
+    state.loading=false;state.sheetStatus=warn?"error":"connected";state.sheetMessage=warn?warn:"Connected";
+    splashStage(3);
+    render();hideSplash();
     if(warn) showToast(warn,true);
     pumpOutbox();
   } catch(err) {
@@ -1248,6 +1453,7 @@ function duplicatePost(postId,targetPlatform) {
   navigate("editor",newPost.id);
 }
 // ── FEEDBACK: sent to Oli by email through the hub. Nothing is stored in the sheet. ──
+// v9: there is no type to choose any more. The hub files every note as Other.
 function openFeedback() {
   setSpeedDial(false);
   state.showFeedbackModal=true;
@@ -1260,9 +1466,11 @@ function closeFeedback() {
   state.feedbackError="";
   renderOverlays();
 }
-function setFeedbackType(id) {
-  state.feedbackType=id;
-  renderOverlays();
+function updateFeedbackCount() {
+  const el=document.getElementById("fb-count");
+  if(!el) return;
+  const n=(state.feedbackDraft||"").length;
+  el.textContent=n+" character"+(n!==1?"s":"");
 }
 function emailFeedback() {
   const subject="Arcturus feedback ("+APP_VERSION+")";
@@ -1278,17 +1486,17 @@ async function sendFeedback() {
   renderOverlays();
   const started=Date.now();
   try {
-    await hubCall("feedback",{type:state.feedbackType,message:msg,version:APP_VERSION,view:state.view,width:window.innerWidth});
-    // Let the little flight finish, then show it landing before the box closes
-    const rest=Math.max(0,1100-(Date.now()-started));
+    await hubCall("feedback",{message:msg,version:APP_VERSION,view:state.view,width:window.innerWidth});
+    // Let the transmission finish, then show it landing before the box closes
+    const rest=Math.max(0,1500-(Date.now()-started));
     if(rest) await new Promise(function(r){ setTimeout(r,rest); });
-    state.feedbackDraft=""; state.feedbackType="idea"; state.feedbackSending=false; state.feedbackSent=true;
+    state.feedbackDraft=""; state.feedbackSending=false; state.feedbackSent=true;
     renderOverlays();
     setTimeout(function(){
       if(!state.feedbackSent) return;
       state.feedbackSent=false; state.showFeedbackModal=false;
       renderOverlays();
-    },1500);
+    },2200);
   } catch(err) {
     state.feedbackSending=false;
     if(err.auth||err.update) return;   // sign-in screen or update prompt is already showing
@@ -1324,7 +1532,7 @@ function getCadenceTrack(post) { return post.platform || "instagram"; }
 function trackLabel(key) { return platformLabel(key); }
 function trackColor(key) { return getPlatformDef(key).color; }
 // NOTE: auto-assignment of suggested_date on load does not exist. A Ready post with no date genuinely means
-// "not scheduled yet" — it sits in the Calendar's unscheduled tray until you set one.
+// "not scheduled yet", so it sits in the Calendar's unscheduled tray until you set one.
 function updateSuggestedDate(postId,dateStr) {
   const post=state.posts.find(function(p){return p.id===postId;});
   if(!post)return;
@@ -1344,7 +1552,7 @@ function getTodayStripSummary() {
   }).length;
   return {dueThisWeek:dueThisWeek};
 }
-// Fixed order: scheduled date ascending — soonest-to-post first. Anything without a suggested_date sinks to the
+// Fixed order: scheduled date ascending, soonest-to-post first. Anything without a suggested_date sinks to the
 // end, sorted by most-recently-edited among themselves so newer work still surfaces first.
 function sortPosts(list) {
   const arr=list.slice();
@@ -1364,7 +1572,7 @@ function renderGrowthChartGeneric(entries, opts) {
   if(entries.length===0){
     return '<div class="empty" style="padding:'+(compact?"8px 0":"20px 0")+'"><div class="empty-title">No growth data yet</div><div class="empty-sub">Your tracking task adds the '+safe(opts.sourceLabel)+' count each day. The line appears from the second one.</div></div>';
   }
-  const numSize = compact ? 22 : 32;
+  const numSize = compact ? 28 : 38;
   if(entries.length===1){
     return '<div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:var(--font-display);font-size:'+numSize+'px">'+entries[0].value.toLocaleString("en-GB")+'</span><span style="font-size:12px;color:var(--text3)">'+unitLabel+' as of '+formatDate(entries[0].date)+'</span></div>';
   }
@@ -1433,7 +1641,7 @@ function renderEngagementCard(platformId) {
   if(!snap){
     html += '<div class="empty" style="padding:16px 0"><div class="empty-title">No scored posts yet</div></div>';
   } else {
-    html += '<div style="font-family:var(--font-display);font-size:26px;line-height:1">'+(snap.avgER*100).toFixed(1)+'%</div>';
+    html += '<div style="font-family:var(--font-display);font-size:32px;line-height:1">'+(snap.avgER*100).toFixed(1)+'%</div>';
     html += '<div style="font-size:11px;color:var(--text3);margin-bottom:12px">average engagement rate, last '+snap.sampleSize+' scored post'+(snap.sampleSize!==1?"s":"")+'</div>';
     html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">';
     ["Strong","Average","Weak"].forEach(function(v){
@@ -1473,9 +1681,21 @@ function renderAllTimeCard() {
   html += '</div></div>';
   return html;
 }
+// The friendly line at the top of the Overview
+function greetingHTML() {
+  const now=new Date();
+  const h=now.getHours();
+  const part=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+  const pr=auth.profile||{};
+  const first=String(pr.display_name||auth.username||"").trim().split(/\s+/)[0];
+  const day=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+  return '<div class="ov-hero"><div class="ov-eyebrow">'+safe(day)+'</div>'
+    + '<h1 class="ov-greet">'+part+(first?', <em>'+safe(first)+'</em>':'')+'.</h1></div>';
+}
 function renderOverview() {
   const todayStrip=getTodayStripSummary();
   let html='<div class="content">';
+  html += greetingHTML();
   html += '<div class="card" style="margin-bottom:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
     + '<span style="color:var(--text2);font-size:13px">'+todayStrip.dueThisWeek+' due this week</span>'
     + '<span style="margin-left:auto;color:var(--text3);font-size:11px;cursor:pointer" onclick="navigate(\'calendar\')">📅 Calendar →</span>'
@@ -1506,7 +1726,7 @@ function renderOverview() {
   return html;
 }
 
-// ── RESULTS — the long, filterable version of Recently Posted ──
+// ── RESULTS: the long, filterable version of Recently Posted ──
 function setResultsFilter(id) { state.resultsFilter=id; renderMain(); }
 function setResultsPlatform(id) { state.resultsPlatform=state.resultsPlatform===id?null:id; renderMain(); }
 function resultRowHTML(p) {
@@ -1672,10 +1892,10 @@ function renderLibrary() {
       mainPosts.forEach(function(p){ html += postCardHTML(p); });
       html += '</div>';
     } else {
-      html += '<div class="empty"><div class="empty-title">No posts match</div><div class="empty-sub">Everything here is embargoed — see below.</div></div>';
+      html += '<div class="empty"><div class="empty-title">No posts match</div><div class="empty-sub">Everything here is embargoed. See below.</div></div>';
     }
     if(embargoedReady.length>0){
-      html += '<div class="embargo-section-divider"><span>🔒 Embargoed — ready, but not cleared to post</span></div>';
+      html += '<div class="embargo-section-divider"><span>🔒 Embargoed: ready, but not cleared to post</span></div>';
       html += '<div class="post-grid">';
       embargoedReady.forEach(function(p){ html += postCardHTML(p); });
       html += '</div>';
@@ -1717,7 +1937,7 @@ function calWindowStart() {
 function calRangeLabel(start) {
   const end=new Date(start); end.setDate(start.getDate()+55);
   const fmt=function(d){ return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}); };
-  return fmt(start)+' – '+fmt(end)+', '+end.getFullYear();
+  return fmt(start)+' to '+fmt(end)+', '+end.getFullYear();
 }
 function calShiftWeek(delta) {
   state.calWeekOffset += delta;
@@ -1738,7 +1958,7 @@ function calCardHTML(post) {
   const style = "background:"+c.bg+";color:"+c.fg+(c.border?";border:1px solid "+c.border:"")+(draggable?"":";cursor:pointer");
   return '<div class="cal-card" '+(draggable?'draggable="true"':'')+' style="'+style+'" '
     + (draggable?'ondragstart="draggedPostId=\''+post.id+'\';event.dataTransfer.effectAllowed=\'move\'" ':'')
-    + 'onclick="event.stopPropagation();navigate(\'editor\',\''+post.id+'\')" title="'+(overdue?"Overdue — ":"")+safe(post.title)+'">'
+    + 'onclick="event.stopPropagation();navigate(\'editor\',\''+post.id+'\')" title="'+(overdue?"Overdue: ":"")+safe(post.title)+'">'
     + (overdue?'<span style="flex-shrink:0">⚠️</span>':platformBadge(post.platform,10))
     + '<span style="overflow:hidden;text-overflow:ellipsis">'+safe(post.title||"Untitled")+'</span></div>';
 }
@@ -1758,7 +1978,7 @@ function renderCalendarAgenda() {
   html += '<div class="cal-tray">';
   html += '<div class="section-heading" style="margin-bottom:0">Unscheduled</div>';
   if(unscheduled.length===0){
-    html += '<div style="font-size:12px;color:var(--text3);margin-top:8px">Nothing waiting — every Ready post has a date.</div>';
+    html += '<div style="font-size:12px;color:var(--text3);margin-top:8px">Nothing waiting. Every Ready post has a date.</div>';
   } else {
     unscheduled.forEach(function(p){
       html += '<div class="cal-agenda-row" style="border-bottom:1px solid var(--border)">'
@@ -1771,7 +1991,7 @@ function renderCalendarAgenda() {
   html += '</div>';
   html += '<div class="cal-header">'
     + '<button class="cal-nav-btn" onclick="calShiftWeek(-1)">‹</button>'
-    + '<span class="cal-month-label" style="font-size:16px">'+calRangeLabel(start)+'</span>'
+    + '<span class="cal-month-label" style="font-size:19px">'+calRangeLabel(start)+'</span>'
     + '<button class="cal-nav-btn" onclick="calShiftWeek(1)">›</button>'
     + '</div>'
     + '<button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-bottom:14px" onclick="state.calWeekOffset=0;renderMain()">Today</button>';
@@ -1812,9 +2032,9 @@ function renderCalendarDesktop() {
   const unscheduled=getUnscheduledReadyPosts();
   let html='<div class="content">';
   html += '<div class="cal-tray" id="cal-tray" ondragover="event.preventDefault();document.getElementById(\'cal-tray\').classList.add(\'drag-over\')" ondragleave="document.getElementById(\'cal-tray\').classList.remove(\'drag-over\')" ondrop="handleTrayDrop(event)">';
-  html += '<div class="section-heading" style="margin-bottom:0">Unscheduled — drag onto a day</div>';
+  html += '<div class="section-heading" style="margin-bottom:0">Unscheduled: drag onto a day</div>';
   if(unscheduled.length===0){
-    html += '<div style="font-size:12px;color:var(--text3);margin-top:8px">Nothing waiting — every Ready post has a date.</div>';
+    html += '<div style="font-size:12px;color:var(--text3);margin-top:8px">Nothing waiting. Every Ready post has a date.</div>';
   } else {
     html += '<div class="cal-tray-cards">';
     unscheduled.forEach(function(p){
@@ -2013,7 +2233,7 @@ function savePublishedDate() {
   const input=document.getElementById("published-date-input");
   const val=input?input.value:"";
   if(!val){ showToast("Pick a date first",true); return; }
-  // suggested_date is deliberately left untouched here — it's "when this was meant to go out" and published_at is
+  // suggested_date is deliberately left untouched here. It is "when this was meant to go out" and published_at is
   // "when it actually did"; correcting one after the fact shouldn't silently move the other.
   editorState.published_at=new Date(val).toISOString();
   editorState.editingPublishedDate=false;
@@ -2037,10 +2257,10 @@ function renderPerformanceSection() {
     const lockDate=new Date(new Date(editorState.published_at).getTime()+METRICS_LOCK_DAYS*24*60*60*1000);
     verdictLine='<span style="color:var(--text3)">Locks in on '+formatDate(lockDate.toISOString())+'</span>';
   }
-  let html = '<hr class="section-divider"><div class="section-heading">Post Performance <span style="font-weight:400;text-transform:none;letter-spacing:normal">— filled in automatically from your metrics tracking</span></div><div class="perf-grid">';
+  let html = '<hr class="section-divider"><div class="section-heading">Post Performance <span style="font-weight:400;text-transform:none;letter-spacing:normal">(filled in automatically from your metrics tracking)</span></div><div class="perf-grid">';
   ["views","likes","comments","shares"].forEach(function(f){
     const n=fmtNum(stored[f]);
-    html += '<div class="perf-stat"><div class="perf-stat-label">'+(f.charAt(0).toUpperCase()+f.slice(1))+'</div><div class="perf-stat-value">'+(n===null?"—":safe(n))+'</div></div>';
+    html += '<div class="perf-stat"><div class="perf-stat-label">'+(f.charAt(0).toUpperCase()+f.slice(1))+'</div><div class="perf-stat-value">'+(n===null?"-":safe(n))+'</div></div>';
   });
   html += '</div><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3)">Verdict: '+verdictLine+'</div>';
   return html;
@@ -2051,11 +2271,11 @@ function renderEditor(post) {
   const otherPlatforms=enabledPlatforms().filter(function(p){return p.id!==e.platform;});
   // On mobile the topbar shows the wordmark and save indicator top left, with Back and Delete top right.
   let html = '<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0"><div class="topbar editor-topbar">'
-    + '<span class="topbar-brand eb-brand">🟠 ARCTURUS</span>'+indicatorHTML("ai-mobile")
+    + brandHTML("eb-brand")+indicatorHTML("ai-mobile")
     + '<button class="btn btn-ghost btn-sm" id="editor-back-btn" onclick="goBackFromEditor(\''+post.id+'\')">← Back</button>'
     + '<div class="eb-title" style="flex:1;display:flex;align-items:center;gap:10px;min-width:0">'
     + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+pl.color+';flex-shrink:0"></div>':"")
-    + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:16px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
+    + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
     + '<button class="btn btn-danger btn-sm eb-delete" onclick="deletePost(\''+post.id+'\')">Delete</button></div>'
     + '<div class="editor-wrap"><div class="editor-form">'
@@ -2074,7 +2294,7 @@ function renderEditor(post) {
   html += '</select></div></div>'
     + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips">'+renderStatusChips()+'</div></div>'
     + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check">'+renderEmbargoCheck()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">— when this should go out. Leave blank to sit unscheduled on the Calendar.</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" onchange="handleSuggestedDateChange(\''+post.id+'\',this.value)"></div>'
+    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" onchange="handleSuggestedDateChange(\''+post.id+'\',this.value)"></div>'
     + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" oninput="editorState.photo_brief=this.value;scheduleAutosave(\''+post.id+'\')" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
     + '<div class="form-group"><label class="form-label">Body Text</label>'
     + '<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px">'
@@ -2097,10 +2317,12 @@ function renderEditor(post) {
   html += '</div></div></div>';
   return html;
 }
-// ── POST NOW (v8.2) ───────────────────────────────────────────────
+// ── POST NOW (v8.2, asks once from v9) ────────────────────────────
 // Arcturus cannot post for you (LinkedIn, Instagram and TikTok do not allow themselves to be opened inside another
 // site), so this does the next best thing: it copies the text, opens the platform in a new tab, and when you come
 // back it asks for the link and marks the post as Published.
+// v9: the question is asked once per Post now. Once it has been shown (or dismissed with Not yet), it stays quiet,
+// even across reloads, until you press Add the link or use Post now again.
 const POST_NOW_KEY = "arcturus_post_now";
 const POST_NOW_URLS = {
   linkedin:"https://www.linkedin.com/feed/?shareActive=true",
@@ -2112,6 +2334,11 @@ const POST_NOW_LINK_HELP = {
   instagram:"On Instagram, open the three dots on your post and choose Copy link.",
   tiktok:"On TikTok, tap Share on your video and choose Copy link.",
 };
+function savePostNowState() {
+  const pn=state.postNow;
+  if(!pn){ try{ localStorage.removeItem(POST_NOW_KEY); }catch(e){} return; }
+  lsSet(POST_NOW_KEY,JSON.stringify({id:pn.id,platform:pn.platform,at:pn.at,asked:!!pn.asked,user:auth.username}));
+}
 function postNowHTML() {
   if(editorState.status==="published") return "";
   const def=getPlatformDef(editorState.platform);
@@ -2138,18 +2365,19 @@ function postNow() {
   if(!copied&&navigator.clipboard&&navigator.clipboard.writeText){ try{ navigator.clipboard.writeText(text).catch(function(){}); copied=true; }catch(e){} }
   try{ window.open(POST_NOW_URLS[def.id]||POST_NOW_URLS.linkedin,"_blank","noopener"); }catch(e){}
   doSaveNow(id);
-  state.postNow={id:id,platform:def.id,at:Date.now(),ask:false};
+  state.postNow={id:id,platform:def.id,at:Date.now(),ask:false,asked:false};   // a fresh Post now earns one fresh question
   state.postNowError="";
-  lsSet(POST_NOW_KEY,JSON.stringify({id:id,platform:def.id,at:state.postNow.at,user:auth.username}));
+  savePostNowState();
   const pn=document.getElementById("postnow-wrap");
   if(pn)pn.innerHTML=postNowHTML();
   showToast(copied?"Text copied. Opening "+def.label+"…":"Opening "+def.label+"…");
 }
 function clearPostNow() {
   state.postNow=null; state.postNowError="";
-  try{ localStorage.removeItem(POST_NOW_KEY); }catch(e){}
+  savePostNowState();
 }
 // After a reload (a phone often reloads Arcturus when you come back to it), pick up where Post now left off.
+// The question is only put again if it has never been shown for this Post now.
 function restorePostNow() {
   if(state.postNow) return;
   let saved=null;
@@ -2157,23 +2385,27 @@ function restorePostNow() {
   if(!saved||saved.user!==auth.username||!saved.id||Date.now()-saved.at>3*60*60*1000){ if(saved) clearPostNow(); return; }
   const post=state.posts.find(function(p){return p.id===saved.id;});
   if(!post||post.status==="published"){ clearPostNow(); return; }
-  state.postNow={id:saved.id,platform:saved.platform,at:saved.at,ask:true};
+  const first=!saved.asked;
+  state.postNow={id:saved.id,platform:saved.platform,at:saved.at,ask:first,asked:true};
+  if(first) savePostNowState();
 }
+// Shows the question. Used by the Add the link button and by coming back to the app, and either way it is remembered as asked.
 function askPostNow() {
   if(!state.postNow) return;
   const post=state.posts.find(function(p){return p.id===state.postNow.id;});
   if(!post||post.status==="published"){ clearPostNow(); renderOverlays(); return; }
-  state.postNow.ask=true; state.postNowError="";
+  state.postNow.ask=true; state.postNow.asked=true; state.postNowError="";
+  savePostNowState();
   renderOverlays();
 }
-// Coming back to Arcturus after Post now: ask whether it went out.
+// Coming back to Arcturus after Post now: ask whether it went out, but only the first time.
 function maybeAskPostNow() {
-  if(!auth.session||!state.postNow||state.postNow.ask||state.loading) return;
+  if(!auth.session||!state.postNow||state.postNow.ask||state.postNow.asked||state.loading) return;
   if(Date.now()-state.postNow.at<1500) return;
   askPostNow();
 }
 function dismissPostNow() {
-  if(state.postNow) state.postNow.ask=false;
+  if(state.postNow){ state.postNow.ask=false; state.postNow.asked=true; savePostNowState(); }
   state.postNowError="";
   renderOverlays();
 }
@@ -2237,7 +2469,7 @@ function renderSidebar() {
   const counts=PILLARS.reduce(function(acc,p){acc[p.id]=state.posts.filter(function(x){return x.pillar===p.id&&!isSystemRow(x);}).length;return acc;},{});
   const pr=auth.profile||{};
   const fullName=pr.display_name||auth.username||"Signed in";
-  let html = '<div class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">🟠 ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
+  let html = '<div class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">'+starMark()+'ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
     + '<div class="sidebar-new"><button class="btn btn-primary" onclick="createNewPost()">'+navIcon("plus")+'New Post<span class="btn-key">N</span></button></div>'
     + '<nav class="sidebar-nav"><div class="sidebar-section-label">Views</div>';
   function navItem(item) {
@@ -2258,7 +2490,7 @@ function renderSidebar() {
     + '<span class="user-avatar">'+safe(userInitials(fullName))+'</span>'
     + '<span class="user-text"><span class="user-name">'+safe(fullName)+'</span><span class="user-sub">Sign out</span></span>'
     + navIcon("logout")+'</button>'
-    + '<div class="sidebar-meta"><div class="sidebar-version">'+safe(APP_VERSION)+'</div><div class="sidebar-love">Built with love by Mr Flollop 🧡</div></div>'
+    + '<div class="sidebar-meta"><div class="sidebar-version">'+safe(APP_VERSION.toUpperCase())+'</div><div class="sidebar-love">Built with love by Mr Flollop 🧡</div></div>'
     + '</div></div>';
   return html;
 }
@@ -2319,7 +2551,7 @@ function renderSheetBar() {
 }
 // Shared topbar for the non-editor views. On mobile the wordmark is followed by a small save-status dot.
 function topbarHTML(title,right) {
-  return '<div class="topbar"><span class="topbar-title"><span class="topbar-brand">🟠 ARCTURUS</span>'+indicatorHTML("ai-mobile ai-dot-only")+title+'</span>'+(right||"")+'</div>';
+  return '<div class="topbar"><span class="topbar-title">'+brandHTML()+indicatorHTML("ai-mobile ai-dot-only")+title+'</span>'+(right||"")+'</div>';
 }
 function renderMain() {
   try { renderMainInner(); } catch(e) { showCrash(e); }
@@ -2396,7 +2628,7 @@ function renderInner() {
   renderWelcomeRoot();
   renderOverlays();
 }
-// ── SIGN-IN SCREEN ───────────────────────────────────────────────
+// ── SIGN-IN SCREEN (v9: a glass card in the middle of the sky) ────
 function renderLogin() {
   const app = document.getElementById("app");
   const setup = !hubConfigured();
@@ -2405,21 +2637,18 @@ function renderLogin() {
     : (state.loginMessage || "");
   const isErr = setup || state.loginError;
   const last = lsGet(LAST_USER_KEY);
-  app.innerHTML = '<div class="login-wrap">'
-    + '<aside class="login-aside"><div class="login-mark">🟠 ARCTURUS</div>'
-    + '<p class="login-tag">Make socials <em>easier to track.</em></p>'
-    + '<div class="login-foot">Social Content Database · '+APP_VERSION+'</div></aside>'
-    + '<main class="login-main"><div class="login-card">'
-    + '<h1 class="login-title">Sign in</h1>'
-    + '<form onsubmit="event.preventDefault();doLogin(event);return false">'
-    + '<div class="form-group"><label class="form-label" for="login-user">Username</label><input class="form-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
-    + '<div class="form-group"><label class="form-label" for="login-pass">Passcode</label><input class="form-input" id="login-pass" name="password" type="password" autocomplete="current-password"></div>'
-    + '<label class="login-row"><input type="checkbox" id="login-remember" checked> Remember me on this device</label>'
+  app.innerHTML = '<div class="lg">'+spaceSceneHTML()
+    + '<div class="lg-scroll"><main class="lg-card">'
+    + '<div class="lg-brand">'+starMark()+'<h1 class="lg-word">ARCTURUS</h1><p class="lg-tag">Make socials <span>easier</span> to track.</p></div>'
+    + '<form class="lg-form" onsubmit="event.preventDefault();doLogin(event);return false">'
+    + '<div class="lg-field"><label for="login-user">USERNAME</label><input class="lg-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
+    + '<div class="lg-field"><label for="login-pass">PASSCODE</label><input class="lg-input" id="login-pass" name="password" type="password" autocomplete="current-password"></div>'
+    + '<label class="lg-remember"><input type="checkbox" id="login-remember" checked> Remember me on this device</label>'
     + '<div class="login-msg'+(isErr?' error':'')+'" id="login-msg" role="status">'+safe(msg)+'</div>'
-    + '<button class="btn btn-primary" id="login-btn" type="submit" style="width:100%;justify-content:center;padding:11px 14px">Sign in</button>'
+    + '<button class="lg-btn" id="login-btn" type="submit">Sign in</button>'
     + '</form>'
-    + '<div class="login-love">Built with love by Mr Flollop for the Sunday Treat team 🧡</div>'
-    + '</div></main></div>';
+    + '<div class="lg-love">Built with love by Mr Flollop for the Sunday Treat team 🧡</div>'
+    + '</main></div></div>';
   setTimeout(function(){
     const el = document.getElementById(last ? "login-pass" : "login-user");
     if (el && el.focus) el.focus();
@@ -2515,35 +2744,53 @@ function dismissWhatsNew() {
   state.whatsNewManual=false;
   renderOverlays();
 }
+// The little journey a note takes to Oli, then the thank-you
+function feedbackTransmitHTML(sent) {
+  let h='<div class="fbx" role="status" aria-live="polite">'
+    + '<div class="fbx-stars"></div>'
+    + '<svg class="sp-dust" aria-hidden="true"><rect width="100%" height="100%" filter="url(#d1)"/></svg>';
+  if(!sent){
+    const arc="M70 205 Q210 20 350 120";
+    h += '<div class="fbx-top">TRANSMITTING</div>'
+      + '<svg class="fbx-art" viewBox="0 0 420 300" aria-hidden="true">'
+      + '<defs><linearGradient id="fbxg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF6A2B" stop-opacity="0"/><stop offset="1" stop-color="#FFB060"/></linearGradient></defs>'
+      + '<circle cx="70" cy="205" r="16" fill="none" stroke="rgba(243,233,220,0.5)"/><circle cx="70" cy="205" r="4" fill="#F3E9DC"/>'
+      + '<text x="70" y="242" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="3" fill="#B7A892">YOU</text>'
+      + '<circle cx="350" cy="120" r="34" fill="url(#fbst)" opacity="0.85"/>'
+      + '<circle class="fbx-ring" cx="350" cy="120" r="16" fill="none" stroke="#FF6A2B" stroke-width="1.5"/>'
+      + '<circle class="fbx-ring" cx="350" cy="120" r="16" fill="none" stroke="#FF6A2B" stroke-width="1.5" style="animation-delay:0.75s"/>'
+      + '<circle cx="350" cy="120" r="5" fill="#FFF3E0"/>'
+      + '<text x="350" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="3" fill="#B7A892">OLI</text>'
+      + '<path class="fbx-trail" pathLength="1" d="'+arc+'" fill="none" stroke="url(#fbxg)" stroke-width="2" stroke-linecap="round"/>'
+      + '<circle r="5" fill="#FFE3C8"><animateMotion dur="1.05s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.5 0 0.3 1" path="'+arc+'"/></circle>'
+      + '</svg>'
+      + '<span class="sr-only">Sending your feedback to Oli</span>';
+  } else {
+    h += '<div class="fbx-done"><div class="fbx-got">FEEDBACK RECEIVED</div><div class="fbx-thanks">Thank <em>you</em>.</div><div class="fbx-sub">It all gets read.</div></div>';
+  }
+  h += '</div>';
+  return h;
+}
 function feedbackModalHTML() {
   const sending=state.feedbackSending, sent=state.feedbackSent;
-  let h='<div class="modal-overlay" onclick="if(event.target===this)closeFeedback()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="fb-h" style="width:440px">';
+  let h='<div class="modal-overlay" onclick="if(event.target===this)closeFeedback()">';
   if(sending||sent){
-    const me=userInitials((auth.profile&&auth.profile.display_name)||auth.username||"");
-    const plane='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.5 11.2 20.6 3.3c.6-.3 1.2.3 1 .9l-5.4 16.4c-.2.7-1.1.8-1.5.2l-3.9-5.6-5.9 1.9c-.7.2-1.2-.6-.8-1.1l4.6-5.6z"/></svg>';
-    h += '<div class="fb-send'+(sent?" done":"")+'" role="status" aria-live="polite">'
-      + '<div class="fb-track" aria-hidden="true"><span class="fb-end you">'+safe(me)+'</span><span class="fb-plane">'+plane+'</span><span class="fb-end oli">'+(sent?"✓":"OC")+'</span></div>'
-      + '<div class="fb-send-title" id="fb-h">'+(sent?"Sent to Oli":"On its way to Oli…")+'</div>'
-      + '<div class="fb-send-sub">'+(sent?"Thank you. It all gets read.":"Tagged with "+safe(APP_VERSION)+".")+'</div>'
-      + '</div></div></div>';
+    h += '<div class="modal fbx-modal" role="dialog" aria-modal="true" aria-label="Feedback">'+feedbackTransmitHTML(sent)+'</div></div>';
     return h;
   }
-  h += '<div class="modal-title" id="fb-h">Feedback and ideas</div>'
-    + '<div class="modal-sub">Goes straight to Oli by email, tagged with the version you are using ('+safe(APP_VERSION)+'). Bugs, ideas, anything that got in your way.</div>'
-    + '<div class="fb-type-row">';
-  FEEDBACK_TYPES.forEach(function(t){
-    const active=state.feedbackType===t.id;
-    h += '<button class="status-filter-chip" style="'+(active?"border-color:var(--accent);background:var(--accent);color:white":"")+'" onclick="setFeedbackType(\''+t.id+'\')">'+t.label+'</button>';
-  });
-  h += '</div>'
-    + '<div class="form-group"><textarea class="form-input form-textarea" id="feedback-input" style="min-height:140px" placeholder="What would make this better?" oninput="state.feedbackDraft=this.value">'+safe(state.feedbackDraft)+'</textarea></div>'
+  const n=(state.feedbackDraft||"").length;
+  h += '<div class="modal fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-h" style="width:460px">'
+    + '<div class="fb-eyebrow">FEEDBACK · '+safe(APP_VERSION.toUpperCase())+'</div>'
+    + '<h2 class="fb-head" id="fb-h">What would make it <em>better</em>?</h2>'
+    + '<div class="modal-sub">Goes straight to Oli by email, tagged with the version you are using. Bugs, ideas, anything that got in your way.</div>'
+    + '<div class="form-group"><textarea class="form-input form-textarea" id="feedback-input" style="min-height:150px" placeholder="Tell me what happened, or what you wish it did." oninput="state.feedbackDraft=this.value;updateFeedbackCount()">'+safe(state.feedbackDraft)+'</textarea></div>'
     + '<div class="login-msg'+(state.feedbackError?' error':'')+'" role="status">'+safe(state.feedbackError)
     + (state.feedbackError&&state.feedbackError.indexOf("Could not send")===0?' <button class="link-btn" type="button" onclick="emailFeedback()">Email it instead</button>':'')
     + '</div>'
-    + '<div style="display:flex;gap:8px;justify-content:flex-end">'
-    + '<button class="btn btn-ghost" onclick="closeFeedback()">Cancel</button>'
-    + '<button class="btn btn-primary" onclick="sendFeedback()">Send</button>'
-    + '</div></div></div>';
+    + '<div class="fb-foot"><span class="fb-count" id="fb-count">'+n+' character'+(n!==1?'s':'')+'</span>'
+    + '<div style="display:flex;gap:8px"><button class="btn btn-ghost" onclick="closeFeedback()">Cancel</button>'
+    + '<button class="btn fb-go" onclick="sendFeedback()">Send to Oli</button></div></div>'
+    + '</div></div>';
   return h;
 }
 function whatsNewHTML() {
@@ -2581,7 +2828,7 @@ function renderOverlays() {
   const showFb=!!(state.showFeedbackModal && auth.session);
   const showWn=!!(state.showWhatsNew && auth.session);
   const showPn=!!(state.postNow && state.postNow.ask && auth.session && !state.loading);
-  const sig=[showFb?1:0,state.feedbackType,state.feedbackSending?1:0,state.feedbackSent?1:0,state.feedbackError,showWn?(state.whatsNewManual?2:1):0,state.updateAvailable||"",showPn?state.postNow.id:"",state.postNowError].join("|");
+  const sig=[showFb?1:0,state.feedbackSending?1:0,state.feedbackSent?1:0,state.feedbackError,showWn?(state.whatsNewManual?2:1):0,state.updateAvailable||"",showPn?state.postNow.id:"",state.postNowError].join("|");
   if(sig===overlaySig) return;
   overlaySig=sig;
   let html="";
@@ -2975,7 +3222,7 @@ function renderSettings() {
   if (admin) {
     html += '<div class="card" id="people-card">'+peopleInnerHTML()+'</div>';
     html += '<div class="card"><div class="card-header"><span class="card-title">The Hub</span></div><div class="card-body"><div class="set-row">'
-      + '<div class="set-text">Everyone\'s posts live in the Arcturus Hub Google Sheet. Your own tabs are <b>'+safe(pr.tab||"—")+'</b> and <b>'+safe(pr.growth_tab||"—")+'</b>. Please keep the headings in row 1 of every tab as they are.</div>'
+      + '<div class="set-text">Everyone\'s posts live in the Arcturus Hub Google Sheet. Your own tabs are <b>'+safe(pr.tab||"-")+'</b> and <b>'+safe(pr.growth_tab||"-")+'</b>. Please keep the headings in row 1 of every tab as they are.</div>'
       + '<div class="set-actions">'+(pr.sheet_url?'<a class="btn btn-ghost" href="'+safe(pr.sheet_url)+'" target="_blank" rel="noopener">Open the Hub ↗</a>':'')+'</div></div></div></div>';
   }
   html += trackingCardHTML();
@@ -3009,7 +3256,7 @@ document.addEventListener("keydown", function(e) {
     createNewPost();
   }
 });
-// Calendar has two genuinely different layouts (mobile agenda vs desktop grid) picked by viewport width — re-render
+// Calendar has two genuinely different layouts (mobile agenda vs desktop grid) picked by viewport width. Re-render
 // it on resize so rotating a phone or resizing a window switches layout. Only when Calendar is the active view.
 let resizeTimer=null;
 window.addEventListener("resize", function(){
@@ -3039,13 +3286,13 @@ window.addEventListener("resize", function(){
     render();
     hideSplash();
   }
-  // Catch deploys that land while Arcturus is already open
   // Leaving the app saves straight away. Coming back sends anything still waiting and picks up Post now.
   function cameBack() { checkForUpdate(false); if (auth.session && !state.loading) { pumpOutbox(); maybeAskPostNow(); } }
   document.addEventListener("visibilitychange", function(){ if (document.hidden) flushForBackground(); else cameBack(); });
   window.addEventListener("pagehide", flushForBackground);
   window.addEventListener("focus", cameBack);
   window.addEventListener("online", function(){ if (auth.session) pumpOutbox(); });
+  // Catch deploys that land while Arcturus is already open
   setInterval(function(){ checkForUpdate(false); }, 10 * 60 * 1000);
   setTimeout(function(){ checkForUpdate(true); }, 4000);
 })();
