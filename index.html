@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fkteJVBpxo8PxzWx5EUOrLj0RDUqrIvndvnfXpA061M='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vOxURjercKRCZmrwGn1fyDzB/NeCzziqV//gXzNk4tA='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -970,6 +970,90 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 }
 @media (prefers-reduced-motion:reduce){.in *,.tr-wrap *,.sb-scene *,.app-space *{animation:none!important}.in .go{opacity:1;visibility:visible}.in .intro-t,.in .big,.in .tagline,.in .hud1{opacity:1}.tr-tip{opacity:1}.tr-line{stroke-dashoffset:0}.tr-end,.tr-tag{opacity:1}}
 
+
+/* v9.2.1: phone fixes (slim status bar, Filters button, editor Back and Delete, 360px header) */
+.lib-fbtn{display:none}
+.lib-fpanel{display:contents}
+@media (max-width:860px){
+  /* status bar: one slim row, icon-only refresh, menu button sits clear above it */
+  .sheet-bar{flex-wrap:nowrap;min-height:0;height:auto;padding:6px 14px calc(6px + env(safe-area-inset-bottom));gap:8px}
+  .sheet-bar .sg-text{white-space:nowrap;font-size:12px;flex:1;min-width:0}
+  .sheet-bar.ok .sg-label,.sheet-bar.load .sg-label{display:none}
+  .sheet-bar .sg-btn{padding:3px 9px;line-height:1.2}
+  .sheet-bar .sg-btn-t{display:none}
+  .sheet-bar .sg-btn-i{font-size:15px}
+  .speed-dial{bottom:calc(48px + env(safe-area-inset-bottom))}
+  .content{padding-bottom:88px}
+  .editor-form{padding-bottom:96px}
+  /* post library: search + Filters on one row, status chips scroll sideways */
+  .lib-fbtn{display:inline-flex;align-items:center;gap:6px;order:1;flex:none;padding:8px 14px;border-radius:20px;font-size:13px;font-family:var(--font-body);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2)}
+  .lib-fbtn.on{border-color:var(--accent);color:var(--accent)}
+  .lib-fbtn b{background:var(--accent);color:#140E0A;border-radius:10px;padding:0 6px;font-size:11px}
+  .filters #lib-search-input{order:0;width:auto!important;flex:1 1 0;min-width:0}
+  .lib-count{order:2;margin-left:0!important}
+  .lib-fpanel{display:none;order:3;flex:1 1 100%;flex-wrap:wrap;gap:8px;align-items:center}
+  .lib-fpanel.open{display:flex}
+  .lib-status{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;margin-bottom:12px}
+  .lib-status::-webkit-scrollbar{display:none}
+  .lib-status .status-filter-chip{flex:none;white-space:nowrap}
+  /* editor top bar: tile + status dot on the left, Back and Delete always reachable on the right */
+  .editor-topbar .hud{display:none}
+  .editor-topbar .eb-brand{font-size:0;letter-spacing:0;gap:0;margin-right:4px}
+  .editor-topbar #editor-back-btn,.editor-topbar .eb-delete{flex:none}
+  .editor-form{padding-top:18px}
+  /* calendar: narrower date field, slimmer empty tray */
+  .cal-agenda-row input[type=date]{width:128px!important;padding:6px 8px!important}
+  .cal-tray{padding:10px 14px}
+  /* intro splash footer: the two corner captions no longer print over each other */
+  .in .br{right:auto;left:20px;bottom:46px}
+}
+@media (max-width:380px){
+  .hud-c{display:none}
+  .topbar-brand{margin-right:4px}
+}
+
+/* v9.2.1: unfolded foldable (about 904 x 640): icon rail, two-column dashboard, two-column editor */
+@media (min-width:861px) and (max-width:1100px) and (max-height:760px){
+  :root{--sidebar-w:76px}
+  .sidebar-logo{padding:18px 0 6px;text-align:center}
+  .sidebar-logo-name{justify-content:center;font-size:0;gap:0;letter-spacing:0}
+  .sidebar-logo-sub,.sidebar-section-label,.sidebar-meta,.nav-new,.user-text,.user-block .nav-icon{display:none}
+  .sidebar-new{padding:10px 12px}
+  .sidebar-new .btn{font-size:0;gap:0;padding:12px 0}
+  .sidebar-new .nav-icon{width:20px;height:20px}
+  .sidebar-nav{padding:0 8px}
+  .nav-item{font-size:0;gap:0;justify-content:center;padding:12px 0}
+  .nav-item .nav-icon{width:20px;height:20px}
+  .sb-panel{margin:8px;padding:6px 0}
+  .user-block{justify-content:center;padding:6px 0;margin-top:4px;border-radius:12px}
+  .topbar{padding:22px 28px 0}
+  .content{padding:0 28px 24px}
+  .sheet-bar{padding:0 28px;height:38px}
+  /* dashboard: Last transmission + stats on the left, reach and up-next stacked on the right */
+  .content:has(> .ov-greet){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-content:start}
+  .content:has(> .ov-greet) > *{grid-column:1 / -1;margin-top:0}
+  .content:has(> .ov-greet) > .ov-greet{margin:6px 0 4px;font-size:32px}
+  .content:has(> .ov-greet) > .lt{grid-column:1;grid-row:2;padding:16px 20px;gap:14px}
+  .content:has(> .ov-greet) > .stat4{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .content:has(> .ov-greet) > .stat4 .stat-card{padding:14px 16px}
+  .content:has(> .ov-greet) > .ov-row{grid-column:2;grid-row:2 / span 2;flex-direction:column;flex-wrap:nowrap}
+  .content:has(> .ov-greet) > .ov-row > .card{flex:1 1 auto;width:100%;min-width:0}
+  .sb-panel .nav-item,.nav-item.tour{font-size:0!important;gap:0!important;justify-content:center!important;padding:12px 0!important}
+  .nav-item.tour .nav-new{display:none!important}
+  .view-h1,.view-h1.big{font-size:30px;margin-top:4px}
+  .view-sub{font-size:13px;margin-bottom:0}
+  .cal-tray{padding:10px 16px;margin-bottom:10px}
+  .content:has(> .ov-greet) > .ov-row > .card{flex:0 0 auto}
+  /* library: two columns of posts */
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* editor: fields on the left, the post itself on the right */
+  .editor-topbar .hud{display:none}
+  .editor-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:28px;align-content:start;padding-top:14px}
+  .editor-form > *{grid-column:1 / -1}
+  .editor-form > :nth-child(-n+6){grid-column:1}
+  .editor-form > :nth-child(7){grid-column:2;grid-row:1 / span 6;display:flex;flex-direction:column}
+  .editor-form > :nth-child(7) textarea{flex:1;min-height:320px}
+}
 </style>
 </head>
 <body>
@@ -1016,7 +1100,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.0";
+const APP_VERSION = "v9.2.1";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1117,7 +1201,7 @@ function renderSheetBar() {
   const s = signalInfo();
   return '<div class="sheet-bar ' + s.k + '" id="sheet-bar" role="status">' + SIG_ICON
     + '<span class="sg-label">' + safe(s.label) + '</span><span class="sg-text" id="sheet-bar-msg">' + safe(s.text) + '</span>'
-    + '<button class="sg-btn" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button></div>';
+    + '<button class="sg-btn" aria-label="Refresh" data-on-click="call" data-fn="loadFromSheet"><span class="sg-btn-i">↻</span><span class="sg-btn-t"> Refresh</span></button></div>';
 }
 function updateSheetBar() {
   const bar = document.getElementById("sheet-bar");
@@ -1345,6 +1429,11 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.1", date:"1 Dec 2026", signOut:false, items:[
+    {i:"overview", t:"Roomier on phones.", d:"The status bar is now one slim line, the menu button sits clear above it, and the Post Library tucks its filters behind a single Filters button so your posts start higher up."},
+    {i:"check", t:"Back is back.", d:"The editor's Back and Delete buttons could slip off the edge of a phone screen. They are now always in reach."},
+    {i:"layers", t:"Made for a folding phone.", d:"Opened out, Arcturus shows a slim rail, a two-column dashboard, a two-up library and an editor with your post text alongside the fields."}
+  ]},
   {version:"v9.2.0", date:"1 Dec 2026", items:[
     {i:"spark", t:"Open at light speed.", d:"Your last posts are on screen the moment Arcturus opens, while the freshest copy is fetched from the Hub in the background."},
     {i:"lock", t:"Shields up.", d:"Arcturus now only talks to the places it needs, and every screen is guarded by a new set of safety checks."},
@@ -2590,6 +2679,7 @@ function cardDisplayDate(p) {
   }
   return {date:p.updated_at,style:null};
 }
+function toggleFilters() { state.filtersOpen=!state.filtersOpen; renderMain(); }
 function setStatusFilter(id) { state.statusFilter=id; renderMain(); }
 function statusFilterMatches(p) {
   const f=state.statusFilter;
@@ -2617,6 +2707,9 @@ function renderLibrary() {
   let html = '<div class="content">'
     + '<div class="filters">'
     + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">';
+  const activeFilters=(state.filterPillar?1:0)+(state.filterPlatform?1:0);
+  html += '<button type="button" class="lib-fbtn'+((state.filtersOpen||activeFilters)?" on":"")+'" aria-expanded="'+(!!state.filtersOpen)+'" data-on-click="call" data-fn="toggleFilters">Filters'+(activeFilters?' <b>'+activeFilters+'</b>':'')+'</button>'
+    + '<div class="lib-fpanel'+(state.filtersOpen?" open":"")+'">';
   PILLARS.forEach(function(p){
     const active=state.filterPillar===p.id;
     html += '<button class="pillar-dot-chip '+(active?"active":"")+'" style="'+(active?"background:"+lift(p.color):"")+'" data-on-click="filterPillar" data-a="'+p.id+'"><span class="dot" style="background:'+(active?"#140E0A":lift(p.color))+'"></span>'+safe(p.short)+'</button>';
@@ -2626,11 +2719,11 @@ function renderLibrary() {
     const active=state.filterPlatform===p.id;
     html += '<button class="platform-toggle-btn '+(active?"active":"")+'" aria-label="'+safe(p.label)+'" data-on-click="filterPlatform" data-a="'+p.id+'">'+platformBadge(p.id,14)+'</button>';
   });
-  html += '</div>'
-    + '<span style="margin-left:auto;font-size:12px;color:var(--text3);font-family:var(--font-mono)">'+filtered.length+' post'+(filtered.length!==1?"s":"")+'</span></div>';
+  html += '</div></div>'
+    + '<span class="lib-count" style="margin-left:auto;font-size:12px;color:var(--text3);font-family:var(--font-mono)">'+filtered.length+' post'+(filtered.length!==1?"s":"")+'</span></div>';
   // Status filter: Unposted (default, everything except published), then each status, then All last.
   const sf=state.statusFilter;
-  html += '<div class="filters">';
+  html += '<div class="filters lib-status">';
   html += '<button class="status-filter-chip" style="'+(sf==="unposted"?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" data-on-click="call" data-fn="setStatusFilter" data-a="unposted">Unposted</button>';
   STATUSES.forEach(function(s){
     const active=sf===s.id;
@@ -4287,7 +4380,7 @@ window.addEventListener("resize", function(){
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext};
+const SAFE_CALLS = {toggleFilters:toggleFilters,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
