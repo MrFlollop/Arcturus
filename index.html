@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vOxURjercKRCZmrwGn1fyDzB/NeCzziqV//gXzNk4tA='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t9M3JZ0oznQn8ASJbmsoFYjfgHm5dEi5ysVADvLHqTk='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -228,7 +228,7 @@ input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-
 .cal-agenda-day-label{font-size:11px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:6px;padding:0 2px}
 .cal-agenda-day-label.today{color:var(--accent);font-weight:600}
 .cal-agenda-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;box-shadow:var(--shadow)}
-@media (max-width: 860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .sidebar{display:none}
   .app{padding-bottom:0}
   .main{width:100%}
@@ -358,7 +358,7 @@ a.btn{text-decoration:none}
 .passcode-box b.code{display:block;font-family:var(--font-mono);font-size:20px;letter-spacing:0.08em;color:var(--text);margin:6px 0 10px;word-break:break-all;user-select:all}
 .passcode-box p{font-size:12px;color:var(--text2);line-height:1.5}
 .add-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px}
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .login-wrap{flex-direction:column}
   .login-main{align-items:flex-start;padding:24px 16px}
   .flow{grid-template-columns:minmax(0,1fr)}
@@ -462,7 +462,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 @keyframes spPulse{0%,100%{opacity:0.5}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.space *,.splash *,.fbx *{animation:none!important}}
 /* On phones the drifting layers stay still, so the soft edge of the star is drawn once and not on every frame */
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .sp-sun .l,.sp-dust.da{animation:none}
   .sp-label{left:28px}
   .sp-cap{left:24px;right:24px;max-width:none;font-size:10px;letter-spacing:0.1em;bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -493,7 +493,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .sp-stage.s1{left:0;width:160px}.sp-stage.s2{left:30%;width:170px}.sp-stage.s3{left:62%;width:200px}
 .sp-stage em{display:block;font-style:normal;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--star)}
 .sp-stage span{display:block;font-size:15px;margin-top:6px;color:#F3E9DC}
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .sp-hero .star{width:80px;height:80px}
   .sp-word{font-size:24px}
   .sp-tag{font-size:21px}
@@ -529,7 +529,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .lg-btn:active{transform:scale(0.98)}
 .lg-btn:disabled{opacity:0.7;cursor:default}
 .lg-love{margin-top:22px;text-align:center;font-size:13px;line-height:1.5;color:#B7A892}
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .lg-card{padding:30px 22px 24px}
   .lg-word{font-size:22px}
 }
@@ -560,7 +560,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 @keyframes fbxTrail{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fbxRing{0%{transform:scale(0.4);opacity:0}15%{opacity:0.9}100%{transform:scale(2.4);opacity:0}}
 @keyframes fbxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media (max-width:860px){.fb-head{font-size:30px}.fbx-thanks{font-size:36px}}
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){.fb-head{font-size:30px}.fbx-thanks{font-size:36px}}
 @media (max-height:640px){.lg .sp-cap{display:none}}
 
 /* =================================================================
@@ -933,7 +933,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 .tr-lock{position:absolute;inset:0;z-index:2;cursor:not-allowed}
 
 @media (max-width:1000px){.hud-s{display:none}}
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   :root{--sidebar-w:0px}
   .app-space{left:0}
   .topbar{padding:max(24px,env(safe-area-inset-top)) 16px 0;align-items:center;flex-wrap:nowrap}
@@ -974,7 +974,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 /* v9.2.1: phone fixes (slim status bar, Filters button, editor Back and Delete, 360px header) */
 .lib-fbtn{display:none}
 .lib-fpanel{display:contents}
-@media (max-width:860px){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   /* status bar: one slim row, icon-only refresh, menu button sits clear above it */
   .sheet-bar{flex-wrap:nowrap;min-height:0;height:auto;padding:6px 14px calc(6px + env(safe-area-inset-bottom));gap:8px}
   .sheet-bar .sg-text{white-space:nowrap;font-size:12px;flex:1;min-width:0}
@@ -1013,7 +1013,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 }
 
 /* v9.2.1: unfolded foldable (about 904 x 640): icon rail, two-column dashboard, two-column editor */
-@media (min-width:861px) and (max-width:1100px) and (max-height:760px){
+@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:760px){
   :root{--sidebar-w:76px}
   .sidebar-logo{padding:18px 0 6px;text-align:center}
   .sidebar-logo-name{justify-content:center;font-size:0;gap:0;letter-spacing:0}
@@ -1030,20 +1030,20 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .content{padding:0 28px 24px}
   .sheet-bar{padding:0 28px;height:38px}
   /* dashboard: Last transmission + stats on the left, reach and up-next stacked on the right */
-  .content:has(> .ov-greet){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-content:start}
-  .content:has(> .ov-greet) > *{grid-column:1 / -1;margin-top:0}
-  .content:has(> .ov-greet) > .ov-greet{margin:6px 0 4px;font-size:32px}
-  .content:has(> .ov-greet) > .lt{grid-column:1;grid-row:2;padding:16px 20px;gap:14px}
-  .content:has(> .ov-greet) > .stat4{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .content:has(> .ov-greet) > .stat4 .stat-card{padding:14px 16px}
-  .content:has(> .ov-greet) > .ov-row{grid-column:2;grid-row:2 / span 2;flex-direction:column;flex-wrap:nowrap}
-  .content:has(> .ov-greet) > .ov-row > .card{flex:1 1 auto;width:100%;min-width:0}
+  .content.is-ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;align-content:start}
+  .content.is-ov > *{grid-column:1 / -1;margin-top:0}
+  .content.is-ov > .ov-greet{margin:6px 0 4px;font-size:32px}
+  .content.is-ov > .lt{grid-column:1;grid-row:2;padding:16px 20px;gap:14px}
+  .content.is-ov > .stat4{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .content.is-ov > .stat4 .stat-card{padding:14px 16px}
+  .content.is-ov > .ov-row{grid-column:2;grid-row:2 / span 2;flex-direction:column;flex-wrap:nowrap}
+  .content.is-ov > .ov-row > .card{flex:1 1 auto;width:100%;min-width:0}
   .sb-panel .nav-item,.nav-item.tour{font-size:0!important;gap:0!important;justify-content:center!important;padding:12px 0!important}
   .nav-item.tour .nav-new{display:none!important}
   .view-h1,.view-h1.big{font-size:30px;margin-top:4px}
   .view-sub{font-size:13px;margin-bottom:0}
   .cal-tray{padding:10px 16px;margin-bottom:10px}
-  .content:has(> .ov-greet) > .ov-row > .card{flex:0 0 auto}
+  .content.is-ov > .ov-row > .card{flex:0 0 auto}
   /* library: two columns of posts */
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* editor: fields on the left, the post itself on the right */
@@ -1054,6 +1054,73 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .editor-form > :nth-child(7){grid-column:2;grid-row:1 / span 6;display:flex;flex-direction:column}
   .editor-form > :nth-child(7) textarea{flex:1;min-height:320px}
 }
+
+/* v9.2.3: one idea of "phone" (<=600px, or a narrow window with a mouse, or a landscape phone). An unfolded foldable
+   or a tablet (601 to 1100px, touch) now gets the slim rail layout instead of the phone layout. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.nav-icon{display:inline-block;vertical-align:middle}
+.tag .nav-icon,.status-chip .nav-icon,.embargo-section-divider .nav-icon{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
+.btn .nav-icon{width:13px;height:13px;margin-right:2px}
+.speed-dial-btn .nav-icon{width:20px;height:20px;opacity:1}
+/* iOS zooms into any field under 16px on focus, on every touch screen and not only phones */
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+/* fluid type for touch screens: grows with the screen, never to poster size */
+@media (pointer:coarse){
+  .view-h1{font-size:clamp(22px,4.4vw,28px);margin-top:14px}
+  .view-h1.big,.ov-greet{font-size:clamp(24px,5vw,32px)}
+  .view-sub{font-size:clamp(12.5px,2.4vw,14px)}
+  .lt-big .lt-hl{font-size:clamp(22px,4.8vw,28px)}
+  .stat-value{font-size:clamp(20px,4.4vw,26px);min-height:0}
+  .alltime-grid .stat-value{font-size:clamp(18px,4vw,22px)}
+  .modal-title{font-size:20px}
+  .welcome-title{font-size:clamp(24px,5vw,30px)}
+  .login-title,.whatsnew-version{font-size:clamp(26px,6vw,34px)}
+  .wn-ver{font-size:clamp(40px,11vw,60px)}
+  .wn-what{font-size:clamp(18px,4.2vw,24px)}
+  .fb-head{font-size:clamp(24px,5.6vw,30px)}
+  .fbx-thanks{font-size:clamp(28px,7vw,36px)}
+  .sp-word{font-size:clamp(24px,6vw,32px)}
+  .sp-tag,.lg-tag{font-size:clamp(16px,3.6vw,20px)}
+  .tr-title{font-size:20px}
+}
+/* the foldable rail: phone-sized headline rules above must not undo the rail */
+@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse){
+  .topbar{height:calc(var(--header-h) + 18px)}
+  .content.is-ov > .ov-greet{font-size:clamp(26px,3.6vw,32px)}
+  .view-h1,.view-h1.big{margin-top:6px}
+}
+/* narrow unfolded (about 640px upright): one column so nothing is squeezed */
+@media (min-width:601px) and (max-width:760px) and (min-height:480px) and (pointer:coarse){
+  .content.is-ov{display:block}
+  .post-grid{grid-template-columns:minmax(0,1fr)}
+  .editor-form{display:block}
+  .editor-form > :nth-child(7){display:block}
+  .editor-form > :nth-child(7) textarea{min-height:240px}
+  .stat4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* TOUCH PERFORMANCE: the sky is drawn from still gradients. The live version used full-screen fractal-noise filters,
+   blend modes, masks, blurred 1100px discs and background blur, which is what made iPhone and the foldable slow. */
+@media (hover:none) and (pointer:coarse){
+  .sb-dust,.sb-rim,.sb-sun,.sb-embers,.app-space .as-dust{display:none!important}
+  .sb-bg{background:radial-gradient(140% 36% at 50% 104%,rgba(255,106,43,0.5) 0%,rgba(178,60,11,0.26) 42%,transparent 74%),radial-gradient(120% 70% at 100% 0%,#2b1409 0%,#130c09 46%,#07060a 100%)}
+  .sp-dust,.sp-sun .l,.sp-grain,.sp-embers{display:none!important}
+  .sp-sun{filter:none!important}
+  .sp-rim{filter:none!important;animation:none!important;box-shadow:0 -4px 22px rgba(255,120,40,0.4)}
+  .space,.sp-halo,.sp-sun,.sp-rim{will-change:auto}
+  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .lg-card{background:rgba(14,9,7,0.84)}
+  .wn-item{background:rgba(12,8,6,0.84)}
+  .wn-foot{background:rgba(10,6,5,0.92)}
+  .sp-cap{background:rgba(10,6,4,0.86)}
+  .modal-overlay{background:rgba(5,3,3,0.72)}
+  .tr-tip{background:rgba(14,9,7,0.94)}
+  .in .warp,.in .glow,.in .flash,.in .ring{display:none!important}
+  .in .big.t{animation-name:titleInL}
+  .in .big.n{animation-name:nineInL}
+  #xhair{display:none!important}
+}
+@keyframes titleInL{0%{opacity:0;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes nineInL{0%{opacity:0;transform:scale(2.2)}58%{opacity:1;transform:scale(0.94)}100%{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -1100,7 +1167,7 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.1";
+const APP_VERSION = "v9.2.3";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1429,6 +1496,12 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.3", date:"1 Dec 2026", signOut:false, items:[
+    {i:"layers", t:"Fits a folding phone properly.", d:"Opened out, Arcturus now uses the slim rail and wider layout whether you hold it upright or sideways. The round menu button is kept for ordinary phones."},
+    {i:"overview", t:"Calmer type.", d:"Headlines and numbers now scale smoothly with the screen instead of jumping to poster sizes, and tapping a box no longer zooms the page."},
+    {i:"spark", t:"Much lighter to run.", d:"The night sky on touch screens is now a simple still picture, so scrolling and switching views are far quicker."},
+    {i:"check", t:"No more emoji.", d:"The menu and the small badges now use the same clean line icons as everything else."}
+  ]},
   {version:"v9.2.1", date:"1 Dec 2026", signOut:false, items:[
     {i:"overview", t:"Roomier on phones.", d:"The status bar is now one slim line, the menu button sits clear above it, and the Post Library tucks its filters behind a single Filters button so your posts start higher up."},
     {i:"check", t:"Back is back.", d:"The editor's Back and Delete buttons could slip off the edge of a phone screen. They are now always in reach."},
@@ -1516,6 +1589,10 @@ const NAV_ICONS = {
   layers:'<polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17 12 22 21 17"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
   check:'<circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  repeat:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   pencil:'<path d="M4 20h4L19 9l-4-4L4 16z"/><line x1="13" y1="7" x2="17" y2="11"/>',
   sliders:'<line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
@@ -1791,18 +1868,18 @@ function statusTag(id) {
 function photoBriefTag(post) {
   const brief=(post.photo_brief||"").trim();
   if(!brief) return "";
-  return '<span class="tag" style="background:#E3B45A22;color:#E3B45A" title="'+safe(brief)+'">📷 Brief</span>';
+  return '<span class="tag" style="background:#E3B45A22;color:#E3B45A" title="'+safe(brief)+'">'+navIcon("camera")+'Brief</span>';
 }
 function embargoTag(post) {
   if(!parseBool(post.embargoed)) return "";
-  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A">🔒 Embargo</span>';
+  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A">'+navIcon("lock")+'Embargo</span>';
 }
 // A post is "overdue" only when it's still Ready (never went out) and its scheduled date has already passed.
 function isOverdue(post) {
   return post.status==="ready" && post.suggested_date && new Date(post.suggested_date).getTime() < new Date().setHours(0,0,0,0);
 }
 function overdueBadge() {
-  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A" title="Scheduled date has passed. Reschedule or publish.">⚠️ Overdue</span>';
+  return '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A" title="Scheduled date has passed. Reschedule or publish.">'+navIcon("alert")+'Overdue</span>';
 }
 function toggleEmbargo(postId) {
   editorState.embargoed=!editorState.embargoed;
@@ -1814,7 +1891,7 @@ function toggleEmbargo(postId) {
 }
 function renderEmbargoCheck() {
   const checked=!!editorState.embargoed;
-  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#FF8A7A;background:#FF8A7A14;color:#FF8A7A":"")+'" data-on-click="call" data-fn="toggleEmbargo" data-a="'+editorState._postId+'">🔒 Under embargo</button>';
+  return '<button type="button" class="status-chip" aria-pressed="'+checked+'" style="'+(checked?"border-color:#FF8A7A;background:#FF8A7A14;color:#FF8A7A":"")+'" data-on-click="call" data-fn="toggleEmbargo" data-a="'+editorState._postId+'">'+navIcon("lock")+'Under embargo</button>';
 }
 let toastTimer;
 function showToast(msg,isError) {
@@ -1967,7 +2044,7 @@ function isRated(post) {
 // Only the Tracking state is tagged. A post that has finished tracking simply shows its verdict (or nothing).
 function metricsStatusTag(post) {
   if(!isTracking(post)) return "";
-  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">♻️ Tracking</span>';
+  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Tracking</span>';
 }
 // Gates verdict display on lock status rather than trusting post.verdict alone.
 function lockedVerdictBadge(post) {
@@ -2754,7 +2831,7 @@ function renderLibrary() {
       html += '<div class="empty"><div class="empty-title">No posts match</div><div class="empty-sub">Everything here is embargoed. See below.</div></div>';
     }
     if(embargoedReady.length>0){
-      html += '<div class="embargo-section-divider"><span>🔒 Embargoed: ready, but not cleared to post</span></div>';
+      html += '<div class="embargo-section-divider"><span>'+navIcon("lock")+'Embargoed: ready, but not cleared to post</span></div>';
       html += '<div class="post-grid">';
       embargoedReady.forEach(function(p){ html += postCardHTML(p); });
       html += '</div>';
@@ -2818,13 +2895,14 @@ function calCardHTML(post) {
   return '<div class="cal-card" '+(draggable?'draggable="true"':'')+' style="'+style+'" '
     + (draggable?'data-on-dragstart="dragPost" data-a="'+post.id+'" ':'')
     + 'data-on-click="stopNavEditor" data-a="'+post.id+'" title="'+(overdue?"Overdue: ":"")+safe(post.title)+'">'
-    + (overdue?'<span style="flex-shrink:0">⚠️</span>':platformBadge(post.platform,10))
+    + (overdue?'<span style="flex-shrink:0;color:#FF8A7A">'+navIcon("alert")+'</span>':platformBadge(post.platform,10))
     + '<span style="overflow:hidden;text-overflow:ellipsis">'+safe(post.title||"Untitled")+'</span></div>';
 }
 // Mobile gets a genuinely different layout: an agenda list, one row per day that has something, tap-to-reschedule
 // instead of drag (touch drag-and-drop across a scrolling list is unreliable).
+const PHONE_MQ = "(max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse)";
 function isMobileViewport() {
-  return window.innerWidth <= 860;
+  return window.matchMedia ? window.matchMedia(PHONE_MQ).matches : window.innerWidth <= 600;
 }
 function renderCalendar() {
   return isMobileViewport() ? renderCalendarAgenda() : renderCalendarDesktop();
@@ -2873,7 +2951,7 @@ function renderCalendarAgenda() {
       const overdue=isOverdue(p);
       const c=calCardColor(p);
       html += '<div class="cal-agenda-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'" style="cursor:pointer;border-left:3px solid '+c.fg+'">'
-        + (overdue?'<span>⚠️</span>':platformBadge(p.platform,16))
+        + (overdue?'<span style="color:#FF8A7A">'+navIcon("alert")+'</span>':platformBadge(p.platform,16))
         + '<span style="flex:1;min-width:0;font-size:13px">'+safe(p.title||"Untitled")+'</span>'
         + (p.status==="ready"?'<input type="date" class="form-input" style="width:150px;flex-shrink:0;padding:6px 8px" value="'+dateStr+'" data-on-click="stop" data-on-change="suggestedDateSetStop" data-a="'+p.id+'">':'<span class="tag" style="background:#10B98118;color:#10B981">Published</span>')
         + '</div>';
@@ -3002,7 +3080,7 @@ function renderPostUrlBlock() {
     const isUrl = /^https?:\/\//.test(editorState.post_url);
     return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
       + (isUrl ? '<a href="'+safe(editorState.post_url)+'" target="_blank" rel="noopener" class="post-url-link">View post ↗</a>' : '<span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">'+safe(editorState.post_url)+'</span>')
-      + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openUrlPrompt">✏️ Edit</button>'
+      + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openUrlPrompt">'+navIcon("pencil")+'Edit</button>'
       + '</div>';
   }
   return '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openUrlPrompt">+ Add '+platLabel+' URL</button>';
@@ -3085,7 +3163,7 @@ function renderPublishedDateBlock() {
   }
   return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
     + '<div class="published-date-field"><div class="published-date-dot"></div><span>Published '+formatDateTime(editorState.published_at)+'</span></div>'
-    + '<button class="btn btn-ghost btn-sm" data-on-click="pubDateEdit">✏️ Edit</button>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="pubDateEdit">'+navIcon("pencil")+'Edit</button>'
     + '</div>';
 }
 function savePublishedDate() {
@@ -3157,7 +3235,7 @@ function renderEditor(post) {
     + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
     + '<div class="form-group"><label class="form-label">Body Text</label>'
     + '<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px">'
-    + '<button class="btn btn-copy" data-on-click="copyBody">📋 Copy text</button>'
+    + '<button class="btn btn-copy" data-on-click="copyBody">'+navIcon("copy")+'Copy text</button>'
     + '</div>'
     + '<textarea class="form-input form-textarea tall" maxlength="49000" data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
     + '<div class="word-count-row"><span class="word-count-text" id="word-count-display">'+wordCountHTML()+'</span></div>'
@@ -3386,18 +3464,18 @@ function speedDialGo(action) {
 function renderSpeedDial() {
   const open = state.speedDialOpen;
   const items = [
-    {action:"feedback", label:"Feedback", icon:"💬"},
-    {action:"notes", label:"Release notes", icon:"📝"},
-    {action:"settings", label:"Settings", icon:"⚙️"},
-    {action:"calendar", label:"Calendar", icon:"📅"},
-    {action:"library", label:"Post Library", icon:"📋"},
-    {action:"overview", label:"Overview", icon:"🏠"},
-    {action:"new", label:"New Post", icon:"➕"},
+    {action:"feedback", label:"Feedback", icon:"feedback"},
+    {action:"notes", label:"Release notes", icon:"notes"},
+    {action:"settings", label:"Settings", icon:"settings"},
+    {action:"calendar", label:"Calendar", icon:"calendar"},
+    {action:"library", label:"Post Library", icon:"library"},
+    {action:"overview", label:"Overview", icon:"overview"},
+    {action:"new", label:"New Post", icon:"plus"},
   ];
   let html = '<div class="speed-dial-scrim'+(open?" open":"")+'" data-on-click="call" data-fn="toggleSpeedDial"></div>';
   html += '<div class="speed-dial'+(open?" open":"")+'">';
   items.forEach(function(it){
-    html += '<div class="speed-dial-item"><span class="speed-dial-label" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+it.label+'</span><button type="button" class="speed-dial-btn secondary" aria-label="'+it.label+'" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+it.icon+'</button></div>';
+    html += '<div class="speed-dial-item"><span class="speed-dial-label" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+it.label+'</span><button type="button" class="speed-dial-btn secondary" aria-label="'+it.label+'" data-on-click="call" data-fn="speedDialGo" data-a="'+it.action+'">'+navIcon(it.icon)+'</button></div>';
   });
   html += '<button type="button" class="speed-dial-main" aria-label="Menu" aria-expanded="'+open+'" data-on-click="call" data-fn="toggleSpeedDial">'+(open?CLOSE_SVG:BURGER_SVG)+'</button>';
   html += '</div>';
@@ -3451,6 +3529,7 @@ function renderMainInner() {
     html=topbarHTML("Overview")+open+renderOverview()+'</div>';
   }
   main.innerHTML=html+renderSheetBar();
+  { const ovc=main.querySelector(".content"); if(ovc&&ovc.querySelector(":scope > .ov-greet")) ovc.classList.add("is-ov"); }
   lastViewKey=key;
   if(!arrived&&snap&&snap.key===key&&snap.top>0){
     const el=main.querySelector(".content, .editor-form");
@@ -4107,7 +4186,7 @@ function renderSettings() {
   html += trackingCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
     + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b></div>'
-    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="openReleaseNotes">📝 Release notes</button><button class="btn btn-ghost" data-on-click="call" data-fn="openFeedback">💬 Send feedback</button></div></div></div></div>';
+    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="openReleaseNotes">'+navIcon("notes")+'Release notes</button><button class="btn btn-ghost" data-on-click="call" data-fn="openFeedback">'+navIcon("feedback")+'Send feedback</button></div></div></div></div>';
   html += '</div></div>';
   return html;
 }
@@ -4139,10 +4218,13 @@ document.addEventListener("keydown", function(e) {
 // Calendar has two genuinely different layouts (mobile agenda vs desktop grid) picked by viewport width. Re-render
 // it on resize so rotating a phone or resizing a window switches layout. Only when Calendar is the active view.
 let resizeTimer=null;
+let lastPhone=(window.matchMedia?window.matchMedia(PHONE_MQ).matches:false);
 window.addEventListener("resize", function(){
   clearTimeout(resizeTimer);
   resizeTimer=setTimeout(function(){
-    if(state.view==="calendar") renderMain();
+    const nowPhone=isMobileViewport();
+    if(nowPhone!==lastPhone){ lastPhone=nowPhone; if(auth.session) renderMain(); }
+    else if(state.view==="calendar") renderMain();
   },150);
 });
 // ── v9.1: "INTRODUCING ARCTURUS 9" AND ASTRONAUT ONBOARDING ──────
