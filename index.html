@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jlg1WDLt32eujwIuttHQeVYFw1LvOWFxWSNWIyzpGHc='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Q65x30Bg8OhVBjyMUTrynlnXFFfCBk8I/KUZgiJCfo='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -758,8 +758,6 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
 .lt-dot{width:8px;height:8px;border-radius:50%;flex:none}
 .lt-title{font-weight:600;font-size:16px;margin-top:8px;color:var(--text)}
 .lt-x{font-weight:300;font-size:13px;line-height:1.5;margin-top:4px;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lt-stats{display:flex;gap:26px}
-.lt-stats .v{font-weight:600;font-size:20px;margin-top:4px;color:var(--text)}
 .chip-mono{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;padding:3px 7px;border-radius:4px;background:rgba(255,255,255,0.1);color:var(--text);flex:none}
 .stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .stat4 .stat-card{padding:18px 20px}
@@ -952,7 +950,6 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .lt{padding:18px;gap:16px;margin-top:20px}
   .lt-big .lt-hl{font-size:30px}
   .lt-div{display:none}
-  .lt-stats{width:100%}
   .stat4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat4 .stat-card{padding:14px}
   .stat-value{font-size:26px;min-height:26px}
@@ -1185,7 +1182,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.4";
+const APP_VERSION = "v9.2.5";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1312,7 +1309,6 @@ function lastTransmissionHTML() {
   const last = pubs[0], n = dayDiff(last.published_at);
   const big = n === 0 ? '<span class="lt-hl">Today</span><span class="lt-since">you posted</span>' : '<span class="lt-hl">' + plural(n, "day") + '</span><span class="lt-since">since your last post</span>';
   const def = getPlatformDef(last.platform);
-  const num = function(f){ const v = fmtNum(last[f]); return v === null ? "-" : v; };
   const excerpt = String(last.body || "").replace(/\s+/g, " ").trim().slice(0, 200);
   return '<div class="card lt" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+last.id+'">'
     + '<div class="lt-main">' + orb + '<div><div class="lt-label">LAST TRANSMISSION</div><div class="lt-big">' + big + '</div></div></div>'
@@ -1320,9 +1316,7 @@ function lastTransmissionHTML() {
     + '<div class="lt-post"><div class="lt-meta"><span class="lt-dot" style="background:' + platUI(def.id) + '"></span>' + safe(def.label) + ' · ' + safe(formatDate(last.published_at)) + '</div>'
     + '<div class="lt-title">' + (safe(last.title) || "Untitled post") + '</div>'
     + (excerpt ? '<div class="lt-x">' + safe(excerpt) + '</div>' : '') + '</div>'
-    + '<div class="lt-stats"><div><div class="mini-label">VIEWS</div><div class="v">' + num("views") + '</div></div>'
-    + '<div><div class="mini-label">LIKES</div><div class="v">' + num("likes") + '</div></div>'
-    + '<div><div class="mini-label">COMMENTS</div><div class="v">' + num("comments") + '</div></div></div></div>';
+    + '</div>';
 }
 function stat4HTML() {
   const real = state.posts.filter(function(p){ return !isSystemRow(p); });
@@ -1514,6 +1508,11 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.5", date:"2 Dec 2026", signOut:false, items:[
+    {i:"check", t:"Tap away from Payload delivered.", d:"Once your feedback has gone, you can tap outside the thank-you screen, or press Escape, to close it straight away."},
+    {i:"layers", t:"A cleaner Last Transmission card.", d:"The views, likes and comments are gone from the card, as they are not tracked here. It now shows just the days since your last post and the post itself."},
+    {i:"notes", t:"No more doubled-up buttons in Settings.", d:"Release notes and Send feedback now live in the side menu only, so the About card just shows your version."}
+  ]},
   {version:"v9.2.4", date:"2 Dec 2026", signOut:false, items:[
     {i:"check", t:"Skip the tour.", d:"A Skip button now sits on the opening screen and on every step of the Astronaut onboarding, so you can leave whenever you like. The tour stays in the menu if you want it later."},
     {i:"notes", t:"Smaller release notes on phones.", d:"This page now uses smaller type on touch screens, so more of it fits without scrolling."}
@@ -2418,7 +2417,8 @@ function openFeedback() {
   renderOverlays();
 }
 function closeFeedback() {
-  if(state.feedbackSending||state.feedbackSent) return;
+  if(state.feedbackSending) return;
+  state.feedbackSent=false;
   state.showFeedbackModal=false;
   state.feedbackError="";
   renderOverlays();
@@ -2448,9 +2448,10 @@ async function sendFeedback() {
     const rest=Math.max(0,2600-(Date.now()-started));
     if(rest) await new Promise(function(r){ setTimeout(r,rest); });
     state.feedbackDraft=""; state.feedbackSending=false; state.feedbackSent=true;
+    const tok=state.feedbackTok=Date.now();
     renderOverlays();
     setTimeout(function(){
-      if(!state.feedbackSent) return;
+      if(!state.feedbackSent||state.feedbackTok!==tok) return;
       state.feedbackSent=false; state.showFeedbackModal=false;
       renderOverlays();
     },3200);
@@ -4208,7 +4209,7 @@ function renderSettings() {
   html += trackingCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
     + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b></div>'
-    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="openReleaseNotes">'+navIcon("notes")+'Release notes</button><button class="btn btn-ghost" data-on-click="call" data-fn="openFeedback">'+navIcon("feedback")+'Send feedback</button></div></div></div></div>';
+    + '</div></div></div>';
   html += '</div></div>';
   return html;
 }
