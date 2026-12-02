@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t9M3JZ0oznQn8ASJbmsoFYjfgHm5dEi5ysVADvLHqTk='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jlg1WDLt32eujwIuttHQeVYFw1LvOWFxWSNWIyzpGHc='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -876,6 +876,8 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 .in .big.n{margin-left:clamp(12px,2.2vw,30px);animation:nineIn 1s 2.9s cubic-bezier(0.2,0.8,0.2,1) both}
 .in .tagline{font-weight:300;font-size:clamp(16px,1.8vw,24px);color:#E3D5C0;margin-top:34px;animation:fadeUp 1s 4.1s ease-out both}
 .in .go{margin-top:40px;height:38px;padding:0 20px;border:0;border-radius:3px;background:var(--accent);color:#140E0A;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:0.2em;cursor:pointer;opacity:0;visibility:hidden;animation:btnIn 0.8s 5.4s ease-out both,btnpulse 2.4s 6.2s ease-in-out infinite}
+.in .skip{position:absolute;left:50%;bottom:calc(max(34px,env(safe-area-inset-bottom)) + 52px);transform:translateX(-50%);z-index:3;height:44px;padding:0 20px;border:1px solid rgba(243,233,220,0.3);border-radius:3px;background:rgba(10,6,5,0.5);color:#E3D5C0;font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;white-space:nowrap;cursor:pointer;animation:fadeIn 0.8s 0.4s ease-out both}
+.in .skip:hover{color:#FFD9A8;border-color:rgba(255,138,61,0.7)}
 .in .flash{inset:0;position:absolute;pointer-events:none;background:radial-gradient(circle at 50% 50%,#FFF3E0 0%,#FFB070 40%,transparent 80%);animation:flashIn 1.3s 2s ease-out both}
 .in .flash.two{background:#FFE2C8;animation:flashIn 0.9s 2.9s ease-out both}
 @keyframes glowIn{0%{opacity:0;transform:scale(0.4)}100%{opacity:1;transform:scale(1)}}
@@ -918,6 +920,8 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 .tr-dots span{height:6px;border-radius:1px;background:rgba(243,233,220,0.3);width:6px}
 .tr-dots span.on{background:#FF8A3D;width:22px}
 .tr-btns{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
+.tr-skip{margin-right:auto;height:44px;padding:0 4px;border:0;background:transparent;color:rgba(243,233,220,0.62);font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;cursor:pointer}
+.tr-skip:hover{color:#FFD9A8}
 .tr-back{height:44px;padding:0 18px;border-radius:3px;border:1px solid rgba(243,233,220,0.3);background:transparent;color:#F3E9DC;font-family:inherit;font-size:15px;cursor:pointer}
 .tr-back:disabled{opacity:0.4;cursor:default}
 .tr-nextw{position:relative;display:inline-block}
@@ -1082,6 +1086,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .sp-word{font-size:clamp(24px,6vw,32px)}
   .sp-tag,.lg-tag{font-size:clamp(16px,3.6vw,20px)}
   .tr-title{font-size:20px}
+  /* v9.2.4: release notes ("What's New") a step smaller on touch screens */
+  .wn-ver{font-size:clamp(34px,9.5vw,50px)}
+  .wn-what{font-size:clamp(16px,3.6vw,20px)}
+  .wn-item{padding:11px 13px;gap:12px}
+  .wn-item .ic{width:28px;height:28px}
+  .wn-item b{font-size:15px}
+  .wn-item p{font-size:13px;line-height:1.4}
+  .wn-item.old b{font-size:14px}
+  .wn-item.old p{font-size:12.5px}
+  .wn-rel b{font-size:17px}
+  .wn-btns button{height:44px;font-size:14px}
+  .wn-brand,.wn-date{font-size:10px;letter-spacing:0.16em}
+  .wn-brand{gap:10px}
+  .wn-brand .star{width:26px;height:26px}
 }
 /* the foldable rail: phone-sized headline rules above must not undo the rail */
 @media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse){
@@ -1167,7 +1185,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.3";
+const APP_VERSION = "v9.2.4";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1496,6 +1514,10 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.4", date:"2 Dec 2026", signOut:false, items:[
+    {i:"check", t:"Skip the tour.", d:"A Skip button now sits on the opening screen and on every step of the Astronaut onboarding, so you can leave whenever you like. The tour stays in the menu if you want it later."},
+    {i:"notes", t:"Smaller release notes on phones.", d:"This page now uses smaller type on touch screens, so more of it fits without scrolling."}
+  ]},
   {version:"v9.2.3", date:"1 Dec 2026", signOut:false, items:[
     {i:"layers", t:"Fits a folding phone properly.", d:"Opened out, Arcturus now uses the slim rail and wider layout whether you hold it upright or sideways. The round menu button is kept for ordinary phones."},
     {i:"overview", t:"Calmer type.", d:"Headlines and numbers now scale smoothly with the screen instead of jumping to poster sizes, and tapping a box no longer zooms the page."},
@@ -4337,6 +4359,7 @@ function introHTML() {
     + '<div class="row"><span class="big t">ARCTURUS</span><span class="big n">9</span></div>'
     + '<div class="tagline">A new view of everything you post.</div>'
     + '<button type="button" class="go" data-on-click="call" data-fn="tourBegin">START ASTRONAUT ONBOARD →</button></div>'
+    + '<button type="button" class="skip" data-on-click="call" data-fn="tourSkip">SKIP ONBOARDING</button>'
     + '<div class="flash"></div><div class="flash two"></div></div>';
 }
 function startIntro() {
@@ -4392,7 +4415,7 @@ function tourShow(i, keep) {
     + '<div class="tr-step">STEP ' + (i + 1) + ' OF ' + TOUR_STEPS.length + '</div>'
     + '<div class="tr-title">' + safe(st.title) + '</div><div class="tr-body">' + safe(st.body) + '</div>'
     + '<div class="tr-dots">' + dots + '</div>'
-    + '<div class="tr-btns"><button type="button" class="tr-back" data-on-click="call" data-fn="tourBack"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
+    + '<div class="tr-btns">' + (i === last ? '' : '<button type="button" class="tr-skip" data-on-click="call" data-fn="tourSkip">Skip tour</button>') + '<button type="button" class="tr-back" data-on-click="call" data-fn="tourBack"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
     + '<span class="tr-nextw"><button type="button" class="tr-next ' + (ready ? 'done' : (showFill ? 'fill' : '')) + '" id="tr-next" data-on-click="call" data-fn="tourNext"' + (ready ? '' : ' aria-disabled="true"') + '>'
     + '<span class="tr-fill"></span><span class="tr-lab">' + (i === last ? 'Finish' : 'Next') + '</span></button>'
     + (ready ? '' : '<span class="tr-lock" id="tr-lock"></span>') + '</span></div></div></div>';
@@ -4445,6 +4468,11 @@ function tourBack() {
   if (!tour.on || tour.step <= 0) return;
   tourShow(tour.step - 1, false);
 }
+// v9.2.4: leaves the intro or the tour at any point. It counts as seen, so the intro does not come back by itself.
+function tourSkip() {
+  if (!tour.on) return;
+  endTour(true);
+}
 function endTour(finished) {
   clearTimeout(tour.timer);
   tour.on = false; tour.phase = ""; tour.ready = false; tour.queued = false;
@@ -4462,7 +4490,7 @@ window.addEventListener("resize", function(){
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext};
+const SAFE_CALLS = {toggleFilters:toggleFilters,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
