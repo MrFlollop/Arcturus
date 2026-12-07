@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2Q65x30Bg8OhVBjyMUTrynlnXFFfCBk8I/KUZgiJCfo='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oemzaArTElrF+XbZWgD5IT/bcVHN3CyDXbJoyz/cKlQ='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -1136,6 +1136,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @keyframes titleInL{0%{opacity:0;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 @keyframes nineInL{0%{opacity:0;transform:scale(2.2)}58%{opacity:1;transform:scale(0.94)}100%{opacity:1;transform:scale(1)}}
+/* v9.2.6: iPad (and any tablet) used full screen from the Home Screen. The status bar sits over the top of the page
+   there, and iPadOS blurs what is under it, which hid the ARCTURUS wordmark and the coordinates. The safe-area gap
+   is added on top of the normal spacing. Desktop browsers report the gap as 0, so nothing moves there. The phone
+   layout already allows for it. */
+@media (min-width:1101px){
+  .sidebar-logo{padding-top:calc(40px + env(safe-area-inset-top))}
+  .topbar{padding-top:calc(30px + env(safe-area-inset-top))}
+}
+@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse){
+  .sidebar-logo{padding-top:calc(18px + env(safe-area-inset-top))}
+  .topbar{padding-top:calc(22px + env(safe-area-inset-top));height:calc(var(--header-h) + 18px + env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body>
@@ -1182,7 +1194,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.5";
+const APP_VERSION = "v9.2.6";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1508,6 +1520,12 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.6", date:"7 Dec 2026", signOut:false, items:[
+    {i:"calendar", t:"Drag and drop is back.", d:"Dragging a post from the Unscheduled tray onto a day, or from one day to another, sets its date again. Tapping a post in the tray opens it."},
+    {i:"lock", t:"Embargoes cover drafts too.", d:"Any post under embargo that has not gone out yet, draft or Ready, now sits in the Embargoed group at the bottom of the Post Library."},
+    {i:"layers", t:"Clear at the top on iPad.", d:"In full screen on an iPad, the Arcturus name and the coordinates now sit below the status bar instead of under its blur."},
+    {i:"chart", t:"N/A for Instagram.", d:"Instagram views are not tracked, so Instagram posts now show N/A where Strong, Average or Weak would go."}
+  ]},
   {version:"v9.2.5", date:"2 Dec 2026", signOut:false, items:[
     {i:"check", t:"Tap away from Payload delivered.", d:"Once your feedback has gone, you can tap outside the thank-you screen, or press Escape, to close it straight away."},
     {i:"layers", t:"A cleaner Last Transmission card.", d:"The views, likes and comments are gone from the card, as they are not tracked here. It now shows just the days since your last post and the post itself."},
@@ -2067,8 +2085,18 @@ function metricsStatusTag(post) {
   if(!isTracking(post)) return "";
   return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Tracking</span>';
 }
+// v9.2.6: Instagram views are not tracked, so an Instagram post can never earn a verdict. It shows a grey N/A in the
+// verdict's place instead of Tracking or nothing. An older Instagram post that does have views or a verdict is shown
+// as before.
+function verdictNotApplicable(post) {
+  return post.platform==="instagram" && !post.verdict && !getPostMetrics(post);
+}
+function naVerdictTag() {
+  return '<span class="tag" style="background:#9AA3B222;color:#9AA3B2" title="Instagram views are not tracked, so there is no verdict">N/A</span>';
+}
 // Gates verdict display on lock status rather than trusting post.verdict alone.
 function lockedVerdictBadge(post) {
+  if(verdictNotApplicable(post)) return naVerdictTag();
   return isMetricsLocked(post) ? verdictBadge(post.verdict) : "";
 }
 // Google Sheets hands back numbers for cells that look like numbers. The app expects text, so everything
@@ -2672,7 +2700,7 @@ function renderOverview() {
         + '<span class="tag" style="background:'+trackColor(trackKey)+'22;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
         + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'+safe(p.title)+'</span>'
         + lockedVerdictBadge(p)
-        + metricsStatusTag(p)
+        + (verdictNotApplicable(p)?"":metricsStatusTag(p))
         + '</div>';
     });
   }
@@ -2695,7 +2723,8 @@ function resultRowHTML(p) {
   const erTitle=tracking?"Live figure. The verdict locks in "+METRICS_LOCK_DAYS+" days after publishing.":"Engagement rate";
   const erCell='<span class="res-num'+(m?muted:" muted")+'" data-l="eng." title="'+erTitle+'">'+(m?(m.er*100).toFixed(1)+"%":"-")+'</span>';
   let status;
-  if(tracking) status=metricsStatusTag(p);
+  if(verdictNotApplicable(p)) status=naVerdictTag();
+  else if(tracking) status=metricsStatusTag(p);
   else if(p.verdict) status=verdictBadge(p.verdict);
   else status='<span class="tag" style="background:#9AA3B222;color:#9AA3B2">No data</span>';
   return '<div class="res-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'
@@ -2800,9 +2829,11 @@ function renderLibrary() {
     return true;
   });
   filtered=sortPosts(filtered);
-  // Embargoed Ready posts sink to their own group at the bottom of the grid, regardless of sort order.
-  const mainPosts=filtered.filter(function(p){ return !(p.status==="ready"&&parseBool(p.embargoed)); });
-  const embargoedReady=filtered.filter(function(p){ return p.status==="ready"&&parseBool(p.embargoed); });
+  // Embargoed posts that have not gone out yet (drafts and Ready, v9.2.6) sink to their own group at the bottom
+  // of the grid, regardless of sort order.
+  const inEmbargoGroup=function(p){ return p.status!=="published"&&parseBool(p.embargoed); };
+  const mainPosts=filtered.filter(function(p){ return !inEmbargoGroup(p); });
+  const embargoedReady=filtered.filter(inEmbargoGroup);
   const realPostCount=state.posts.filter(function(p){return !isSystemRow(p);}).length;
   let html = '<div class="content">'
     + '<div class="filters">'
@@ -2854,7 +2885,7 @@ function renderLibrary() {
       html += '<div class="empty"><div class="empty-title">No posts match</div><div class="empty-sub">Everything here is embargoed. See below.</div></div>';
     }
     if(embargoedReady.length>0){
-      html += '<div class="embargo-section-divider"><span>'+navIcon("lock")+'Embargoed: ready, but not cleared to post</span></div>';
+      html += '<div class="embargo-section-divider"><span>'+navIcon("lock")+'Embargoed: not cleared to post</span></div>';
       html += '<div class="post-grid">';
       embargoedReady.forEach(function(p){ html += postCardHTML(p); });
       html += '</div>';
@@ -2916,7 +2947,7 @@ function calCardHTML(post) {
   const overdue = isOverdue(post);
   const style = "background:"+c.bg+";color:"+c.fg+(c.border?";border:1px solid "+c.border:"")+(draggable?"":";cursor:pointer");
   return '<div class="cal-card" '+(draggable?'draggable="true"':'')+' style="'+style+'" '
-    + (draggable?'data-on-dragstart="dragPost" data-a="'+post.id+'" ':'')
+    + (draggable?'data-on-dragstart="dragPost" ':'')
     + 'data-on-click="stopNavEditor" data-a="'+post.id+'" title="'+(overdue?"Overdue: ":"")+safe(post.title)+'">'
     + (overdue?'<span style="flex-shrink:0;color:#FF8A7A">'+navIcon("alert")+'</span>':platformBadge(post.platform,10))
     + '<span style="overflow:hidden;text-overflow:ellipsis">'+safe(post.title||"Untitled")+'</span></div>';
@@ -2998,7 +3029,7 @@ function renderCalendarDesktop() {
   } else {
     html += '<div class="cal-tray-cards">';
     unscheduled.forEach(function(p){
-      html += '<div class="cal-tray-card" draggable="true" data-on-dragstart="dragPost" data-a="'+p.id+'" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'
+      html += '<div class="cal-tray-card" draggable="true" data-on-dragstart="dragPost" data-on-click="stopNavEditor" data-a="'+p.id+'">'
         + platformBadge(p.platform,13)+safe(p.title||"Untitled")+'</div>';
     });
     html += '</div>';
@@ -3040,9 +3071,11 @@ function renderCalendarDesktop() {
   html += '</div>';
   return html;
 }
-function handleCalDrop(evt,dateStr) {
+// v9.2.6: the cell is passed in. Since v9.2.0 events are caught on the document, so evt.currentTarget is the
+// document itself, and reading it here threw an error before the date was ever saved.
+function handleCalDrop(evt,dateStr,cell) {
   evt.preventDefault();
-  evt.currentTarget.classList.remove("drag-over");
+  if(cell) cell.classList.remove("drag-over");
   if(!draggedPostId) return;
   updateSuggestedDate(draggedPostId,dateStr);
   draggedPostId=null;
@@ -3211,7 +3244,9 @@ function renderPerformanceSection() {
   const locked=isMetricsLocked({published_at:editorState.published_at});
   const vb=locked?verdictBadge(stored.verdict):"";
   let verdictLine;
-  if(locked){
+  if(verdictNotApplicable(stored)){
+    verdictLine=naVerdictTag();
+  } else if(locked){
     verdictLine=vb||'<span style="color:var(--text3)">Not enough data yet</span>';
   } else {
     const lockDate=new Date(new Date(editorState.published_at).getTime()+METRICS_LOCK_DAYS*24*60*60*1000);
@@ -4517,10 +4552,10 @@ const ACTIONS = {
   trayOver: function(el, ev){ ev.preventDefault(); $("cal-tray").classList.add("drag-over"); },
   trayLeave: function(){ $("cal-tray").classList.remove("drag-over"); },
   trayDrop: function(el, ev){ handleTrayDrop(ev); },
-  dragPost: function(el, ev, d){ draggedPostId = d.a; ev.dataTransfer.effectAllowed = "move"; },
+  dragPost: function(el, ev, d){ draggedPostId = d.a; ev.dataTransfer.effectAllowed = "move"; try { ev.dataTransfer.setData("text/plain", d.a); } catch(e) {} },
   cellOver: function(el, ev){ ev.preventDefault(); el.classList.add("drag-over"); },
   cellLeave: function(el){ el.classList.remove("drag-over"); },
-  calDrop: function(el, ev, d){ handleCalDrop(ev, d.a); },
+  calDrop: function(el, ev, d){ handleCalDrop(ev, d.a, el); },
   urlModalClose: function(){ state.showUrlModal = false; render(); },
   pubDateCancel: function(){ editorState.editingPublishedDate = false; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
   pubDateEdit: function(){ editorState.editingPublishedDate = true; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
