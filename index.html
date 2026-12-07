@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YmPqpAtHE+6myTr0XXkHANFM7GMpHRkgvRmM1euGbTQ='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-63FvP9gaH8Z5a2hCqqHO94nCd/n2NLJUkbLLMFnIRHg='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -1152,6 +1152,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    the slim icon rail. */
 .kbd{display:none;margin-left:auto;font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.04em;line-height:1.5;color:#B7A892;border:1px solid rgba(255,200,160,0.28);border-radius:4px;padding:0 6px}
 .btn .kbd{margin-left:6px}
+.btn-primary .kbd{color:#140E0A;border-color:rgba(20,14,10,0.35)}
 @media (hover:hover) and (pointer:fine){.kbd{display:inline-block}}
 @media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:760px){.nav-item .kbd{display:none}}
 @media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){.kbd{display:none!important}}
@@ -1201,7 +1202,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.7";
+const APP_VERSION = "v9.2.8";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1527,6 +1528,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.2.8", date:"7 Dec 2026", signOut:false, items:[
+    {i:"plus", t:"N for New Post.", d:"On a computer, press N to start a new post. The New Post button now shows the key. Holding N down, or clicking twice, makes just one post."}
+  ]},
   {version:"v9.2.7", date:"7 Dec 2026", signOut:false, items:[
     {i:"check", t:"Escape to go back.", d:"In a post, press Escape to go back where you came from, the same as the Back button, with your changes saved. If you are typing in a box, the first Escape leaves the box and the second takes you back."},
     {i:"sliders", t:"Shortcuts on show.", d:"On a computer, the menu now shows the keys that jump straight to each view: 1 Overview, 2 Post Library, 3 Calendar, 4 Settings. Back shows Esc."}
@@ -2417,8 +2421,12 @@ function blankPost(overrides) {
 }
 // Goes straight to the editor. A blank post is saved immediately so there's something real to edit;
 // title/pillar/platform default and get set in the editor itself, same as editing any existing post.
+// v9.2.8: a second New Post within a second (a held N key, a double click) is ignored, so no blank twins.
+let lastNewPostAt=0;
 function createNewPost() {
   if(isCreatingPost) return;
+  if(Date.now()-lastNewPostAt<1000) return;
+  lastNewPostAt=Date.now();
   isCreatingPost=true;
   const post=blankPost();
   state.posts.push(post);
@@ -3476,7 +3484,7 @@ function renderSidebarBody() {
   const fullName=pr.display_name||auth.username||"Signed in";
   let html = ''
     + '<div class="sidebar-logo" data-tour="logo"><div class="sidebar-logo-name">'+starMark()+'ARCTURUS</div><div class="sidebar-logo-sub">Social Content Database</div></div>'
-    + '<div class="sidebar-new"><button class="btn btn-primary" data-tour="new" data-on-click="call" data-fn="createNewPost">'+navIcon("plus")+'New Post</button></div>'
+    + '<div class="sidebar-new"><button class="btn btn-primary" data-tour="new" data-on-click="call" data-fn="createNewPost">'+navIcon("plus")+'New Post<span class="kbd" aria-hidden="true">N</span></button></div>'
     + '<nav class="sidebar-nav"><div class="sidebar-section-label">Views</div>';
   // v9.2.7: each view shows its number key (1 to 4) on keyboard-and-mouse screens
   const NAV_KEYS={overview:"1",library:"2",calendar:"3",settings:"4"};
@@ -4295,7 +4303,7 @@ document.addEventListener("keydown", function(e) {
   else if (e.key === "3") { navigate("calendar"); }
   else if (e.key === "4") { navigate("settings"); }
   else if (e.key === "n" || e.key === "N") {
-    if (state.loading) return;
+    if (state.loading || e.repeat) return;
     e.preventDefault();
     createNewPost();
   }
