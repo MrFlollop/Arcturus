@@ -21,6 +21,8 @@ Coming next: the copy tool from the Apps Script Hub (stage 2), photos (stage 3),
 3. Workers & Pages > Create > Import a repository: MrFlollop/Arcturus, root directory `worker`, deploy command `npx wrangler deploy --env playground`, branch `playground`.
 4. Add `https://arcturus-playground.red-mouse-2f97.workers.dev` as an Authorised JavaScript origin on the Google client "BOARD" (Google Cloud project st-hub-516518).
 
+All four done on 9 Dec 2026. Preview builds are off, so only pushes to `playground` deploy. The Playground lives at https://arcturus-playground.red-mouse-2f97.workers.dev.
+
 No secrets are needed.
 
 ## Working on it
