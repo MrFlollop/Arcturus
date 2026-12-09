@@ -23,7 +23,7 @@
         "SUPER_ADMINS": "oliver.clubb@sundaytreat.com"
       },
       // Made by hand in the dashboard with the location set to Western Europe.
-      "d1_databases": [{ "binding": "DB", "database_name": "arcturus-playground", "database_id": "PASTE-THE-DATABASE-ID-HERE" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "arcturus-playground", "database_id": "31be2925-90e8-4e9d-92d8-78ae2a30b734" }],
       "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "arcturus-photos-playground" }],
       // Every night at 03:00 UTC: verdicts, emptying the bin after 30 days, expired sign-ins, and a backup copy into the bucket.
       "triggers": { "crons": ["0 3 * * *"] }
