@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2rRPjs76232IJm3hrhyUTCuUVS4YS3jgswTqkDPgxdg='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ztO+dnRWkXZ1T7XuDLDn7a4wSQBpe/4O/FSbjV20408='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -590,6 +590,13 @@ input::placeholder,textarea::placeholder{color:rgba(201,187,166,0.6)}
   .view-enter.fresh{animation:none}
 }
 .main{background:transparent}
+/* v9.3.1: in the post editor the sky holds still and the glass goes solid, so typing stays quick on big screens.
+   Every other view keeps the full effects. */
+body.calm-ed .sb-scene *,body.calm-ed .app-space *{animation:none!important;will-change:auto!important}
+body.calm-ed .app-space .as-dust,body.calm-ed .sb-dust,body.calm-ed .sb-embers{display:none!important}
+body.calm-ed .main *,body.calm-ed .sb-panel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.calm-ed .card,body.calm-ed .stat-card,body.calm-ed .postnow{background-color:rgba(34,26,22,0.9)!important}
+body.calm-ed .sb-panel{background:rgba(40,28,22,0.92)!important}
 
 /* SIDEBAR: a sun on the horizon */
 .sidebar{width:var(--sidebar-w);background:#0b0706;border-right:1px solid rgba(255,200,160,0.16);color:#F3E9DC}
@@ -1214,7 +1221,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.3.0";
+const APP_VERSION = "v9.3.1";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1557,6 +1564,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.3.1", date:"9 Dec 2026", signOut:false, items:[
+    {i:"spark", t:"Quicker typing.", d:"While you are in a post, the sky behind it holds still and the glass boxes turn solid, so typing keeps up on big screens. Everywhere else looks the same as before."}
+  ]},
   {version:"v9.3.0", date:"9 Dec 2026", signOut:false, items:[
     {i:"calendar", t:"Dates open in one click.", d:"Click anywhere in a date box, in a post or on the Calendar, and the calendar opens straight away. The calendar icon is now easier to see too."},
     {i:"sliders", t:"Crosshair on or off.", d:"Prefer your normal mouse pointer? Switch the crosshair off in Settings, under Pointer. It stays on by default and the choice is saved on that computer."}
@@ -3742,7 +3752,8 @@ function render() {
 }
 function renderInner() {
   const app=document.getElementById("app");
-  if(!auth.session){ if(tour.on) endTour(false); lastViewKey=""; heldScroll=null; renderLogin(); renderWelcomeRoot(); renderOverlays(); return; }
+  if(!auth.session){ document.body.classList.remove("calm-ed"); if(tour.on) endTour(false); lastViewKey=""; heldScroll=null; renderLogin(); renderWelcomeRoot(); renderOverlays(); return; }
+  document.body.classList.toggle("calm-ed", state.view==="editor");   // v9.3.1: still sky and solid glass while editing
   heldScroll=grabScroll();     // the page is about to be rebuilt, so note where it was scrolled to
   // v9.1.1: the sky and the sidebar sun are drawn once. Later redraws only replace the sidebar contents, the main
   // area and the menu, so switching views no longer re-renders every space effect (slow on iPhone and iPad).
