@@ -1,0 +1,32 @@
+// Arcturus on Cloudflare. One folder, one Worker per environment, each with its own database and photo bucket.
+//   playground:  npx wrangler deploy --env playground   -> Worker "arcturus-playground", database "arcturus-playground"
+//   live:        npx wrangler deploy --env live         -> Worker "arcturus", database "arcturus-live" (stage 4)
+// No secrets are needed: Google sign-in tokens are checked against Google's public keys, and Arcturus's own sessions
+// are random tokens whose hashes sit in the database. Everything below is safe to keep in GitHub.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arcturus",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api", "/api/*"] },
+  "observability": { "enabled": true },
+  "env": {
+    "playground": {
+      "name": "arcturus-playground",
+      "vars": {
+        "ENV": "playground",
+        // Anyone with a Google account on this domain can sign in. New people get their own empty Arcturus.
+        "ALLOWED_DOMAIN": "sundaytreat.com",
+        // The Google sign-in client shared with BOARD and ST Hub (Google Cloud project st-hub-516518). Public: every sign-in page shows it.
+        "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
+        // Admins (comma-separated). Admins see People and feedback in Settings.
+        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com"
+      },
+      // Made by hand in the dashboard with the location set to Western Europe.
+      "d1_databases": [{ "binding": "DB", "database_name": "arcturus-playground", "database_id": "PASTE-THE-DATABASE-ID-HERE" }],
+      "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "arcturus-photos-playground" }],
+      // Every night at 03:00 UTC: verdicts, emptying the bin after 30 days, expired sign-ins, and a backup copy into the bucket.
+      "triggers": { "crons": ["0 3 * * *"] }
+    }
+  }
+}

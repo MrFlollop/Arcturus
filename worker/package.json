@@ -1,0 +1,13 @@
+{
+  "name": "arcturus-worker",
+  "private": true,
+  "version": "10.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env playground --port 8799",
+    "deploy:playground": "wrangler deploy --env playground",
+    "test": "node --test test/*.test.js",
+    "test:local": "node test/local.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.50.0" }
+}
