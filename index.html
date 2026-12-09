@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQQaGtl/WuFpbnVrSLs9UFL99WGBIsBTwqr2FBbY894='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2rRPjs76232IJm3hrhyUTCuUVS4YS3jgswTqkDPgxdg='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -136,6 +136,8 @@ body{position:fixed;inset:0;width:100%}
 /* iOS ignores width on native date inputs unless appearance is reset */
 input[type="date"].form-input,input[type="datetime-local"].form-input{-webkit-appearance:none;appearance:none;display:block;min-height:38px;text-align:left}
 input[type="date"].form-input::-webkit-date-and-time-value,input[type="datetime-local"].form-input::-webkit-date-and-time-value{text-align:left}
+input[type="date"].form-input,input[type="datetime-local"].form-input{color-scheme:dark;cursor:pointer}
+input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="datetime-local"].form-input::-webkit-calendar-picker-indicator{filter:invert(78%) sepia(25%) saturate(500%) hue-rotate(330deg);opacity:0.85;cursor:pointer}
 .form-textarea{resize:vertical;min-height:100px;line-height:1.6}
 .form-textarea.tall{min-height:220px}
 .form-textarea.short{min-height:70px}
@@ -1212,7 +1214,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.2.9";
+const APP_VERSION = "v9.3.0";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1418,6 +1420,21 @@ function reachRowHTML() {
   return '<div class="ov-row"><div class="card ov-chart">' + reachChartHTML() + '</div><div class="card ov-next">' + upNextHTML() + '</div></div>';
 }
 
+// v9.3.0: the crosshair can be switched off in Settings. The choice is kept on this device only.
+const XH_KEY = "arcturus_crosshair";
+let xhEl = null;
+function crosshairOn() { return lsGet(XH_KEY) !== "off"; }
+function applyCrosshair() {
+  const on = crosshairOn();
+  if (document.body) document.body.classList.toggle("xh-on", on && !!xhEl);
+  if (xhEl && !on) xhEl.classList.remove("on");
+}
+function toggleCrosshair() {
+  lsSet(XH_KEY, crosshairOn() ? "off" : "on");
+  applyCrosshair();
+  const b = document.getElementById("xh-toggle");
+  if (b) { const on = crosshairOn(); b.className = "pe-toggle" + (on ? " on" : ""); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "On" : "Off"; }
+}
 // CROSSHAIR: a single cross that tracks the mouse, with a small coordinate readout. It eases after the pointer, and when
 // it passes over something clickable it turns orange, rotates and tightens, as if locking on. Not on touch screens, and
 // hidden over fields so typing stays easy.
@@ -1432,7 +1449,8 @@ function reachRowHTML() {
     xh.id = "xhair";
     xh.innerHTML = '<div class="xh-r"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M20 3v11M20 26v11M3 20h11M26 20h11"/><circle class="xh-d" cx="20" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="xh-t"></div>';
     document.body.appendChild(xh);
-    document.body.classList.add("xh-on");
+    xhEl = xh;
+    applyCrosshair();
     const readout = xh.querySelector(".xh-t");
     let raf = 0, mx = 0, my = 0, cx = 0, cy = 0, seen = false, locked = false, lastText = "";
     function frame() {
@@ -1448,6 +1466,7 @@ function reachRowHTML() {
     }
     document.addEventListener("mousemove", function(e){
       mx = e.clientX; my = e.clientY;
+      if (!crosshairOn()) { hudMove(mx, my); return; }   // v9.3.0: switched off in Settings, so the normal pointer shows
       if (!seen) { cx = mx; cy = my; seen = true; }
       xh.classList.add("on");
       const t = e.target;
@@ -1538,6 +1557,10 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.3.0", date:"9 Dec 2026", signOut:false, items:[
+    {i:"calendar", t:"Dates open in one click.", d:"Click anywhere in a date box, in a post or on the Calendar, and the calendar opens straight away. The calendar icon is now easier to see too."},
+    {i:"sliders", t:"Crosshair on or off.", d:"Prefer your normal mouse pointer? Switch the crosshair off in Settings, under Pointer. It stays on by default and the choice is saved on that computer."}
+  ]},
   {version:"v9.2.9", date:"7 Dec 2026", signOut:false, items:[
     {i:"notes", t:"Every release, back to the start.", d:"Release notes now scroll all the way back to the first build in April. The newest release is marked Latest, with a line between it and everything earlier."}
   ]},
@@ -4358,12 +4381,29 @@ function renderSettings() {
       + '<div class="set-actions">'+(pr.sheet_url?'<a class="btn btn-ghost" href="'+safe(pr.sheet_url)+'" target="_blank" rel="noopener">Open the Hub ↗</a>':'')+'</div></div></div></div>';
   }
   html += trackingCardHTML();
+  if (window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const xon = crosshairOn();
+    html += '<div class="card"><div class="card-header"><span class="card-title">Pointer</span></div><div class="card-body"><div class="set-row">'
+      + '<div class="set-text"><b>Crosshair cursor.</b> The cross that follows your mouse. Switch it off to use your normal pointer. This is saved on this computer only.</div>'
+      + '<div class="set-actions"><button type="button" id="xh-toggle" class="pe-toggle'+(xon?' on':'')+'" aria-pressed="'+xon+'" data-on-click="call" data-fn="toggleCrosshair">'+(xon?'On':'Off')+'</button></div>'
+      + '</div></div></div>';
+  }
   html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
     + '<div class="set-text"><b>Arcturus '+APP_VERSION+'</b></div>'
     + '</div></div></div>';
   html += '</div></div>';
   return html;
 }
+
+// v9.3.0: clicking anywhere in a date box opens the calendar straight away, not just the small icon. Mouse only:
+// phones and tablets already open their own picker on tap.
+document.addEventListener("click", function(e) {
+  const t = e.target;
+  if (!t || t.tagName !== "INPUT" || (t.type !== "date" && t.type !== "datetime-local") || t.disabled || t.readOnly) return;
+  if (typeof t.showPicker !== "function") return;
+  if (!window.matchMedia || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  try { t.showPicker(); } catch (err) {}
+}, true);
 
 // ── KEYBOARD SHORTCUTS ──────────────────────────────────────────────
 // 1/2/3/4 jump to Overview/Library/Calendar/Settings, N starts a new post. Ignored while typing in any field, or while
@@ -4656,7 +4696,7 @@ window.addEventListener("resize", function(){
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
