@@ -1,0 +1,10 @@
+# Files Cloudflare must not serve (the Worker serves everything else in this folder)
+.git
+.github
+.assetsignore
+wrangler.jsonc
+README.md
+Arcturus.icns
+node_modules
+.wrangler
+.gitignore

@@ -1,0 +1,11 @@
+// Arcturus on Cloudflare: a Worker that serves this folder's files as they are (no server code).
+// Cloudflare builds it from GitHub main on every push (Workers Builds, deploy command: npx wrangler deploy).
+// Address: https://arcturus.sundaytreat.com (custom domain, added in the Cloudflare dashboard).
+// The data still lives in Apps Script (HUB_URL in index.html); nothing about that changes.
+// GitHub Pages (mrflollop.github.io/Arcturus) keeps serving the same files until it is switched off.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "arcturus",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
