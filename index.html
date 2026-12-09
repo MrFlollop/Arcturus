@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ztO+dnRWkXZ1T7XuDLDn7a4wSQBpe/4O/FSbjV20408='; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gPXxO3Hxaluw9C/OVUhjC7GwEQpd4AdtgLxsOwUU2Qk=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -530,6 +530,9 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .lg-btn:hover{background:#FF8A3D}
 .lg-btn:active{transform:scale(0.98)}
 .lg-btn:disabled{opacity:0.7;cursor:default}
+/* v9.4.0: Sign in with Google */
+.lg-google{display:flex;justify-content:center;min-height:44px}
+.lg-google-note{font-size:13px;color:#B7A892;line-height:1.5;text-align:center;margin:0}
 .lg-love{margin-top:22px;text-align:center;font-size:13px;line-height:1.5;color:#B7A892}
 @media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
   .lg-card{padding:30px 22px 24px}
@@ -1221,7 +1224,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v9.3.1";
+const APP_VERSION = "v9.4.0";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1564,6 +1567,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v9.4.0", date:"9 Dec 2026", signOut:false, items:[
+    {i:"lock", t:"Sign in with Google.", d:"Arcturus now uses your Sunday Treat Google account. Passcodes are gone, so there is nothing to remember. If you are already signed in, nothing changes until you next sign in."}
+  ]},
   {version:"v9.3.1", date:"9 Dec 2026", signOut:false, items:[
     {i:"spark", t:"Quicker typing.", d:"While you are in a post, the sky behind it holds still and the glass boxes turn solid, so typing keeps up on big screens. Everywhere else looks the same as before."}
   ]},
@@ -1774,6 +1780,8 @@ function navIcon(name) {
   return '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(NAV_ICONS[name]||"")+'</svg>';
 }
 // The hub web app address (Apps Script). The address on its own opens nothing: every request needs a signed-in session.
+// v9.4.0: Sign in with Google (the Sunday Treat client; this id is public)
+const GOOGLE_CLIENT_ID = "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com";
 const HUB_URL = "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec";
 // Used when a person's profile has no feedback address of its own (only for the "email it instead" fallback)
 const FEEDBACK_EMAIL = "oliver.clubb@sundaytreat.com";
@@ -3783,19 +3791,49 @@ function renderLogin() {
   app.innerHTML = '<div class="lg">'+spaceSceneHTML()
     + '<div class="lg-scroll"><main class="lg-card">'
     + '<div class="lg-brand">'+starMark()+'<h1 class="lg-word">ARCTURUS</h1><p class="lg-tag">Make socials <span>easier</span> to track.</p></div>'
-    + '<form class="lg-form" data-on-submit="loginSubmit">'
-    + '<div class="lg-field"><label for="login-user">LAUNCH SEQUENCE ID</label><input class="lg-input" id="login-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+safe(last)+'"></div>'
-    + '<div class="lg-field"><label for="login-pass">PASSCODE</label><input class="lg-input" id="login-pass" name="password" type="password" autocomplete="current-password"></div>'
+    + '<div class="lg-form">'
+    + '<div class="lg-google" id="g-btn" aria-live="polite"></div>'
     + '<label class="lg-remember"><input type="checkbox" id="login-remember" checked> Remember me on this device</label>'
     + '<div class="login-msg'+(isErr?' error':'')+'" id="login-msg" role="status">'+safe(msg)+'</div>'
-    + '<button class="lg-btn" id="login-btn" type="submit">Sign in</button>'
-    + '</form>'
+    + '<p class="lg-google-note">Use your Sunday Treat Google account.</p>'
+    + '</div>'
     + '<div class="lg-love">Built with love by Mr Flollop 🧡 for the Sunday Treat team.</div>'
     + '</main></div></div>';
-  setTimeout(function(){
-    const el = document.getElementById(last ? "login-pass" : "login-user");
-    if (el && el.focus) el.focus();
-  }, 30);
+  if (!setup) showGoogleButton();
+}
+// v9.4.0: loads Google's sign-in script once, then draws the button in #g-btn.
+let gsiLoading = null;
+function loadGsi() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+  if (gsiLoading) return gsiLoading;
+  gsiLoading = new Promise(function(resolve, reject){
+    const sc = document.createElement("script");
+    sc.src = "https://accounts.google.com/gsi/client";
+    sc.async = true;
+    sc.onload = function(){ resolve(); };
+    sc.onerror = function(){ gsiLoading = null; reject(new Error("Could not load Google sign-in. Check your connection and reload.")); };
+    document.head.appendChild(sc);
+  });
+  return gsiLoading;
+}
+let gsiReady = false;
+function showGoogleButton() {
+  loadGsi().then(function(){
+    const box = document.getElementById("g-btn");
+    if (!box) return;
+    if (!gsiReady) {
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:onGoogleCredential, hd:"sundaytreat.com", auto_select:false, cancel_on_tap_outside:true});
+      gsiReady = true;
+    }
+    box.innerHTML = "";
+    google.accounts.id.renderButton(box, {type:"standard", theme:"filled_black", size:"large", shape:"pill", text:"signin_with", logo_alignment:"left", width:280});
+  }).catch(function(e){ setLoginMessage(e.message, true); });
+}
+function onGoogleCredential(resp) {
+  doGoogleLogin(resp && resp.credential).catch(function(e){
+    console.error("Arcturus: sign-in failed", e);
+    setLoginMessage("Something went wrong: " + ((e && e.message) || e), true);
+  });
 }
 function setLoginMessage(text, isErr) {
   const el = document.getElementById("login-msg");
@@ -3803,31 +3841,18 @@ function setLoginMessage(text, isErr) {
   el.textContent = text;
   el.className = "login-msg" + (isErr ? " error" : "");
 }
-async function doLogin(ev) {
-  try { return await doLoginInner(ev); }
-  catch(e) {
-    console.error("Arcturus: sign-in failed", e);
-    setLoginMessage("Something went wrong: " + ((e && e.message) || e), true);
-    const b = document.getElementById("login-btn");
-    if (b) { b.disabled = false; b.textContent = "Sign in"; }
-    return false;
-  }
-}
-async function doLoginInner(ev) {
-  if (ev && ev.preventDefault) ev.preventDefault();
+async function doGoogleLogin(credential) {
+  if (!credential) { setLoginMessage("Google sign-in did not finish. Please try again.", true); return; }
+  if (!hubConfigured()) { setLoginMessage("Arcturus is not connected to its hub yet. Oli needs to add the hub address to index.html.", true); return; }
   unlockAudio();
-  const u = document.getElementById("login-user").value.trim().toLowerCase();
-  const pw = document.getElementById("login-pass").value;
-  const remember = document.getElementById("login-remember").checked;
-  if (!hubConfigured()) { setLoginMessage("Arcturus is not connected to its hub yet. Oli needs to add the hub address to index.html.", true); return false; }
-  if (!u || !pw) { setLoginMessage("Enter your username and passcode.", true); return false; }
-  const btn = document.getElementById("login-btn");
-  btn.disabled = true; btn.textContent = "Signing in…";
+  const rem = document.getElementById("login-remember");
+  const remember = rem ? rem.checked : true;
   setLoginMessage("Signing in. The first time can take a few seconds.", false);
   try {
-    const data = await hubCall("login", {username:u, passcode:pw, remember:remember}, true);
+    const data = await hubCall("googleLogin", {credential:credential, remember:remember}, true);
+    const u = (data.profile && data.profile.username) || "";
     auth.session = data.session;
-    auth.username = (data.profile && data.profile.username) || u;
+    auth.username = u;
     saveSession(data.session, remember);
     lsSet(LAST_USER_KEY, auth.username);
     applyProfile(data.profile || {});
@@ -3840,12 +3865,10 @@ async function doLoginInner(ev) {
     render();
     loadFromSheet(true);
   } catch(err) {
-    btn.disabled = false; btn.textContent = "Sign in";
-    setLoginMessage(err.message, true);
-    const pass = document.getElementById("login-pass");
-    if (pass) { pass.value = ""; pass.focus(); }
+    setLoginMessage(err.code === "Unknown action" || /Unknown action/.test(err.message)
+      ? "The hub has not been updated for Google sign-in yet. Tell Oli."
+      : err.message, true);
   }
-  return false;
 }
 
 // ── OVERLAYS, WHAT'S NEW, FORCED SIGN-OUT AND UPDATE CHECK ─────────
@@ -4054,7 +4077,7 @@ function renderWelcomeRoot() {
 function welcomeHTML() {
   const name = auth.profile && auth.profile.display_name ? auth.profile.display_name : "";
   const steps = [
-    ["Sign in once","Oli gives you a username and a passcode. Tick Remember me and this device stays signed in for 30 days. Sign out from the bottom of the menu if the device is shared."],
+    ["Sign in once","Sign in with your Sunday Treat Google account. Tick Remember me and this device stays signed in for 30 days. Sign out from the bottom of the menu if the device is shared."],
     ["Your posts live in the Arcturus Hub","Every post is one row in the Arcturus Hub, a Google Sheet that Oli looks after. You get your own private tab inside it, and Arcturus only ever shows you your own posts. Oli can see everyone's, so please keep anything truly confidential out of it."],
     ["It saves as you type","There is no save button. Your words are kept on this device as you type and sent to the Hub a moment later. The dot beside the ARCTURUS wordmark shows Saving, Saved or Unsaved."],
     ["Choose your platforms","Settings has a switch for LinkedIn, Instagram and TikTok. Turn off the ones you do not use and they disappear from menus and filters."],
@@ -4067,7 +4090,7 @@ function welcomeHTML() {
     + '<p class="welcome-lede">Arcturus is where you plan, write and track your social posts. It runs in your browser and keeps everything in one shared Google Sheet, with a private tab for each person.</p>'
     + '<div class="flow" aria-hidden="true">'
     + '<div class="flow-node"><b>Arcturus</b><span>On your phone or laptop</span></div><div class="flow-arrow">⇄</div>'
-    + '<div class="flow-node"><b>Sign-in</b><span>Checks your passcode</span></div><div class="flow-arrow">⇄</div>'
+    + '<div class="flow-node"><b>Sign-in</b><span>Checks your Google account</span></div><div class="flow-arrow">⇄</div>'
     + '<div class="flow-node sheet"><b>Arcturus Hub</b><span>Your own tab, kept apart</span></div></div>'
     + '<ol class="welcome-steps">';
   steps.forEach(function(st,i){
@@ -4208,13 +4231,26 @@ async function adminRun(label, fn) {
 }
 function adminAddPerson() {
   const display_name = String(adminState.name || "").trim();
-  const username = String(adminState.username || "").trim().toLowerCase();
-  if (!display_name || !username) { adminState.error = "Enter their name and a username."; refreshPeople(); return; }
+  const email = String(adminState.username || "").trim().toLowerCase();
+  if (!display_name || !email) { adminState.error = "Enter their name and Sunday Treat email address."; refreshPeople(); return; }
   adminRun("add", async function(){
-    const data = await hubCall("adminAdd", {display_name:display_name, username:username});
+    const data = await hubCall("adminAdd", {display_name:display_name, email:email});
     adminState.users = data.users || adminState.users;
-    adminState.reveal = {name:data.result.display_name, username:data.result.username, passcode:data.result.passcode, kind:"new"};
+    if (data.result.passcode) adminState.reveal = {name:data.result.display_name, username:data.result.username, passcode:data.result.passcode, kind:"new"};
+    else showToast(data.result.display_name + " added. They sign in with Google ✓");
     adminState.name = ""; adminState.username = "";
+  });
+}
+// v9.4.0: the Google address a person signs in with
+function adminSetEmail(username) {
+  const u = adminState.users.find(function(x){ return x.username === username; });
+  const now = u && u.email ? u.email : "";
+  const email = prompt("Sunday Treat email address for " + (u ? u.display_name : username) + ":", now);
+  if (email === null || String(email).trim().toLowerCase() === now) return;
+  adminRun("email:" + username, async function(){
+    const data = await hubCall("adminSetEmail", {username:username, email:String(email).trim()});
+    adminState.users = data.users || adminState.users;
+    showToast("Email saved ✓");
   });
 }
 function adminResetPasscode(username) {
@@ -4236,7 +4272,7 @@ function adminSetActive(username, active) {
 }
 function adminSignOutUser(username) {
   const u = adminState.users.find(function(x){ return x.username === username; });
-  if (!confirm("Sign " + (u ? u.display_name : username) + " out everywhere? They can sign straight back in with their passcode.")) return;
+  if (!confirm("Sign " + (u ? u.display_name : username) + " out everywhere? They can sign straight back in with Google.")) return;
   adminRun("signout:" + username, async function(){
     const data = await hubCall("adminSignOut", {username:username});
     adminState.users = data.users || adminState.users;
@@ -4264,11 +4300,12 @@ function peopleInnerHTML() {
       const busy = !!adminState.busy;
       const status = u.active ? '<span class="tag" style="background:#8FD0A522;color:#8FD0A5">Active</span>' : '<span class="tag" style="background:#FF8A7A22;color:#FF8A7A">Off</span>';
       const role = u.is_admin ? '<span class="tag" style="background:#FF8A3D22;color:#FF8A3D">Admin</span>' : '';
-      const noPass = u.has_passcode ? '' : '<span class="tag" style="background:#F5C26B22;color:#F5C26B">No passcode yet</span>';
+      const noPass = u.email ? '' : '<span class="tag" style="background:#F5C26B22;color:#F5C26B">No email yet</span>';
       h += '<div class="people-row"><div><div class="people-name">'+safe(u.display_name)+status+role+noPass+'</div>'
-        + '<div class="people-sub">'+safe(u.username)+(u.tab?' · '+safe(u.tab):'')+'</div></div>'
+        + '<div class="people-sub">'+safe(u.email || u.username)+(u.tab?' · '+safe(u.tab):'')+'</div></div>'
         + '<div class="people-actions">'
-        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminResetPasscode" data-a="'+uq+'">New passcode</button>'
+        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminSetEmail" data-a="'+uq+'">'+(u.email?'Change email':'Add email')+'</button>'
+        + (u.passcodes ? '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminResetPasscode" data-a="'+uq+'">New passcode</button>' : '')
         + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminSignOutUser" data-a="'+uq+'">Sign out</button>'
         + (u.is_self ? '' : '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="adminSetActive" data-a="'+uq+'" data-b="'+(u.active?'false':'true')+'">'+(u.active?'Switch off':'Switch on')+'</button>')
         + '</div></div>';
@@ -4276,9 +4313,9 @@ function peopleInnerHTML() {
   }
   h += '<div class="section-heading" style="margin:20px 0 0">Add someone</div>'
     + '<div class="add-person"><div><label class="form-label" for="add-name">Name</label><input class="form-input" id="add-name" maxlength="40" placeholder="e.g. Kurt" value="'+safe(adminState.name)+'" data-on-input="adminName"></div>'
-    + '<div><label class="form-label" for="add-user">Username</label><input class="form-input" id="add-user" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. kurt" value="'+safe(adminState.username)+'" data-on-input="adminUsername"></div>'
+    + '<div><label class="form-label" for="add-user">Sunday Treat email</label><input class="form-input" id="add-user" type="email" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. kurt.cavadias@sundaytreat.com" value="'+safe(adminState.username)+'" data-on-input="adminUsername"></div>'
     + '<button class="btn btn-primary" '+(adminState.busy?'disabled':'')+' data-on-click="call" data-fn="adminAddPerson">'+(adminState.busy==="add"?"Adding…":"Add person")+'</button></div>'
-    + '<div class="pe-msg" style="margin-top:8px">Adding someone makes their private tabs in the Hub and a one-time passcode.</div>';
+    + '<div class="pe-msg" style="margin-top:8px">Adding someone makes their private tabs in the Hub. They sign in with that Google account.</div>';
   h += '</div>';
   return h;
 }
@@ -4707,7 +4744,7 @@ window.addEventListener("resize", function(){
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSetEmail:adminSetEmail,adminSignOutUser:adminSignOutUser,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
@@ -4756,7 +4793,6 @@ const ACTIONS = {
   postNowKey: function(el, ev){ if (ev.key === "Enter") { ev.preventDefault(); confirmPostNow(); } },
   reload: function(){ location.reload(); },
   signedOutGo: function(){ handleSessionEnded("You have signed out.", false); },
-  loginSubmit: function(el, ev){ ev.preventDefault(); doLogin(ev); },
   feedbackInput: function(el){ state.feedbackDraft = el.value; updateFeedbackCount(); },
   peColor: function(el, ev, d){ peSet(d.a, "color", el.value); },
   peLabel: function(el, ev, d){ peSet(d.a, "label", el.value); },
