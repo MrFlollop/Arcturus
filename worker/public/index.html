@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+dux1dHmUuA01OU0Yg30Ip8jrBHCSduXczMFwr3YumY=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J39jS4DBI993eTI69SV5cQ7NaMoM7KfL/62xT7exSs0=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -179,6 +179,19 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="dat
 .loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px}
 .loading-spinner{width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.launch{position:fixed;inset:0;z-index:960;display:grid;place-items:center;padding:16px;background:rgba(7,6,10,0.72);cursor:pointer;animation:launchIn 0.25s var(--ease) both}
+.launch.out{opacity:0;transition:opacity 0.3s var(--ease)}
+.launch-stage{position:relative;width:min(560px,100%);height:360px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,200,160,0.18);background:radial-gradient(120% 80% at 50% 120%,rgba(255,106,43,0.22),transparent 60%),#07060a;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.launch-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.launch-txt{position:absolute;left:0;right:0;top:26px;text-align:center;padding:0 16px;animation:launchTxt 0.6s 2.1s both}
+.launch-got{font-family:var(--font-mono);font-size:11px;letter-spacing:0.24em;color:#FFC08A}
+.launch-big{margin-top:10px;font-family:var(--font-display);font-size:44px;line-height:1.05;color:#F3E9DC}
+.launch-big em{font-style:italic;color:var(--star)}
+.launch-sub{margin-top:8px;font-size:15px;color:#E9D9C4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.launch-when{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:#9E907D}
+@keyframes launchIn{from{opacity:0}to{opacity:1}}
+@keyframes launchTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.launch-stage{height:320px}.launch-big{font-size:34px}}
 @keyframes confetti-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(115vh) rotate(360deg);opacity:0}}
 .topbar-brand{display:none}
 .speed-dial{display:none}
@@ -336,7 +349,15 @@ a.btn{text-decoration:none}
 .trk-prompt{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;line-height:1.45;resize:vertical;min-height:220px}
 @media(min-width:900px){.trk-prompt{font-size:12px}}
 .pe-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--border)}
-.pe-colour{width:40px;height:40px;padding:2px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer}
+.pe-colour{width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.pe-colour span{width:20px;height:20px;border-radius:50%}
+.pe-row{position:relative}
+.pe-tones{position:absolute;left:0;top:58px;z-index:20;display:flex;gap:8px;padding:10px;border-radius:10px;background:#120e10;border:1px solid var(--border2);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.pe-tones button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.pe-tones button[aria-pressed="true"]{border-color:#fff}
+.pe-row .form-input.ch{border-color:var(--accent2)}
+.pe-msg.dirty{color:var(--accent2)}
+.pe-msg.ok{color:var(--green)}
 .pe-fields{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;min-width:0}
 .pe-toggle{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;font-family:var(--font-body);font-weight:500;cursor:pointer}
 .pe-toggle.on{background:var(--accent);border-color:var(--accent);color:white}
@@ -344,7 +365,7 @@ a.btn{text-decoration:none}
 .pe-row.off .pe-fields,.pe-row.off .pe-colour{opacity:0.55}
 .pe-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
 .pe-msg{font-size:12px;color:var(--text2)}
-.pe-msg.error{color:#B91C1C}
+.pe-msg.error{color:#FF8A7A}
 /* v8 PLATFORM SWITCHES, PEOPLE (admin) */
 .plat-row{display:flex;gap:10px;flex-wrap:wrap}
 .plat-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text2);font-size:13px;font-family:var(--font-body);font-weight:500;cursor:pointer;min-height:44px;transition:all 0.15s var(--ease)}
@@ -486,7 +507,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .sp-link i{width:6px;height:6px;border-radius:50%;background:var(--star);animation:spPulse 1.6s ease-in-out infinite}
 .sp-track{position:relative;height:2px;margin-top:18px;background:rgba(243,233,220,0.16)}
 .sp-fill{position:absolute;left:0;top:0;height:2px;width:6%;background:linear-gradient(90deg,rgba(255,106,43,0),var(--star));transition:width 0.9s cubic-bezier(0.45,0.05,0.4,0.95)}
-.sp-fill b{position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FFE3C8;box-shadow:0 0 14px 5px var(--star)}
+.sp-fill b{position:absolute;right:-1px;top:-4px;width:10px;height:10px;border-radius:50%;background:#FFE3C8;box-shadow:0 0 14px 5px var(--star)}
 .sp-track u{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:#07060a;border:1px solid rgba(243,233,220,0.5)}
 .sp-track u.n0{left:0}.sp-track u.n1{left:30%}.sp-track u.n2{left:62%}.sp-track u.n3{right:0}
 .sp-stages{position:relative;height:72px;margin-top:22px}
@@ -1790,13 +1811,22 @@ const GROWTH_ID_PREFIX = "growth_";
 const IG_GROWTH_ID_PREFIX = "ig_growth_";
 const TT_GROWTH_ID_PREFIX = "tt_growth_";
 // Pillars come from each person's profile at sign-in (see applyProfile). These are the fallback.
-const DEFAULT_COLOURS = ["#C25B3F","#4A7C6F","#5B5EA6","#B8860B","#7B4F8E"];
+// v9.4.1: pillars use five fixed tones made for the night sky, in this order for p1 to p5. Any other colour is moved
+// onto the tone for that pillar's slot when the profile loads, and is saved as that tone the next time pillars are saved.
+const PILLAR_TONES = [{n:"Comet",c:"#B9A2F2"},{n:"Nebula",c:"#E98BA6"},{n:"Aurora",c:"#74CDB4"},{n:"Ion",c:"#7FB6F0"},{n:"Stardust",c:"#E8C877"}];
+const DEFAULT_COLOURS = PILLAR_TONES.map(function(x){ return x.c; });
+function toneFor(id, color) {
+  const c = String(color || "").toUpperCase();
+  if (DEFAULT_COLOURS.indexOf(c) !== -1) return c;
+  const n = parseInt(String(id).replace(/\D/g, ""), 10);
+  return DEFAULT_COLOURS[(n >= 1 && n <= 5 ? n : 1) - 1];
+}
 const DEFAULT_PILLARS = [
-  {id:"p1",label:"Running a Creative Agency",short:"Agency",color:"#C25B3F",hidden:false},
-  {id:"p2",label:"Industry Perspective",short:"Industry",color:"#4A7C6F",hidden:false},
-  {id:"p3",label:"Creative Leadership",short:"Leadership",color:"#5B5EA6",hidden:false},
-  {id:"p4",label:"Craft & Camera",short:"Craft",color:"#B8860B",hidden:false},
-  {id:"p5",label:"Personal",short:"Personal",color:"#7B4F8E",hidden:false},
+  {id:"p1",label:"Running a Creative Agency",short:"Agency",color:"#B9A2F2",hidden:false},
+  {id:"p2",label:"Industry Perspective",short:"Industry",color:"#E98BA6",hidden:false},
+  {id:"p3",label:"Creative Leadership",short:"Leadership",color:"#74CDB4",hidden:false},
+  {id:"p4",label:"Craft & Camera",short:"Craft",color:"#7FB6F0",hidden:false},
+  {id:"p5",label:"Personal",short:"Personal",color:"#E8C877",hidden:false},
 ];
 let ALL_PILLARS = DEFAULT_PILLARS.slice();   // every pillar, including hidden ones (old posts keep their tag)
 let PILLARS = ALL_PILLARS.filter(function(p){return !p.hidden;});   // the ones shown in menus and filters
@@ -1945,7 +1975,7 @@ function normalisePillar(p) {
   const hidden = !!p.hidden;
   const label = String(p.label || "").trim();
   const short = (String(p.short || "").trim() || label.split(/\s+/)[0] || String(p.id)).slice(0, 20);
-  return {id:String(p.id), label:label || (hidden ? "" : short), short:short, color:/^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : "#8C877F", hidden:hidden};
+  return {id:String(p.id), label:label || (hidden ? "" : short), short:short, color:toneFor(p.id, p.color), hidden:hidden};
 }
 // The platforms this person has switched on. Posts on a switched-off platform are kept, just not offered in menus.
 function enabledPlatforms() {
@@ -1967,6 +1997,8 @@ function applyProfile(profile) {
   if (state.filterPillar && !PILLARS.some(function(p){ return p.id === state.filterPillar; })) state.filterPillar = null;
   if (state.filterPlatform && !platformEnabled(state.filterPlatform)) state.filterPlatform = null;
   if (state.resultsPlatform && !platformEnabled(state.resultsPlatform)) state.resultsPlatform = null;
+  // v9.4.1: if Settings was opened before the profile arrived, show the real pillars, unless edits are under way.
+  if (typeof settingsState !== "undefined" && !settingsState.dirty && !settingsState.saving) initSettings();
 }
 function resetProfile() {
   auth.profile = null;
@@ -2098,18 +2130,75 @@ function navigate(view,id) {
   state.speedDialOpen=false;
   render();
 }
-function celebrate() {
-  const overlay=document.createElement("div");
-  overlay.style.cssText="position:fixed;inset:0;z-index:500;pointer-events:none;overflow:hidden";
-  const emojis=["🎉","✨","🚀","🟠","🎊"];
-  for(let i=0;i<24;i++){
-    const piece=document.createElement("div");
-    piece.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    piece.style.cssText="position:absolute;top:-40px;left:"+(Math.random()*100)+"%;font-size:"+(18+Math.random()*20)+"px;animation:confetti-fall "+(1.8+Math.random()*1.2)+"s ease-in forwards;animation-delay:"+(Math.random()*0.4)+"s;opacity:0.9";
-    overlay.appendChild(piece);
+// v9.4.1: "Burn successful". Marking a post as published launches a glowing point off a small planet: it burns fast,
+// eases into orbit, sheds a few tiny sparks and keeps circling. Closes by itself, or on a tap or Escape.
+let launchClose = null;
+function celebrate(post) {
+  if (launchClose) launchClose();
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wrap = document.createElement("div");
+  wrap.className = "launch";
+  wrap.setAttribute("role", "status");
+  const title = post && post.title ? String(post.title) : "";
+  const when = new Date().toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}).replace(",", " ·");
+  wrap.innerHTML = '<div class="launch-stage"><svg aria-hidden="true"></svg><div class="launch-txt"><div class="launch-got">BURN SUCCESSFUL</div><div class="launch-big">Post <em>launched</em>.</div>'
+    + (title ? '<div class="launch-sub">' + safe(title) + '</div>' : '') + '</div><div class="launch-when">' + safe(when) + '</div></div>';
+  document.body.appendChild(wrap);
+  const stage = wrap.querySelector(".launch-stage"), svg = wrap.querySelector("svg");
+  const W = stage.clientWidth, H = stage.clientHeight, cx = W / 2, cy = H * 0.64, rx = Math.min(W * 0.36, 250), ry = rx * 0.3, rp = Math.min(46, W * 0.09);
+  const mk = function(tag, at, par){ const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (par) par.appendChild(n); return n; };
+  const defs = mk("defs", {}, svg), g = mk("radialGradient", {id:"launchPg", cx:"40%", cy:"35%"}, defs);
+  mk("stop", {offset:"0", "stop-color":"#FFB060"}, g); mk("stop", {offset:".45", "stop-color":"#E0500F"}, g); mk("stop", {offset:"1", "stop-color":"#3a1408"}, g);
+  const back = mk("g", {}, svg); mk("circle", {cx:cx, cy:cy, r:rp, fill:"url(#launchPg)"}, svg); const front = mk("g", {}, svg);
+  const orbB = mk("path", {d:"M "+(cx-rx)+" "+cy+" A "+rx+" "+ry+" 0 0 1 "+(cx+rx)+" "+cy, fill:"none", stroke:"#FF6A2B", "stroke-width":1.2, opacity:0}, back);
+  const orbF = mk("path", {d:"M "+(cx-rx)+" "+cy+" A "+rx+" "+ry+" 0 0 0 "+(cx+rx)+" "+cy, fill:"none", stroke:"#FF6A2B", "stroke-width":1.5, opacity:0}, front);
+  const NT = 36, seg = []; for (let i = 0; i < NT; i++) seg.push(mk("line", {stroke:"#FF8A3D", "stroke-linecap":"round"}));
+  const IG = 0.25, T = 1.9, w0 = 5.2, w1 = 1.0, th0 = Math.PI * 0.5;
+  const ease = function(u){ return 1 - Math.pow(1 - u, 3.2); };
+  const ang = function(t){ return t < T ? th0 + w1 * t + (w0 - w1) * T * (t / T - (t / T) * (t / T) / 2) : th0 + w1 * t + (w0 - w1) * T / 2; };
+  const pos = function(t){ t = Math.max(0, t); const k = ease(Math.min(1, t / T)), a = rp + 2 + (rx - rp) * k, b = rp + 2 + (ry - rp) * k, th = ang(t); return [cx + a * Math.cos(th), cy + b * Math.sin(th), Math.sin(th)]; };
+  const s0 = pos(0);
+  let sd = 7; const rnd = function(){ sd = sd * 16807 % 2147483647; return sd / 2147483647; };
+  const SP = [];
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * rnd()), v = 14 + rnd() * 16; SP.push({b:IG - 0.05 + rnd() * 0.1, x:s0[0], y:s0[1], vx:Math.cos(a) * v * (rnd() < 0.5 ? -1 : 1), vy:Math.sin(a) * v, life:0.45 + rnd() * 0.3, z:1}); }
+  for (let i = 0; i < 22; i++) { const bt = IG + 0.05 + (T * 0.85) * i / 22 + rnd() * 0.03, q = pos(bt - IG), q2 = pos(bt - IG - 0.03), dx = q[0] - q2[0], dy = q[1] - q2[1], n = Math.hypot(dx, dy) || 1;
+    SP.push({b:bt, x:q[0], y:q[1], vx:-dx / n * (10 + rnd() * 8) + (rnd() - 0.5) * 10, vy:-dy / n * (10 + rnd() * 8) + (rnd() - 0.5) * 10, life:0.35 + rnd() * 0.3, z:q[2]}); }
+  const dots = SP.map(function(){ return mk("circle", {fill:"#FFC08A", r:0}, front); });
+  const glow = mk("circle", {r:9, fill:"#FF6A2B", opacity:0.25}), head = mk("circle", {r:4.5, fill:"#FFE3C8"});
+  head.style.filter = "drop-shadow(0 0 6px #FF6A2B)";
+  let raf = 0, t0 = performance.now();
+  if (reduce) t0 -= (IG + T + 1) * 1000;
+  function frame(now) {
+    const t = (now - t0) / 1000, tc = t - IG, p = tc <= 0 ? s0 : pos(tc), par = (tc > 0 && p[2] < 0) ? back : front;
+    [glow, head].forEach(function(c){ c.setAttribute("cx", p[0]); c.setAttribute("cy", p[1]); if (c.parentNode !== par) par.appendChild(c); });
+    glow.setAttribute("r", 9 * (tc <= 0 ? 1 + Math.min(1, t / IG) * 0.6 : tc < T ? 1.2 : 1));
+    const span = tc < T ? 0.55 : 0.35;
+    for (let i = 0; i < NT; i++) { const a = tc - span * i / NT, b = tc - span * (i + 1) / NT, l = seg[i];
+      if (b < 0 || tc <= 0) { l.setAttribute("opacity", 0); continue; }
+      const A = pos(a), B = pos(b), f = 1 - i / NT;
+      l.setAttribute("x1", A[0]); l.setAttribute("y1", A[1]); l.setAttribute("x2", B[0]); l.setAttribute("y2", B[1]);
+      l.setAttribute("stroke-width", (tc < T ? 3.2 : 2) * f + 0.4); l.setAttribute("opacity", (tc < T ? 0.85 : 0.5) * f);
+      const lp = A[2] < 0 ? back : front; if (l.parentNode !== lp) lp.insertBefore(l, lp.firstChild); }
+    SP.forEach(function(s, i){ const a = t - s.b, d = dots[i];
+      if (a < 0 || a > s.life) { d.setAttribute("r", 0); return; }
+      const f = a / s.life; d.setAttribute("cx", s.x + s.vx * a); d.setAttribute("cy", s.y + s.vy * a); d.setAttribute("r", 1.3 * (1 - f) + 0.3); d.setAttribute("opacity", 0.8 * (1 - f));
+      const dp = s.z < 0 ? back : front; if (d.parentNode !== dp) dp.appendChild(d); });
+    const o = Math.min(1, Math.max(0, (tc - T + 0.1) / 0.7)); orbF.setAttribute("opacity", o * 0.9); orbB.setAttribute("opacity", o * 0.35);
+    if (!reduce) raf = requestAnimationFrame(frame);
   }
-  document.body.appendChild(overlay);
-  setTimeout(function(){overlay.remove();},3300);
+  frame(performance.now());
+  function onKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } }
+  const timer = setTimeout(close, 5000);
+  function close() {
+    if (launchClose !== close) return;
+    launchClose = null; clearTimeout(timer); cancelAnimationFrame(raf);
+    window.removeEventListener("keydown", onKey, true);
+    wrap.classList.add("out"); setTimeout(function(){ wrap.remove(); }, 300);
+  }
+  launchClose = close;
+  wrap.addEventListener("click", close);
+  window.addEventListener("keydown", onKey, true);
 }
 // Mobile browsers only allow copying inside the tap itself, so the older select-and-copy route runs first,
 // synchronously, and the clipboard API is the backup.
@@ -3296,7 +3385,7 @@ function handleStatusChip(val) {
   editorState.status=val;
   if(val==="published"){
     if(!editorState.published_at) editorState.published_at=new Date().toISOString();
-    if(!wasPublished) celebrate();
+    if(!wasPublished) celebrate(editorState);
     if(state.postNow&&state.postNow.id===editorState._postId) clearPostNow();
   }
   const db=document.getElementById("pub-date-block");
@@ -3582,7 +3671,7 @@ function confirmPostNow() {
     queueSave(id,changes,false);
     pumpOutbox();
   }
-  celebrate();
+  celebrate(post);
   render();
   showToast(url?"Published ✓":"Published ✓ Add the link when you have it");
 }
@@ -4124,38 +4213,75 @@ function initSettings() {
     if (f) { const c = Object.assign({}, f); if (!c.label) c.short = ""; list.push(c); }
     else list.push({id:id, label:"", short:"", color:DEFAULT_COLOURS[i-1], hidden:true});
   }
-  settingsState = {pillars:list, dirty:false, saving:false};
+  // v9.4.1: the short name (what tags and filters show) follows the name as you type, unless it was set by hand.
+  // It counts as set by hand when it is not simply the first word of the name.
+  list.forEach(function(p){ p.saved = {label:p.label, short:p.short}; p.savedColor = p.color; p.savedHidden = !!p.hidden; p.shortOwn = !!p.short && p.short !== autoShort(p.label); });
+  settingsState = {pillars:list, dirty:false, saving:false, tones:""};
 }
+function autoShort(label) { return (String(label || "").trim().split(/\s+/)[0] || "").slice(0, 14); }
 function pillarRowHTML(p) {
   const off = !!p.hidden, n = pillarCount(p.id);
   const posts = n + " post" + (n !== 1 ? "s" : "");
   const note = off
     ? (n > 0 ? posts + " still use this pillar. They keep it, but it is hidden from menus and filters." : (p.label ? "Hidden. No posts use it." : "Not in use. Add a name and switch it on to use it."))
     : posts;
+  const tone = PILLAR_TONES.find(function(x){ return x.c === p.color; }) || PILLAR_TONES[0];
+  const nameCh = p.label !== p.saved.label, shortCh = p.short !== p.saved.short;
   return '<div class="pe-row'+(off?' off':'')+'" id="pe-'+p.id+'">'
-    + '<input type="color" class="pe-colour" value="'+safe(p.color)+'" aria-label="Colour for pillar '+p.id.slice(1)+'" data-on-input="peColor" data-a="'+p.id+'">'
-    + '<div class="pe-fields"><input class="form-input" maxlength="60" placeholder="Pillar name" aria-label="Pillar name" value="'+safe(p.label)+'" data-on-input="peLabel" data-a="'+p.id+'">'
-    + '<input class="form-input" maxlength="14" placeholder="Short name" aria-label="Short name" value="'+safe(p.short)+'" data-on-input="peShort" data-a="'+p.id+'"></div>'
+    + '<button type="button" class="pe-colour" aria-haspopup="true" aria-expanded="'+(settingsState.tones===p.id)+'" aria-label="Tone for pillar '+p.id.slice(1)+': '+tone.n+'" data-on-click="call" data-fn="peTones" data-a="'+p.id+'"><span style="background:'+safe(p.color)+'"></span></button>'
+    + '<div class="pe-fields"><input class="form-input'+(nameCh?' ch':'')+'" id="pe-label-'+p.id+'" maxlength="60" placeholder="Pillar name" aria-label="Pillar name" value="'+safe(p.label)+'" data-on-input="peLabel" data-a="'+p.id+'">'
+    + '<input class="form-input'+(shortCh?' ch':'')+'" id="pe-short-'+p.id+'" maxlength="14" placeholder="Short name" aria-label="Short name, shown on tags and filters" value="'+safe(p.short)+'" data-on-input="peShort" data-a="'+p.id+'"></div>'
     + '<button type="button" class="pe-toggle'+(off?'':' on')+'" aria-pressed="'+(!off)+'" data-on-click="call" data-fn="peToggle" data-a="'+p.id+'">'+(off?'Hidden':'Shown')+'</button>'
-    + '<div class="pe-note">'+note+'</div></div>';
+    + '<div class="pe-note">'+note+'</div>'
+    + (settingsState.tones===p.id ? '<div class="pe-tones" role="group" aria-label="Choose a tone">'+PILLAR_TONES.map(function(x){ return '<button type="button" aria-label="'+x.n+'" aria-pressed="'+(x.c===p.color)+'" style="background:'+x.c+'" data-on-click="call" data-fn="peTonePick" data-a="'+p.id+'" data-b="'+x.c+'"></button>'; }).join("")+'</div>' : '')
+    + '</div>';
 }
-function peMarkDirty() {
-  settingsState.dirty = true;
-  const b = document.getElementById("pe-save"); if (b) b.disabled = false;
-  const r = document.getElementById("pe-reset"); if (r) r.disabled = false;
-  const m = document.getElementById("pe-msg"); if (m) { m.textContent = ""; m.className = "pe-msg"; }
+function peRedrawRow(id) {
+  const p = settingsState.pillars.find(function(x){ return x.id === id; });
+  const row = document.getElementById("pe-" + id);
+  if (p && row) row.outerHTML = pillarRowHTML(p);
 }
+function peStatus() {
+  const dirty = settingsState.pillars.some(function(p){ return p.label !== p.saved.label || p.short !== p.saved.short || p.color !== p.savedColor || !!p.hidden !== p.savedHidden; });
+  settingsState.dirty = dirty;
+  const b = document.getElementById("pe-save"); if (b && !settingsState.saving) b.disabled = !dirty;
+  const r = document.getElementById("pe-reset"); if (r) r.disabled = !dirty;
+  const m = document.getElementById("pe-msg"); if (m && !settingsState.saving) { m.textContent = dirty ? "Unsaved changes" : ""; m.className = "pe-msg" + (dirty ? " dirty" : ""); }
+}
+function peMarkDirty() { peStatus(); }
 function peSet(id, key, val) {
   const p = settingsState.pillars.find(function(x){ return x.id === id; });
-  if (p) { p[key] = val; peMarkDirty(); }
+  if (!p) return;
+  p[key] = val;
+  if (key === "short") p.shortOwn = String(val).trim() !== "" && val !== autoShort(p.label);
+  if (key === "label" && !p.shortOwn) {
+    p.short = autoShort(val);
+    const s = document.getElementById("pe-short-" + id);
+    if (s) { s.value = p.short; s.classList.toggle("ch", p.short !== p.saved.short); }
+  }
+  const el = document.getElementById("pe-" + (key === "label" ? "label-" : "short-") + id);
+  if (el && (key === "label" || key === "short")) el.classList.toggle("ch", p[key] !== p.saved[key]);
+  peStatus();
+}
+function peTones(id) {
+  const prev = settingsState.tones;
+  settingsState.tones = prev === id ? "" : id;
+  if (prev && prev !== id) peRedrawRow(prev);
+  peRedrawRow(id);
+}
+function peTonePick(id, colour) {
+  const p = settingsState.pillars.find(function(x){ return x.id === id; });
+  if (!p || DEFAULT_COLOURS.indexOf(colour) === -1) return;
+  p.color = colour; settingsState.tones = "";
+  peRedrawRow(id); peStatus();
+  const b = document.querySelector("#pe-" + id + " .pe-colour"); if (b) b.focus();
 }
 function peToggle(id) {
   const p = settingsState.pillars.find(function(x){ return x.id === id; });
   if (!p) return;
   p.hidden = !p.hidden;
-  const row = document.getElementById("pe-" + id);
-  if (row) row.outerHTML = pillarRowHTML(p);
-  peMarkDirty();
+  peRedrawRow(id);
+  peStatus();
 }
 function peReset() { initSettings(); renderMain(); }
 async function peSave() {
@@ -4177,6 +4303,7 @@ async function peSave() {
     applyProfile(data.profile || {pillars:list});
     initSettings();
     render();
+    const ok = document.getElementById("pe-msg"); if (ok) { ok.textContent = "Saved. Tags and filters now use these names."; ok.className = "pe-msg ok"; }
     showToast("Pillars saved ✓");
   } catch(err) {
     settingsState.saving = false;
@@ -4430,7 +4557,7 @@ function renderSettings() {
     + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button><button class="btn btn-ghost" data-on-click="call" data-fn="openWelcome">How Arcturus works</button><button class="btn btn-ghost" data-on-click="call" data-fn="signOut">Sign out</button></div></div></div></div>';
   html += platformsCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">Pillars</span></div><div class="card-body">'
-    + '<div class="set-text" style="margin-bottom:6px">Name your pillars, pick a colour for each and hide the ones you do not use. Renaming changes the label on every post that uses the pillar. Hiding one keeps its posts and only removes it from menus and filters.</div>';
+    + '<div class="set-text" style="margin-bottom:6px">Name your pillars, choose one of the five tones for each and hide the ones you do not use. The short name is what tags and filters show; it follows the name unless you change it. Renaming changes the label on every post that uses the pillar. Hiding one keeps its posts and only removes it from menus and filters.</div>';
   settingsState.pillars.forEach(function(p){ html += pillarRowHTML(p); });
   html += '<div class="pe-foot"><button class="btn btn-primary" id="pe-save" data-on-click="call" data-fn="peSave" '+(settingsState.dirty?'':'disabled')+'>Save pillars</button>'
     + '<button class="btn btn-ghost" id="pe-reset" data-on-click="call" data-fn="peReset" '+(settingsState.dirty?'':'disabled')+'>Undo changes</button>'
@@ -4754,7 +4881,7 @@ window.addEventListener("resize", function(){
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
