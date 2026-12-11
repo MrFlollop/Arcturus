@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J39jS4DBI993eTI69SV5cQ7NaMoM7KfL/62xT7exSs0=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1kgFJATvVJdDoH5RBcDAqzKXd6Hv/MWwI85CB2/GG9Q=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -2322,11 +2322,17 @@ function metricsStatusTag(post) {
 // v9.2.6: Instagram views are not tracked, so an Instagram post can never earn a verdict. It shows a grey N/A in the
 // verdict's place instead of Tracking or nothing. An older Instagram post that does have views or a verdict is shown
 // as before.
+// v9.4.2: only Reels. The tracking task reads views for Instagram photo and carousel posts (View Insights), but
+// not for Reels, so before this every Instagram post still waiting on its first numbers showed N/A by mistake.
+// A Reel is told apart by its link: instagram.com/reel/... (or /reels/), where a photo post is /p/...
+function isInstagramReel(post) {
+  return post.platform==="instagram" && /instagram\.com\/reels?\//i.test(post.post_url||"");
+}
 function verdictNotApplicable(post) {
-  return post.platform==="instagram" && !post.verdict && !getPostMetrics(post);
+  return isInstagramReel(post) && !post.verdict && !getPostMetrics(post);
 }
 function naVerdictTag() {
-  return '<span class="tag" style="background:#9AA3B222;color:#9AA3B2" title="Instagram views are not tracked, so there is no verdict">N/A</span>';
+  return '<span class="tag" style="background:#9AA3B222;color:#9AA3B2" title="Instagram Reel views are not tracked, so there is no verdict">N/A</span>';
 }
 // Gates verdict display on lock status rather than trusting post.verdict alone.
 function lockedVerdictBadge(post) {
