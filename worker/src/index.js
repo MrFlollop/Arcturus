@@ -1,5 +1,6 @@
 // Arcturus on Cloudflare. The page talks to this exactly as it talked to the Apps Script Hub: it POSTs
 // { action, session, cv, ... } to /api and reads { ok, ... }. The answers now come from a database next door.
+import { seedDemo } from './demo.js';
 import { SERVER_VERSION, MIN_CLIENT_VERSION, SCHEMA_VERSION, BIN_DAYS, BACKUPS_KEPT, GENERIC_ERROR } from './consts.js';
 import { ensureSchema } from './db.js';
 import {
@@ -80,6 +81,7 @@ async function api(env, body) {
         case 'adminImportStatus': return await importStatus(env);
         case 'adminImport': return await importPerson(env, body.person);
         case 'adminGoLive': return await goLive(env, body.confirm);
+        case 'adminSeedDemo': return await seedDemo(env);
         case 'adminAdd': case 'adminReset':
           return { ok: false, error: 'Nobody needs adding or a passcode any more: anyone at ' + allowedDomain(env) + ' signs in with Google.' };
         default: break;

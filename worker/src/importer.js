@@ -68,6 +68,7 @@ export async function importStatus(env) {
 // track_key, active, role, posts: [...], growth: [...], bin: [...] } as the Hub's adminExport gave them.
 export async function importPerson(env, p) {
   if (await meta(env, 'live_at')) throw plain('This Arcturus is live, so the copy tool is switched off for good.');
+  if (envName(env) === 'playground' && await meta(env, 'demo_at')) throw plain('The Playground holds made-up posts only, so real posts are not copied into it.');
   p = p || {};
   const email = String(p.email || '').trim().toLowerCase();
   const domain = allowedDomain(env);
