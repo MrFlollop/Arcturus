@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z0JsSWCHOleOP5+1XbabHpmrHEpa8IFh0qZTpDfRpIg=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-npEGvJmPHQ7kq9T7yq+6KIPjd32IpJtq8+gyCpWhleU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -919,6 +919,47 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .bf-k{margin-bottom:14px}.bf-sl h2{margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){#tour-root .bf{animation:none}}
+/* v10: briefing animations. Each plays when its slide comes on screen. Without motion, everything simply shows. */
+.bf-sl.on .bf-k{animation:bfUp .5s .05s ease both}
+.bf-sl.on h2{animation:bfUp .6s .15s ease both}
+.bf-sl.on p{animation:bfUp .6s .3s ease both}
+.bf-sl.on .bf-art{animation:bfArt .7s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bfUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bfArt{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.bf-art svg *{transform-box:fill-box}
+.bf-sl.on .a-fade{animation:aFade .5s ease both}
+.bf-sl.on .a-pop{transform-origin:center;animation:aPop .45s cubic-bezier(.3,1.6,.5,1) both}
+.bf-sl.on .a-type{transform-origin:left center;animation:aType .45s ease-out both}
+.bf-sl.on .a-caret{animation:aFade .1s 2.45s both,aCaret 1s steps(1) 2.55s infinite}
+.bf-sl.on .a-ping{transform-origin:center;animation:aPing 3s ease-out .6s infinite both}
+.bf-sl.on .a-glow{transform-origin:center;animation:aGlow 2.6s ease-in-out infinite}
+.bf-sl.on .a-star{transform-origin:center;animation:aStar .8s cubic-bezier(.3,1.5,.5,1) .2s both,aTwinkle 4s ease-in-out 1s infinite}
+.bf-sl.on .a-drag{animation:aDrag 2.4s cubic-bezier(.5,0,.2,1) .9s both}
+.bf-sl.on .a-hand{animation:aHand 2.4s ease .9s both}
+.bf-sl.on .a-land{animation:aLand 2.4s ease .9s both}
+.bf-sl.on .a-draw{stroke-dasharray:1;animation:aDraw 1.8s cubic-bezier(.4,0,.2,1) .4s both}
+.bf-sl.on .a-area{animation:aFade .8s ease 1.6s both}
+.bf-sl.on .a-dot{transform-origin:center;animation:aPop .4s cubic-bezier(.3,1.6,.5,1) 2.1s both}
+.bf-sl.on .a-dotring{transform-origin:center;animation:aPing 2s ease-out 2.4s infinite both}
+.bf-sl.on .a-label{animation:bfUp .5s ease 2.3s both}
+.bf-sl.on .a-grow{transform-origin:center bottom;animation:aGrow .6s cubic-bezier(.3,1.3,.5,1) both}
+.bf-sl.on .a-bob{animation:aBob 3s ease-in-out infinite}
+@keyframes aFade{from{opacity:0}to{opacity:1}}
+@keyframes aPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes aType{from{transform:scaleX(0)}to{transform:none}}
+@keyframes aCaret{0%{opacity:1}50%{opacity:0}}
+@keyframes aPing{0%{opacity:.9;transform:scale(.6)}80%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes aGlow{0%,100%{opacity:.18;transform:scale(.9)}50%{opacity:.38;transform:scale(1.15)}}
+@keyframes aStar{from{opacity:0;transform:scale(.2) rotate(-90deg)}to{opacity:1;transform:none}}
+@keyframes aTwinkle{0%,100%{transform:none}50%{transform:scale(1.08) rotate(8deg)}}
+@keyframes aDrag{0%{opacity:0;transform:translate(150px,58px) rotate(-6deg)}12%{opacity:1;transform:translate(150px,58px) rotate(-6deg)}22%{transform:translate(146px,50px) rotate(-8deg) scale(1.06)}75%{transform:translate(0,-4px) rotate(-3deg) scale(1.06)}88%,100%{opacity:1;transform:none}}
+@keyframes aHand{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes aLand{0%,70%{opacity:0}85%{opacity:1}100%{opacity:.6}}
+@keyframes aDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes aGrow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes aBob{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.bf-sl.on *,.bf-sl.on{animation:none!important}}
+
 @media (max-width:600px){body.is-playground::before{content:"PLAYGROUND  ·  TEST DATA"}}
 .in{position:absolute;inset:0;z-index:20;overflow:hidden;background:radial-gradient(90% 90% at 50% 50%,#10080a 0%,#050304 60%,#020102 100%);color:#F3E9DC}
 .in .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent);background-size:251px 223px,401px 359px,307px 281px}
@@ -4801,11 +4842,34 @@ function sting() {
 // Astronaut onboarding in the sidebar. The words only describe features this build really has.
 const BRIEF_MS = 7000;
 const BRIEF_ART = {
-  welcome:'<svg viewBox="0 0 300 220" aria-hidden="true"><circle cx="150" cy="110" r="90" fill="none" stroke="rgba(243,233,220,.18)"/><ellipse cx="150" cy="110" rx="130" ry="40" fill="none" stroke="rgba(255,106,43,.5)" transform="rotate(-18 150 110)"/><circle cx="150" cy="110" r="34" fill="#FF6A2B" opacity=".25"/><path d="M150 70 L154 106 L190 110 L154 114 L150 150 L146 114 L110 110 L146 106Z" fill="#FFD9A8"/><circle cx="150" cy="110" r="8" fill="#FFF3E0"/><circle cx="262" cy="76" r="5" fill="#FFE3C8"/></svg>',
-  write:'<svg viewBox="0 0 300 220" aria-hidden="true"><rect x="40" y="24" width="220" height="172" rx="10" fill="rgba(255,236,216,.07)" stroke="rgba(255,214,180,.3)"/><rect x="58" y="44" width="70" height="18" rx="9" fill="#B9A2F2"/><rect x="58" y="76" width="170" height="12" rx="3" fill="#F3E9DC"/><g fill="rgba(243,233,220,.35)"><rect x="58" y="102" width="184" height="7" rx="3"/><rect x="58" y="118" width="160" height="7" rx="3"/><rect x="58" y="134" width="176" height="7" rx="3"/><rect x="58" y="150" width="120" height="7" rx="3"/></g><rect x="200" y="166" width="44" height="18" rx="4" fill="#FF6A2B"/></svg>',
-  plan:'<svg viewBox="0 0 300 220" aria-hidden="true"><g fill="rgba(255,236,216,.06)" stroke="rgba(255,214,180,.25)">' + Array.from({length:15}, function(_, i){ return '<rect x="' + (30 + (i % 5) * 50) + '" y="' + (40 + Math.floor(i / 5) * 55) + '" width="44" height="48" rx="4"/>'; }).join("") + '</g><rect x="136" y="100" width="40" height="16" rx="3" fill="#74CDB4"/><rect x="186" y="44" width="40" height="16" rx="3" fill="#E98BA6"/><rect x="150" y="160" width="58" height="22" rx="4" fill="#7FB6F0" transform="rotate(-6 179 171)"/><path d="M200 182 l10 18 l4-8 l9 1z" fill="#F3E9DC"/></svg>',
-  track:'<svg viewBox="0 0 300 220" aria-hidden="true"><line x1="30" y1="190" x2="280" y2="190" stroke="rgba(243,233,220,.3)"/><path d="M30 178 C80 170 100 150 140 140 S210 80 270 46 L270 190 L30 190Z" fill="rgba(255,106,43,.18)"/><path d="M30 178 C80 170 100 150 140 140 S210 80 270 46" fill="none" stroke="#FF6A2B" stroke-width="2.5"/><circle cx="270" cy="46" r="6" fill="#FFE3C8"/></svg>',
-  pillars:'<svg viewBox="0 0 300 220" aria-hidden="true">' + ["#B9A2F2","#E98BA6","#74CDB4","#7FB6F0","#E8C877"].map(function(c, i){ return '<circle cx="' + (50 + i * 50) + '" cy="80" r="18" fill="' + c + '"/><rect x="' + (32 + i * 50) + '" y="116" width="36" height="' + (30 + [40,26,52,20,34][i]) + '" rx="4" fill="' + c + '" opacity=".55"/>'; }).join("") + '</svg>'
+  // A star with its orbit: the ring breathes out, a small world travels the orbit, the star pulses.
+  welcome:'<svg viewBox="0 0 300 220" aria-hidden="true"><circle class="a-ping" cx="150" cy="110" r="90" fill="none" stroke="rgba(255,138,61,.35)"/><circle cx="150" cy="110" r="90" fill="none" stroke="rgba(243,233,220,.18)"/>'
+    + '<g transform="rotate(-18 150 110)"><path id="bf-orbit" d="M20 110 a130 40 0 1 0 260 0 a130 40 0 1 0 -260 0" fill="none" stroke="rgba(255,106,43,.5)"/><circle r="5" fill="#FFE3C8"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#bf-orbit"/></animateMotion></circle></g>'
+    + '<circle class="a-glow" cx="150" cy="110" r="34" fill="#FF6A2B" opacity=".25"/><g class="a-star"><path d="M150 70 L154 106 L190 110 L154 114 L150 150 L146 114 L110 110 L146 106Z" fill="#FFD9A8"/><circle cx="150" cy="110" r="8" fill="#FFF3E0"/></g></svg>',
+  // A post writing itself: the pillar tag pops on, the title and lines type across, the button lands last.
+  write:'<svg viewBox="0 0 300 220" aria-hidden="true"><rect class="a-fade" x="40" y="24" width="220" height="172" rx="10" fill="rgba(255,236,216,.07)" stroke="rgba(255,214,180,.3)"/>'
+    + '<rect class="a-pop" style="animation-delay:.35s" x="58" y="44" width="70" height="18" rx="9" fill="#B9A2F2"/>'
+    + '<rect class="a-type" style="animation-delay:.6s" x="58" y="76" width="170" height="12" rx="3" fill="#F3E9DC"/>'
+    + '<g fill="rgba(243,233,220,.35)"><rect class="a-type" style="animation-delay:1.1s" x="58" y="102" width="184" height="7" rx="3"/><rect class="a-type" style="animation-delay:1.45s" x="58" y="118" width="160" height="7" rx="3"/><rect class="a-type" style="animation-delay:1.8s" x="58" y="134" width="176" height="7" rx="3"/><rect class="a-type" style="animation-delay:2.15s" x="58" y="150" width="120" height="7" rx="3"/></g>'
+    + '<rect class="a-caret" x="181" y="148" width="2" height="11" fill="#FF8A3D"/>'
+    + '<rect class="a-pop" style="animation-delay:2.7s" x="200" y="166" width="44" height="18" rx="4" fill="#FF6A2B"/></svg>',
+  // A Ready post is picked up from the tray, carried across and dropped onto a day.
+  plan:'<svg viewBox="0 0 300 220" aria-hidden="true"><g fill="rgba(255,236,216,.06)" stroke="rgba(255,214,180,.25)">' + Array.from({length:15}, function(_, i){ return '<rect class="a-fade" style="animation-delay:' + (i * 0.04).toFixed(2) + 's" x="' + (30 + (i % 5) * 50) + '" y="' + (40 + Math.floor(i / 5) * 55) + '" width="44" height="48" rx="4"/>'; }).join("") + '</g>'
+    + '<rect class="a-pop" style="animation-delay:.5s" x="186" y="44" width="40" height="16" rx="3" fill="#E98BA6"/><rect class="a-pop" style="animation-delay:.65s" x="236" y="154" width="40" height="16" rx="3" fill="#74CDB4"/>'
+    + '<rect class="a-land" x="82" y="100" width="44" height="48" rx="4" fill="none" stroke="#7FB6F0"/>'
+    + '<g class="a-drag"><rect x="84" y="114" width="40" height="16" rx="3" fill="#7FB6F0"/><path class="a-hand" d="M112 126 l10 18 l4-8 l9 1z" fill="#F3E9DC"/></g></svg>',
+  // Results arriving: the line climbs, the area fills in, the latest point lands and the views count up.
+  track:'<svg viewBox="0 0 300 220" aria-hidden="true"><line x1="30" y1="190" x2="280" y2="190" stroke="rgba(243,233,220,.3)"/>'
+    + '<path class="a-area" d="M30 178 C80 170 100 150 140 140 S210 80 270 46 L270 190 L30 190Z" fill="rgba(255,106,43,.18)"/>'
+    + '<path class="a-draw" pathLength="1" d="M30 178 C80 170 100 150 140 140 S210 80 270 46" fill="none" stroke="#FF6A2B" stroke-width="2.5"/>'
+    + '<circle class="a-dot" cx="270" cy="46" r="6" fill="#FFE3C8"/><circle class="a-dotring" cx="270" cy="46" r="6" fill="none" stroke="#FFE3C8"/>'
+    + '<text class="a-label" x="262" y="30" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="13" fill="#F3E9DC">4,812 views</text></svg>',
+  // Five pillars: each tone pops on in turn, its bar grows, and they bob gently.
+  pillars:'<svg viewBox="0 0 300 220" aria-hidden="true">' + ["#B9A2F2","#E98BA6","#74CDB4","#7FB6F0","#E8C877"].map(function(c, i){
+      const hgt = 30 + [40,26,52,20,34][i], d = (0.15 + i * 0.18).toFixed(2);
+      return '<g class="a-bob" style="animation-delay:' + (1.6 + i * 0.25).toFixed(2) + 's"><circle class="a-pop" style="animation-delay:' + d + 's" cx="' + (50 + i * 50) + '" cy="80" r="18" fill="' + c + '"/></g>'
+        + '<rect class="a-grow" style="animation-delay:' + (+d + 0.3).toFixed(2) + 's" x="' + (32 + i * 50) + '" y="116" width="36" height="' + hgt + '" rx="4" fill="' + c + '" opacity=".55"/>';
+    }).join("") + '</svg>'
 };
 const BRIEF_SLIDES = [
   {k:"01 WELCOME", h:"Welcome to <em>Arcturus</em>.", p:"Your place to plan, write and track posts across LinkedIn, Instagram and TikTok. Here's what's worth knowing.", art:"welcome"},
@@ -4833,6 +4897,11 @@ function briefSync(smooth) {
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   box.scrollTo({left: tour.step * box.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto"});
   document.querySelectorAll("#bf .bf-bars i").forEach(function(b, j){ b.style.width = j < tour.step ? "100%" : "0"; });
+  // The slide on screen plays its animation from the start each time it is reached.
+  document.querySelectorAll("#bf .bf-sl").forEach(function(sl, j){
+    if (j === tour.step) { if (!sl.classList.contains("on")) { void sl.offsetWidth; sl.classList.add("on"); } }
+    else sl.classList.remove("on");
+  });
   const nl = document.getElementById("bf-nl"); if (nl) nl.textContent = tour.step === last ? "Start using Arcturus" : "Next";
   const bk = document.getElementById("bf-back"); if (bk) bk.disabled = tour.step === 0;
 }
@@ -4892,7 +4961,6 @@ function introHTML() {
     + '<div class="row"><span class="big t">ARCTURUS</span></div>'
     + '<div class="tagline">A new view of everything you post.</div>'
     + '<button type="button" class="go" data-on-click="call" data-fn="tourBegin">START ASTRONAUT ONBOARD →</button></div>'
-    + '<button type="button" class="skip" data-on-click="call" data-fn="tourSkip">SKIP ONBOARDING</button>'
     + '<div class="flash"></div><div class="flash two"></div></div>';
 }
 function startIntro() {
@@ -4930,7 +4998,7 @@ document.addEventListener("keydown", function(e){
   if (!tour.on) return;
   if (e.key === "ArrowRight") { e.preventDefault(); tourNext(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); tourBack(); }
-  else if (e.key === "Escape") { e.preventDefault(); tourSkip(); }
+  else if (e.key === "Escape" && tour.phase === "brief") { e.preventDefault(); tourSkip(); }
 });
 window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 
