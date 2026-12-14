@@ -7,7 +7,11 @@
     "dev": "wrangler dev --env playground --port 8799",
     "deploy:playground": "wrangler deploy --env playground",
     "test": "node --test test/*.test.js",
-    "test:local": "node test/local.mjs"
+    "test:local": "node test/local.mjs",
+    "test:copy": "node test/copy.local.mjs",
+    "test:hub": "node test/hub.check.mjs"
   },
-  "devDependencies": { "wrangler": "^4.50.0" }
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
 }

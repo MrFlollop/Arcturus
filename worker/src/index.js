@@ -7,6 +7,7 @@ import {
   saveProfile, savePlatforms, saveFeedback, adminList, adminSetActive, adminSignOut, adminRotateKey, adminFeedback
 } from './people.js';
 import { readAll, savePost, deletePost, trackDue, trackMetrics, trackGrowth, settleVerdicts } from './posts.js';
+import { importStatus, importPerson, goLive } from './importer.js';
 
 const envName = env => String(env.ENV || 'live').toLowerCase();
 const json = (out, status = 200) => new Response(JSON.stringify(out), {
@@ -34,7 +35,11 @@ async function ping(env) {
   await env.DB.prepare(`SELECT 1`).first();
   return {
     ok: true, app: 'Arcturus', version: SERVER_VERSION, schema: SCHEMA_VERSION, env: envName(env), db_ms: Date.now() - t,
-    google_client_id: String(env.GOOGLE_CLIENT_ID || ''), google_domain: allowedDomain(env), photos: !!env.PHOTOS
+    google_client_id: String(env.GOOGLE_CLIENT_ID || ''), google_domain: allowedDomain(env), photos: !!env.PHOTOS,
+    // Where the copy tool reads from: the Apps Script Hub's web app address (public; every old page has it).
+    copy_source: String(env.COPY_SOURCE || ''),
+    // Only on a local test server (DEV_LOGIN_EMAIL in .dev.vars, never set on Cloudflare).
+    dev_login: !!env.DEV_LOGIN_EMAIL
   };
 }
 
@@ -71,6 +76,10 @@ async function api(env, body) {
         case 'adminSignOut': await adminSignOut(env, body.username); return { ok: true, users: await adminList(env, me) };
         case 'adminRotateKey': await adminRotateKey(env, body.username); return { ok: true, users: await adminList(env, me) };
         case 'adminFeedback': return { ok: true, feedback: await adminFeedback(env) };
+        // The copy tool (stage 2): see importer.js and public/copy.html.
+        case 'adminImportStatus': return await importStatus(env);
+        case 'adminImport': return await importPerson(env, body.person);
+        case 'adminGoLive': return await goLive(env, body.confirm);
         case 'adminAdd': case 'adminReset':
           return { ok: false, error: 'Nobody needs adding or a passcode any more: anyone at ' + allowedDomain(env) + ' signs in with Google.' };
         default: break;

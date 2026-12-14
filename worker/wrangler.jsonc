@@ -20,7 +20,9 @@
         // The Google sign-in client shared with BOARD and ST Hub (Google Cloud project st-hub-516518). Public: every sign-in page shows it.
         "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
         // Admins (comma-separated). Admins see People and feedback in Settings.
-        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com"
+        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com",
+        // The copy tool (/copy.html) reads from here: the Apps Script Hub's web app, the same address the old page uses.
+        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec"
       },
       // Made by hand in the dashboard with the location set to Western Europe.
       "d1_databases": [{ "binding": "DB", "database_name": "arcturus-playground", "database_id": "31be2925-90e8-4e9d-92d8-78ae2a30b734" }],

@@ -12,7 +12,21 @@ The page in `public/` is the normal Arcturus page with a Google button in place 
 - Settings for admins: People (switch off, sign out, new tracking key) and Feedback (stored, not emailed yet).
 - Every night at 03:00 UTC: verdicts, bin and sign-in tidy-up, and a JSON backup to `backups/` in the bucket (newest 30 kept).
 
-Coming next: the copy tool from the Apps Script Hub (stage 2), photos (stage 3), live (stage 4).
+## Stage 2: the copy tool
+
+`/copy.html` copies everyone across from the Apps Script Hub, as often as you like until the switch-over.
+
+1. Sign in with Google (admins only).
+2. Sign in to the old Hub with your Arcturus username and passcode. The page reads the Hub with `adminExport`, which needs **Code.gs v8.4.0** (`hub/Code.gs`, pasted into the Hub's Apps Script and deployed as a new version). The address it reads from is `COPY_SOURCE` in `wrangler.jsonc`.
+3. Check each Hub login's Sunday Treat email (that is how they sign in here), then Copy now. Each person's posts, growth and Bin on Cloudflare are replaced with the Sheet's, and their pillars, platforms and tracking key come too, so the tracking task only needs the new address. Every count is checked against the Hub.
+
+On the live Worker only, a final box switches the copy tool off for good (type ARCTURUS IS LIVE) once the switch-over copy has been checked.
+
+Code.gs v8.4.0 also adds the read-only switch for the switch-over evening: Arcturus menu > Switch to read-only. Saves, settings changes and tracking steps are then refused with "Arcturus has moved" and the new address; Switch read-only off undoes it.
+
+Tests: `npm run test:copy` (against `npm run dev`, fresh database) and `npm run test:hub` (runs Code.gs in Node with a pretend Sheet).
+
+Coming next: photos (stage 3), live (stage 4).
 
 ## Setting up (Playground)
 
