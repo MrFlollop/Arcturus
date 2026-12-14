@@ -57,6 +57,38 @@ function wobble(c, dest, t, { f = 1000, dur = 0.14, level = 0.3, depth = 14, rat
   g.gain.setValueAtTime(level, t + dur * 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(lp); lp.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05); l.start(t); l.stop(t + dur + 0.05);
 }
+// A bell-like chime: a clean tone with a quieter metallic partial, ringing out.
+function chime(c, dest, t, { f = 1600, level = 0.3, decay = 0.9 } = {}) {
+  [[1, 1], [2.76, 0.28], [5.4, 0.08]].forEach(([m, a]) => {
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * m;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level * a, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + decay / m);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + decay + 0.05);
+  });
+}
+// A deep space swell: a low, slow tone that blooms and fades into a long reverb.
+function swell(c, dest, t, { f = 98, level = 0.3, attack = 0.25, dur = 1.6, notes = [1] } = {}) {
+  notes.forEach((m) => {
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * m;
+    const s2 = c.createOscillator(); s2.type = 'triangle'; s2.frequency.value = f * m * 1.003;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level / notes.length, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const sg = c.createGain(); sg.gain.value = 0.35;
+    o.connect(lp); s2.connect(sg); sg.connect(lp); lp.connect(g); g.connect(dest);
+    o.start(t); s2.start(t); o.stop(t + dur + 0.05); s2.stop(t + dur + 0.05);
+  });
+}
+function pips(c, d, t) { beep(c, d, t, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); beep(c, d, t + 0.14, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); }
+const ROUND3 = [
+  { id: 'p-land', name: 'Pips + landing', note: 'Your two pips, then a higher chime and a deep space tone blooming underneath with a long reverb. Signal received, all good.',
+    play(c, out) { const d = space(c, out, { wet: 0.6, delay: 0.26, feedback: 0.25, tail: 3.6, tone: 2600 }); const t = c.currentTime + 0.05;
+      pips(c, d, t); chime(c, d, t + 0.3, { f: 1800, level: 0.26 }); swell(c, d, t + 0.28, { f: 98, level: 0.42, dur: 2.0 }); } },
+  { id: 'p-rise', name: 'Pips + rising chime', note: 'The pips, then a chime a step higher, with a lower, longer drone. A little more "complete" than the first.',
+    play(c, out) { const d = space(c, out, { wet: 0.7, delay: 0.32, feedback: 0.3, tail: 4.2, tone: 2400 }); const t = c.currentTime + 0.05;
+      pips(c, d, t); chime(c, d, t + 0.3, { f: 1600, level: 0.28, decay: 1.2 }); swell(c, d, t + 0.32, { f: 73.4, level: 0.4, attack: 0.4, dur: 2.6 }); } },
+  { id: 'p-major', name: 'Pips + bright chord', note: 'The pips, a bright chime, and a warm two-note space chord under it. The most positive and "UI" of the three.',
+    play(c, out) { const d = space(c, out, { wet: 0.6, delay: 0.28, feedback: 0.26, tail: 3.8, tone: 2800 }); const t = c.currentTime + 0.05;
+      pips(c, d, t); chime(c, d, t + 0.29, { f: 1800, level: 0.24 }); chime(c, d, t + 0.36, { f: 2400, level: 0.12, decay: 0.7 }); swell(c, d, t + 0.3, { f: 110, level: 0.44, dur: 2.2, notes: [1, 1.5] }); } }
+];
 const SOUNDS = [
   { id: 'sputnik57', name: 'Sputnik 1957', note: 'Two bright, buzzy beeps over a little radio hiss. The closest to the real thing.',
     play(c, out) { const d = space(c, out, { wet: 0.25, delay: 0.2, feedback: 0.18, tail: 1.4, tone: 3000 }); const t = c.currentTime + 0.05;
@@ -78,7 +110,7 @@ const SOUNDS = [
       beep(c, d, t, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); beep(c, d, t + 0.14, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); } }
 ];
 const list = document.getElementById('list');
-SOUNDS.forEach((s, i) => {
+ROUND3.concat(SOUNDS.filter(x => x.id === 'pips')).forEach((s, i) => {
   const row = document.createElement('div'); row.className = 'snd';
   row.innerHTML = '<button class="play" type="button" aria-label="Play ' + s.name + '">▶</button><div><div class="tag">SOUND ' + (i + 1) + '</div><b>' + s.name + '</b><span>' + s.note + '</span></div>';
   row.querySelector('button').addEventListener('click', () => {

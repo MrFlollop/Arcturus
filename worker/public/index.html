@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0vA+n0mRJG3ve9qbM2BYwblatZgpXyqXUIxoE+BHILg=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qr/w4WwG6/rrIn/p/onFLWIYPtFMsCyVvDVBuDVVUXk=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -951,6 +951,30 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .tm-facts>div{padding:10px}
   .tm-status{flex-wrap:wrap}
 }
+
+/* v10: clean sun (no texture), admin chip, live signal, telemetry tutorial */
+.sp-sun{filter:none}
+.sp-scan{inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.2) 1px,transparent 1px,transparent 3px);opacity:0.5;pointer-events:none}
+#tour-root.on{background:#0B0806}
+.adm-chip{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:5px;border:1px solid rgba(255,138,61,0.5);color:#FF8A3D;font:600 9.5px/1.4 var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;vertical-align:2px}
+.sheet-bar.ok .sg-ic{animation:sgLive 3.6s ease-in-out infinite}
+@keyframes sgLive{0%,100%{opacity:0.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet-bar.ok .sg-ic{animation:none}}
+.bf-logos .pbadge[alt="TikTok"],.tt-logos .pbadge[alt="TikTok"]{box-shadow:0 0 0 1.5px rgba(243,233,220,0.55),0 0 14px rgba(243,233,220,0.18)}
+.tt-facts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tt-facts span{border:1px solid rgba(255,214,180,0.22);border-radius:9px;padding:8px 12px;font:500 11px/1.2 var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)}
+.tt-facts b{color:#FFB070;font-weight:700;margin-right:4px}
+.tt-st{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font:600 10.5px/1 var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;color:var(--text2)}
+.tt-st i{width:8px;height:8px;border-radius:50%;background:#E0703A;box-shadow:0 0 10px #E0703A}
+.tt-st.ok i{background:#5FC08A;box-shadow:0 0 10px #5FC08A}
+.tt-st.stale i{background:#E8B44C;box-shadow:0 0 10px #E8B44C}
+.tt-dur{margin-top:18px;font:600 10.5px/1 var(--font-mono);letter-spacing:0.16em;color:#FF8A3D}
+.tt-prompt{display:flex;flex-direction:column;gap:12px;max-width:460px;margin:0 auto;width:100%}
+.tt-prompt textarea{width:100%;box-sizing:border-box;resize:none;border-radius:12px;border:1px solid rgba(255,214,180,0.25);background:#140E0A;color:var(--text2);font:12px/1.55 var(--font-mono);padding:14px}
+.tt-copy{align-self:flex-start;min-width:160px}
+.bf-sl.on .tt-prompt{animation:bfArt .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.bf-sl.on .tt-facts,.bf-sl.on .tt-st,.bf-sl.on .tt-dur{animation:bfUp .6s .45s ease both}
+@media (max-width:760px){.tt-prompt textarea{max-height:170px}}
 /* v10: tracking states */
 .nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
@@ -1424,7 +1448,6 @@ const VIEW_HUD = {
   results:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · RESULTS"},
   library:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · POST LIBRARY"},
   calendar:{ra:"14h 17m 48.0s", dec:"+19° 05′ 41″", sector:"SECTOR 03 · CALENDAR"},
-  telemetry:{ra:"14h 14m 51.2s", dec:"+19° 17′ 44″", sector:"SECTOR 06 · TELEMETRY"},
   settings:{ra:"14h 13m 05.6s", dec:"+19° 22′ 30″", sector:"SECTOR 04 · SETTINGS"},
   editor:{ra:"14h 18m 22.4s", dec:"+19° 08′ 15″", sector:"SECTOR 05 · POST EDITOR"}
 };
@@ -1464,7 +1487,7 @@ function appSpaceHTML() {
 function sidebarSceneHTML() {
   const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#' + f + ')"/>'; };
   return '<div class="sb-scene" aria-hidden="true"><div class="sb-bg"></div><div class="sb-stars"></div>'
-    + '<svg class="sb-dust">' + rect("d1") + '</svg></div>';
+    + '</div>';
 }
 // Heading and one line of context at the top of a view
 function viewHeadHTML(title, sub) {
@@ -1612,7 +1635,7 @@ function reachRowHTML() {
 // v9.3.0: the crosshair can be switched off in Settings. The choice is kept on this device only.
 const XH_KEY = "arcturus_crosshair";
 let xhEl = null;
-function crosshairOn() { return lsGet(XH_KEY) !== "off"; }
+function crosshairOn() { try { return tour.on && tour.phase !== "tele"; } catch (e) { return false; } }
 function applyCrosshair() {
   const on = crosshairOn();
   if (document.body) document.body.classList.toggle("xh-on", on && !!xhEl);
@@ -1679,18 +1702,13 @@ function brandHTML(extra) {
   return '<span class="topbar-brand'+(extra?" "+extra:"")+'"><span class="brand-tile">'+starMark()+'</span>ARCTURUS</span>';
 }
 function spaceSceneHTML(bare) {
-  const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#'+f+')"/>'; };
-  const layer = function(c){ return '<svg class="l '+c+'" preserveAspectRatio="none" aria-hidden="true">'+rect(c)+'</svg>'; };
   return '<div class="space" aria-hidden="true">'
     + '<div class="sp sp-bg"></div><div class="sp sp-stars"></div>'
-    + '<svg class="sp-dust da">'+rect("d1")+'</svg>'
     + '<div class="sp sp-halo"></div><div class="sp sp-rim"></div>'
-    + '<div class="sp sp-sun">'+layer("g3")+layer("g4")+layer("g5")+layer("g6")+'</div>'
-    + '<div class="sp sp-embers"><i class="e1"></i><i class="e2"></i></div>'
+    + '<div class="sp sp-sun"></div><div class="sp sp-scan"></div>'
     + (bare ? '' : '<div class="sp-label">SOCIAL CONTENT DATABASE</div>'
       + '<i class="sp-corner tl"></i><i class="sp-corner tr"></i><i class="sp-corner bl"></i><i class="sp-corner br"></i>'
       + hudBLHTML())
-    + '<svg class="sp-grain">'+rect("g2")+'</svg>'
     + '</div>';
 }
 // Loading screen. It follows the real steps of opening the app and never flashes by in under a second and a half.
@@ -3042,10 +3060,10 @@ function newBadge(key) {
 function telemetryNavHTML() {
   const k = state.loading ? "" : trackingState().k;
   const tip = k === "ok" ? "Telemetry is coming in" : k === "stale" ? "Telemetry has stopped coming in" : k === "none" ? "Telemetry is not set up yet" : "";
-  return '<button class="nav-item'+(state.view==="telemetry"?' active':'')+'" data-on-click="call" data-fn="openTrackingSetup"' + (tip ? ' title="' + tip + '"' : '') + '>' + navIcon("signal") + (k === "ok" ? 'Telemetry' : 'Set up telemetry') + newBadge("telemetry") + (k ? '<span class="nav-tdot ' + k + '" aria-label="' + tip + '"></span>' : '') + '</button>';
+  return '<button class="nav-item'+(tour.on&&tour.phase==="tele"?' active':'')+'" data-on-click="call" data-fn="openTrackingSetup"' + (tip ? ' title="' + tip + '"' : '') + '>' + navIcon("signal") + (k === "ok" ? 'Telemetry' : 'Set up telemetry') + newBadge("telemetry") + (k ? '<span class="nav-tdot ' + k + '" aria-label="' + tip + '"></span>' : '') + '</button>';
 }
 function openTrackingSetup() {
-  navigate("telemetry");
+  teleOpen();
 }
 function trackingInviteHTML() {
   const ready = !!trackingAddress();
@@ -3054,7 +3072,7 @@ function trackingInviteHTML() {
     + '<p class="trk-inv-p">Arcturus can\'t read LinkedIn, Instagram or TikTok itself. A daily Claude task does it for you and sends the numbers here. It takes about 5 minutes to set up.</p>'
     + '<ol class="trk-inv-steps">'
     + '<li class="' + (ready ? 'ok' : '') + '"><i>' + (ready ? '✓' : '1') + '</i><span><b>' + (ready ? 'Your telemetry key is ready.' : 'Your telemetry key is on its way.') + '</b> ' + (ready ? 'It\'s already filled into the prompt.' : 'Ask Oli if it doesn\'t appear.') + '</span></li>'
-    + '<li><i>2</i><span><b>Copy the prompt</b> from the Telemetry page.</span></li>'
+    + '<li><i>2</i><span><b>Copy the prompt</b> from Telemetry in the sidebar.</span></li>'
     + '<li><i>3</i><span><b>Create a scheduled task</b> in the Claude desktop app, paste the prompt in, and set it to run once a day.</span></li></ol>'
     + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">Set up telemetry</button></div></div>';
 }
@@ -4046,8 +4064,6 @@ function renderMainInner() {
     html=topbarHTML("Post Library")+open+withHead(renderLibrary(),"Post library",librarySub())+'</div>';
   }else if(state.view==="calendar"){
     html=topbarHTML("Calendar")+open+withHead(renderCalendar(),"Calendar",calendarSub())+'</div>';
-  }else if(state.view==="telemetry"){
-    html=topbarHTML("Telemetry")+open+withHead(renderTelemetry(),"Telemetry","How your numbers get into Arcturus, and how to switch it on.")+'</div>';
   }else if(state.view==="settings"){
     html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms and pillars.")+'</div>';
   }else if(state.view==="results"){
@@ -4623,7 +4639,7 @@ async function loadAdminFeedback() {
   });
 }
 function peopleInnerHTML() {
-  let h = '<div class="card-header"><span class="card-title">People</span><button class="btn btn-ghost btn-sm" data-on-click="adminReload" '+(adminState.loading?"disabled":"")+'>↻ Refresh</button></div><div class="card-body">';
+  let h = '<div class="card-header"><span class="card-title">People <span class="adm-chip">Admin only</span></span><button class="btn btn-ghost btn-sm" data-on-click="adminReload" '+(adminState.loading?"disabled":"")+'>↻ Refresh</button></div><div class="card-body">';
   h += '<div class="set-text" style="margin-bottom:10px">Everyone who has signed in to Arcturus. Anyone with a Sunday Treat Google account can sign in, and gets their own private Arcturus the first time. Only you see this list.</div>';
   if (adminState.error) h += '<div class="login-msg error" role="status">'+safe(adminState.error)+'</div>';
   if (adminState.loading && !adminState.loaded) {
@@ -4719,77 +4735,14 @@ function copyTrackingPrompt(btn) {
   if (!trackingAddress()) { showToast("Your telemetry address is not ready yet. Ask Oli.", true); return; }
   copyToClipboard(trackingPrompt(), btn, "Prompt copied");
 }
-function renderTelemetry() {
-  const ready = !!trackingAddress();
-  const st = state.loading ? {k:"", last:""} : trackingState();
-  const head = st.k === "ok" ? ["ok","Telemetry is coming in","Last received "+lastUpdatedText(st.last)+". Nothing to do."]
-    : st.k === "stale" ? ["stale","Telemetry has stopped","Nothing has arrived since "+lastUpdatedText(st.last)+". Check the task is still switched on in Claude and that your computer was on at its time."]
-    : ["none","Telemetry is not set up yet","Until it is, published posts show no views, likes or followers. Setting it up takes about 5 minutes."];
-  const flow = [
-    ["clock","A Claude task wakes up","Once a day, at the time you choose, on your computer."],
-    ["list","It asks Arcturus what is due","Arcturus replies with your published posts that need fresh numbers."],
-    ["eye","It reads your accounts","In Chrome, where you are already signed in to LinkedIn, Instagram and TikTok."],
-    ["up","It sends the numbers back","Views, likes, comments, shares and followers land here. Nothing else changes."],
-  ];
-  const ic = {
-    clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
-    list:'<path d="M8 7h10M8 12h10M8 17h6"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/>',
-    eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-    up:'<path d="M12 19V6M6 11l6-6 6 6"/>'
-  };
-  const needs = [
-    ["The Claude desktop app","with scheduled tasks (Cowork). The task lives and runs there."],
-    ["Claude in Chrome","the browser extension, so the task can read your accounts."],
-    ["Your accounts signed in","LinkedIn, Instagram and TikTok, in that same Chrome."],
-    ["Your computer on","with Claude open at the task's time. A missed day is fine; the next run catches up."],
-  ];
-  const steps = [
-    ["Copy the prompt","It already holds your personal telemetry address, so there is nothing to fill in.","under a minute"],
-    ["Make a scheduled task in Claude","In the Claude desktop app, create a new scheduled task, paste the prompt and set it to run daily at a time your computer is usually on.","about 2 minutes"],
-    ["Run it once to test","Run the task by hand and let it finish, then press Refresh here. Your published posts should show numbers.","about 2 minutes"],
-  ];
-  let h = '<div class="content"><div class="settings-wrap tm-wrap">';
-  if (head[0]) {
-    h += '<div class="tm-status '+head[0]+'"><span class="tm-dot"></span><div><div class="tm-st-h">'+head[1]+'</div><div class="tm-st-p">'+head[2]+'</div></div>'
-      + (head[0]==="ok" ? '' : '<a class="btn btn-primary tm-jump" href="#tm-setup">'+(head[0]==="stale"?"Check set-up":"Set it up")+'</a>') + '</div>';
-  }
-  h += '<div class="tm-facts"><div><b>5 minutes</b><span>to set up, once</span></div><div><b>Every day</b><span>runs by itself</span></div><div><b>3 platforms</b><span>'
-    + platformBadge("linkedin",16)+platformBadge("instagram",16)+platformBadge("tiktok",16)+'</span></div></div>';
-  h += '<div class="card"><div class="card-header"><span class="card-title">How it works</span></div><div class="card-body">'
-    + '<div class="set-text" style="margin-bottom:14px">Arcturus cannot log in to LinkedIn, Instagram or TikTok itself, and those sites do not share your numbers with other apps. So a small Claude task does the reading for you, as you, and posts the results back here.</div><ol class="tm-flow">';
-  flow.forEach(function(f,i){ h += '<li><span class="tm-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ic[f[0]]+'</svg></span><b>'+f[1]+'</b><p>'+f[2]+'</p></li>'; });
-  h += '</ol></div></div>';
-  h += '<div class="card" id="tm-setup"><div class="card-header"><span class="card-title">Set it up</span><span class="tm-time">About 5 minutes</span></div><div class="card-body">'
-    + '<div class="trk-sub">You will need</div><ul class="trk-needs">';
-  needs.forEach(function(n){ h += '<li><b>'+n[0]+'</b> '+n[1]+'</li>'; });
-  h += '</ul><div class="trk-sub">Three steps</div><ol class="trk-steps">';
-  steps.forEach(function(st2){ h += '<li><b>'+st2[0]+'</b> <span class="tm-dur">'+st2[2]+'</span><p>'+st2[1]+'</p></li>'; });
-  h += '</ol>'
-    + '<label class="form-label" for="track-prompt">Your Claude scheduled-task prompt</label>'
-    + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="10" data-on-focus="focusSelect">'+safe(trackingPrompt())+'</textarea>'
-    + '<div class="pe-foot"><button class="btn btn-primary" data-on-click="copyTracking" '+(ready?'':'disabled')+'>Copy prompt</button>'
-    + '<span class="pe-msg">'+(ready?'Treat this prompt like a password. It holds your personal telemetry key.':'Your telemetry key is not ready yet. Ask Oli.')+'</span></div>'
-    + '</div></div>';
-  h += '<div class="card"><div class="card-header"><span class="card-title">Safe by design</span></div><div class="card-body"><div class="set-text">'
-    + 'The key can only add numbers to your own posts and follower counts. It cannot read the words of your posts, change what you have written, or reach anyone else\'s posts. The task reads your accounts the way you would, and never posts, likes or messages anything.'
-    + '</div></div></div>';
-  h += '</div></div>';
-  return h;
-}
 function renderSettings() {
   const pr = auth.profile || {};
   const who = safe(pr.display_name || auth.username || "");
   const admin = isAdminUser();
-  const fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   let html = '<div class="content"><div class="settings-wrap">';
   html += '<div class="card"><div class="card-header"><span class="card-title">Account</span><span class="set-ver">Arcturus '+safe(APP_VERSION)+'</span></div><div class="card-body set-list">'
     + '<div class="set-row"><div class="set-text">Signed in as <b>'+who+'</b>'+(admin?' · Admin':'')+'</div>'
     + '<div class="set-actions"><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="signOut">Sign out</button></div></div>';
-  if (fine) {
-    const xon = crosshairOn();
-    html += '<div class="set-row"><div class="set-text">Crosshair cursor <span class="set-hint">This computer only</span></div>'
-      + '<div class="set-actions"><button type="button" id="xh-toggle" class="pe-toggle'+(xon?' on':'')+'" aria-pressed="'+xon+'" data-on-click="call" data-fn="toggleCrosshair">'+(xon?'On':'Off')+'</button></div></div>';
-  }
   html += '</div></div>';
   html += platformsCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">Pillars</span></div><div class="card-body">'
@@ -4988,9 +4941,109 @@ const BRIEF_SLIDES = [
   {k:"01 WELCOME", h:"Welcome to <em>Arcturus</em>.", p:"Your place to plan, write and track posts across LinkedIn, Instagram and TikTok. Here's what's worth knowing.", art:"welcome"},
   {k:"02 WRITE", h:"Every idea starts as a <em>draft</em>.", p:"Press N anywhere to start a post. Give it a pillar, write it, and add a photo brief so the shoot is planned before it's posted.", art:"write"},
   {k:"03 PLAN", h:"Drag posts onto the <em>calendar</em>.", p:"Ready posts without a date wait in the Unscheduled tray. Drag one onto a day to schedule it. Mark a post as under embargo and it's flagged so it never goes out before it's cleared.", art:"plan"},
-  {logos:true, k:"04 TELEMETRY", h:"Set up telemetry <em>once</em>.", p:"The Telemetry page in the sidebar has a ready-made prompt for a daily Claude task. About 5 minutes to set up. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
+  {logos:true, k:"04 TELEMETRY", h:"Set up telemetry <em>once</em>.", p:"Telemetry in the sidebar walks you through a ready-made prompt for a daily Claude task. About 5 minutes to set up. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
   {k:"05 MAKE IT YOURS", h:"Five pillars, five <em>tones</em>.", p:"Name your content pillars in Settings, pick a tone for each and hide the ones you don't use. You can watch this briefing again from Astronaut onboarding in the sidebar.", art:"pillars"}
 ];
+// TELEMETRY TUTORIAL: a full-screen, step-by-step set-up, in the same look as the briefing. It does not move on by
+// itself (people are doing things in another app between steps). Opened from Telemetry in the sidebar and from the
+// "Set up telemetry" buttons. Back, Next, the arrow keys and Escape work as in the briefing.
+const TELE_ART = {
+  flow:'<svg viewBox="0 0 320 230" aria-hidden="true">'
+    + '<path id="tt-loop" d="M60 60 H260 V170 H60 Z" fill="none" stroke="rgba(255,138,61,.45)" stroke-width="1.5"/>'
+    + '<circle r="4" fill="#FFE3C8"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#tt-loop"/></animateMotion></circle>'
+    + [[60,60,"CLAUDE","Wakes daily"],[260,60,"ARCTURUS","What is due?"],[260,170,"YOUR ACCOUNTS","Reads numbers"],[60,170,"ARCTURUS","Numbers land"]].map(function(n,i){
+        return '<g class="a-pop" style="animation-delay:' + (0.2 + i * 0.25).toFixed(2) + 's"><circle cx="' + n[0] + '" cy="' + n[1] + '" r="17" fill="#140E0A" stroke="#FF8A3D" stroke-width="1.5"/>'
+          + '<text x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#FF8A3D">' + (i + 1) + '</text></g>'
+          + '<g class="a-label" style="animation-delay:' + (0.6 + i * 0.25).toFixed(2) + 's"><text x="' + n[0] + '" y="' + (n[1] < 100 ? n[1] - 30 : n[1] + 40) + '" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.5" fill="#F3E9DC">' + n[2] + '</text>'
+          + '<text x="' + n[0] + '" y="' + (n[1] < 100 ? n[1] - 17 : n[1] + 53) + '" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="11" fill="rgba(243,233,220,.6)">' + n[3] + '</text></g>';
+      }).join("") + '</svg>',
+  needs:'<svg viewBox="0 0 320 230" aria-hidden="true">' + ["Claude desktop app","Claude in Chrome","Accounts signed in","Computer on daily"].map(function(t,i){
+      const y = 30 + i * 50, d = (0.2 + i * 0.3).toFixed(2);
+      return '<rect class="a-fade" style="animation-delay:' + d + 's" x="30" y="' + y + '" width="260" height="38" rx="9" fill="rgba(255,236,216,.05)" stroke="rgba(255,214,180,.22)"/>'
+        + '<text class="a-fade" style="animation-delay:' + d + 's" x="54" y="' + (y + 24) + '" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="#F3E9DC">' + t + '</text>'
+        + '<g class="a-pop" style="animation-delay:' + (+d + 0.35).toFixed(2) + 's"><circle cx="266" cy="' + (y + 19) + '" r="10" fill="#FF6A2B"/><path d="M261 ' + (y + 19) + 'l3.5 3.5 6-6.5" fill="none" stroke="#140E0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    }).join("") + '</svg>',
+  task:'<svg viewBox="0 0 320 230" aria-hidden="true">'
+    + '<rect x="20" y="16" width="280" height="198" rx="12" fill="#140E0A" stroke="rgba(255,214,180,.25)"/>'
+    + '<path d="M20 50 H300" stroke="rgba(255,214,180,.18)"/><circle cx="40" cy="33" r="4" fill="rgba(243,233,220,.25)"/><circle cx="54" cy="33" r="4" fill="rgba(243,233,220,.25)"/><circle cx="68" cy="33" r="4" fill="rgba(243,233,220,.25)"/>'
+    + '<text x="160" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.5" fill="rgba(243,233,220,.6)">NEW SCHEDULED TASK</text>'
+    + [["Name","Arcturus telemetry"],["Prompt","Pasted"],["Repeat","Every day"],["Time","09:00"]].map(function(r,i){
+        const y = 80 + i * 32, d = (0.3 + i * 0.35).toFixed(2);
+        return '<text x="40" y="' + y + '" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1" fill="rgba(243,233,220,.5)">' + r[0].toUpperCase() + '</text>'
+          + '<text class="a-fade" style="animation-delay:' + d + 's" x="130" y="' + y + '" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#F3E9DC">' + r[1] + '</text>';
+      }).join("")
+    + '<g class="a-pop" style="animation-delay:1.9s"><rect x="200" y="182" width="84" height="22" rx="11" fill="#FF6A2B"/><text x="242" y="197" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="700" fill="#140E0A">Save task</text></g></svg>'
+};
+function teleSlides() {
+  const st = state.loading ? {k:"", last:""} : trackingState();
+  const status = st.k === "ok" ? '<div class="tt-st ok"><i></i>Telemetry is coming in · last received ' + safe(lastUpdatedText(st.last)) + '</div>'
+    : st.k === "stale" ? '<div class="tt-st stale"><i></i>Telemetry has stopped · last received ' + safe(lastUpdatedText(st.last)) + '</div>'
+    : st.k === "none" ? '<div class="tt-st none"><i></i>Not set up yet</div>' : '';
+  const ready = !!trackingAddress();
+  const logos = '<div class="bf-logos tt-logos">' + ["linkedin","instagram","tiktok"].map(function(id, i){ return '<span style="animation-delay:' + (0.5 + i * 0.12).toFixed(2) + 's">' + platformBadge(id, 30) + '</span>'; }).join("") + '</div>';
+  return [
+    {k:"01 TELEMETRY", h:"Your numbers, <em>on autopilot</em>.", p:"Arcturus can't log in to LinkedIn, Instagram or TikTok, so a small Claude task does it for you. Once a day it asks Arcturus which posts need numbers, reads them from your accounts and sends them back.", extra:logos + '<div class="tt-facts"><span><b>5 min</b> to set up</span><span><b>Daily</b> by itself</span></div>' + status, art:TELE_ART.flow},
+    {k:"02 WHAT YOU NEED", h:"Four things, <em>once</em>.", p:"The Claude desktop app with scheduled tasks. The Claude in Chrome extension. LinkedIn, Instagram and TikTok signed in, in that same Chrome. And a computer that is on, with Claude open, at the time the task runs. A missed day is fine: the next run catches up.", art:TELE_ART.needs},
+    {k:"03 COPY THE PROMPT", h:"Copy your <em>prompt</em>.", p:"It already holds your personal telemetry address, so there is nothing to fill in. Treat it like a password: the key inside can only add numbers to your own posts.", extra:'<div class="tt-dur">UNDER A MINUTE</div>',
+      artHTML:'<div class="tt-prompt"><textarea readonly rows="9" id="track-prompt" data-on-focus="focusSelect" aria-label="Your Claude scheduled-task prompt">' + safe(trackingPrompt()) + '</textarea>'
+        + '<button type="button" class="bf-btn bf-next tt-copy" data-on-click="copyTracking" ' + (ready ? '' : 'disabled') + '><span>' + (ready ? 'Copy prompt' : 'Key not ready yet. Ask Oli.') + '</span></button></div>'},
+    {k:"04 SCHEDULE IT", h:"Make a daily task in <em>Claude</em>.", p:"Open the Claude desktop app and create a new scheduled task. Paste the prompt in, set it to repeat every day, and pick a time your computer is usually on, like 9am. Save it.", extra:'<div class="tt-dur">ABOUT 2 MINUTES</div>', art:TELE_ART.task},
+    {k:"05 TEST IT", h:"Run it once, then <em>Refresh</em>.", p:"Run the task by hand and let it finish. Then press Refresh in Arcturus: your published posts show their numbers and the Telemetry light in the sidebar turns green. After that it runs every day on its own.", extra:'<div class="tt-dur">ABOUT 2 MINUTES</div>', art:BRIEF_ART.track}
+  ];
+}
+let tele = {slides:[], step:0};
+function teleHTML() {
+  return '<div class="bf tt" id="tt" tabindex="-1" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-label="Set up telemetry">'
+    + '<div class="bf-bars">' + tele.slides.map(function(){ return '<span><i></i></span>'; }).join("") + '</div>'
+    + '<div class="bf-slides" id="tt-slides">' + tele.slides.map(function(s, i){
+        return '<div class="bf-sl" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + tele.slides.length + '"><div class="bf-txt"><div class="bf-k">' + s.k + '</div><h2>' + s.h + '</h2><p>' + s.p + '</p>' + (s.extra || '') + '</div><div class="bf-art">' + (s.artHTML || s.art || '') + '</div></div>';
+      }).join("") + '</div>'
+    + '<div class="bf-foot"><button type="button" class="bf-btn" data-on-click="call" data-fn="teleClose">Close</button>'
+    + '<div class="bf-row"><button type="button" class="bf-btn" id="tt-back" data-on-click="call" data-fn="teleBack">Back</button>'
+    + '<button type="button" class="bf-btn bf-next" id="tt-next" data-on-click="call" data-fn="teleNext"><span id="tt-nl">Next</span></button></div></div></div>';
+}
+function teleSync(smooth) {
+  const box = document.getElementById("tt-slides"); if (!box) return;
+  const last = tele.slides.length - 1;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.scrollTo({left: tele.step * box.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto"});
+  document.querySelectorAll("#tt .bf-bars i").forEach(function(b, j){ b.style.width = j <= tele.step ? "100%" : "0"; });
+  document.querySelectorAll("#tt .bf-sl").forEach(function(sl, j){
+    if (j === tele.step) { if (!sl.classList.contains("on")) { void sl.offsetWidth; sl.classList.add("on"); } }
+    else sl.classList.remove("on");
+  });
+  const nl = document.getElementById("tt-nl"); if (nl) nl.textContent = tele.step === last ? "Done" : "Next";
+  const bk = document.getElementById("tt-back"); if (bk) bk.disabled = tele.step === 0;
+}
+function teleGo(i, smooth) { tele.step = Math.max(0, Math.min(tele.slides.length - 1, i)); teleSync(smooth !== false); }
+function teleOpen() {
+  if (tour.on || !auth.session) return;
+  if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; }
+  const root = tourRoot(); if (!root) return;
+  tour.on = true; tour.phase = "tele"; tele.slides = teleSlides(); tele.step = 0;
+  root.classList.add("on");
+  root.innerHTML = teleHTML();
+  const box = document.getElementById("tt-slides");
+  box.addEventListener("scroll", function(){
+    clearTimeout(tour.scrollT);
+    tour.scrollT = setTimeout(function(){
+      const i = Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+      if (i !== tele.step) { tele.step = i; teleSync(false); }
+    }, 120);
+  }, {passive:true});
+  teleGo(0, false);
+  renderWelcomeRoot(); renderOverlays();
+  document.getElementById("tt").focus();
+}
+function teleNext() { if (tour.on && tour.phase === "tele") { if (tele.step >= tele.slides.length - 1) teleClose(); else teleGo(tele.step + 1); } }
+function teleBack() { if (tour.on && tour.phase === "tele" && tele.step > 0) teleGo(tele.step - 1); }
+function teleClose() {
+  if (!tour.on || tour.phase !== "tele") return;
+  clearTimeout(tour.scrollT);
+  tour.on = false; tour.phase = "";
+  const root = tourRoot(); if (root) { root.classList.remove("on"); root.innerHTML = ""; }
+  render();
+}
 let tour = {on:false, phase:"", step:0, queued:false, ready:true, timer:null, raf:0, elapsed:0, last:0, paused:false, scrollT:0};
 function tourRoot() { return document.getElementById("tour-root"); }
 function briefHTML() {
@@ -5042,7 +5095,7 @@ function briefOpen() {
   if (tour.on || !auth.session) return;
   if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; }
   const root = tourRoot(); if (!root) return;
-  tour.on = true; tour.phase = "brief"; tour.queued = false; tour.step = 0; tour.elapsed = 0; tour.last = 0; tour.paused = false;
+  tour.on = true; tour.phase = "brief"; tour.queued = false; applyCrosshair(); tour.step = 0; tour.elapsed = 0; tour.last = 0; tour.paused = false;
   root.classList.add("on");
   root.innerHTML = briefHTML();
   const bf = document.getElementById("bf");
@@ -5078,7 +5131,7 @@ function introHTML() {
 }
 function startIntro() {
   if (tour.on || !auth.session) return;
-  tour.on = true; tour.phase = "intro"; tour.queued = false;
+  tour.on = true; tour.phase = "intro"; tour.queued = false; applyCrosshair();
   const root = tourRoot(); if (!root) return;
   root.classList.add("on");
   root.innerHTML = introHTML();
@@ -5099,7 +5152,7 @@ function tourBack() { if (tour.on && tour.phase === "brief" && tour.step > 0) br
 function tourSkip() { if (tour.on) endTour(true); }
 function endTour(finished) {
   cancelAnimationFrame(tour.raf); clearTimeout(tour.scrollT);
-  tour.on = false; tour.phase = ""; tour.queued = false; tour.paused = false;
+  tour.on = false; tour.phase = ""; tour.queued = false; tour.paused = false; applyCrosshair();
   const root = tourRoot();
   if (root) { root.classList.remove("on"); root.innerHTML = ""; }
   if (finished && auth.username) lsSet(INTRO_KEY_PREFIX + auth.username, "1");
@@ -5109,6 +5162,13 @@ function endTour(finished) {
 }
 document.addEventListener("keydown", function(e){
   if (!tour.on) return;
+  if (tour.phase === "tele") {
+    if (e.target && e.target.tagName === "TEXTAREA") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); teleNext(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); teleBack(); }
+    else if (e.key === "Escape") { e.preventDefault(); teleClose(); }
+    return;
+  }
   if (e.key === "ArrowRight") { e.preventDefault(); tourNext(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); tourBack(); }
   else if (e.key === "Escape" && tour.phase === "brief") { e.preventDefault(); tourSkip(); }
@@ -5118,7 +5178,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
