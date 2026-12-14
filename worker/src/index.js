@@ -59,7 +59,9 @@ async function api(env, body) {
     switch (action) {
       case 'read': {
         const data = await readAll(env, me);
-        return { ok: true, posts: data.posts, growth: data.growth, warnings: [], profile: profileFor(env, me), server: SERVER_VERSION };
+        const t = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?1`).bind('tracked:' + me.id).first();
+        // tracked_at: when the person's tracking task last checked in, so the page can tell "never set up" from "stopped"
+        return { ok: true, posts: data.posts, growth: data.growth, warnings: [], profile: profileFor(env, me), server: SERVER_VERSION, tracked_at: t ? t.value : '' };
       }
       case 'write': return await savePost(env, me, body.post, !!body.create, body.base);
       case 'delete': return await deletePost(env, me, body.id);
@@ -101,6 +103,9 @@ async function track(env, url) {
     me = await personFromTrackKey(env, p.token);
     if (!me) return { ok: false, error: 'Invalid token', code: 'auth' };
     const act = String(p.do || '');
+    if (['due', 'metrics', 'growth'].includes(act)) {
+      await env.DB.prepare(`INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = ?2`).bind('tracked:' + me.id, new Date().toISOString()).run();
+    }
     if (act === 'due') return await trackDue(env, me);
     if (act === 'metrics') return await trackMetrics(env, me, p);
     if (act === 'growth') return await trackGrowth(env, me, p.platform, p.value);

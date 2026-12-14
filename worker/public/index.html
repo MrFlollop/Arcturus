@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2ggywPMTzG/QF+0dyzR7RZhX37iw7RRHppKi8NJPxJw=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IywVTpJx5QwGQVTiAq/4rktQAHYiTrFscMSgsIj/iDw=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -873,6 +873,53 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 /* INTRO ("Introducing Arcturus 9") AND TOUR */
 #tour-root{position:fixed;inset:0;z-index:950;pointer-events:none}
 #tour-root.on{pointer-events:auto}
+/* v10: tracking states */
+.trk-invite{margin:16px 0;border-color:rgba(255,138,61,0.35);background:radial-gradient(ellipse 70% 120% at 100% 0%,rgba(255,106,43,0.12),transparent 70%),var(--bg2)}
+.trk-inv-h{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.1;margin-bottom:8px}
+.trk-inv-h em{font-style:normal;color:#FFB070}
+.trk-inv-p{margin:0 0 14px;max-width:44em;font-size:14px;line-height:1.55;color:var(--text2)}
+.trk-inv-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.trk-inv-steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--text2)}
+.trk-inv-steps li b{color:var(--text)}
+.trk-inv-steps i{flex:0 0 22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--font-mono);font-style:normal;border:1px solid rgba(255,214,180,0.3);color:var(--text2)}
+.trk-inv-steps li.ok i{background:var(--green);border-color:var(--green);color:#140E0A}
+.trk-stale{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0;padding:12px 14px;border-radius:10px;border:1px solid rgba(245,194,107,0.4);background:rgba(245,194,107,0.08);color:var(--amber);font-size:13px;line-height:1.45}
+.trk-stale span{flex:1;min-width:200px}
+.trk-stale b{color:var(--text)}
+.trk-last{margin-left:auto;font:500 10px/1 var(--font-mono);letter-spacing:0.08em;color:var(--text3);text-transform:none}
+.trk-last.stale{color:var(--amber)}
+.trk-link{background:none;border:0;padding:0;font:600 12px var(--font-body);color:#FF8A3D;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* v10: the briefing (five full-screen slides) */
+#tour-root .bf{position:fixed;inset:0;display:flex;flex-direction:column;color:var(--text);outline:none;background:radial-gradient(ellipse 80% 60% at 50% 115%,rgba(255,106,43,0.22),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 10%,rgba(255,138,61,0.08),transparent 70%),#0B0806;animation:bfIn .45s ease both}
+@keyframes bfIn{from{opacity:0}to{opacity:1}}
+.bf-bars{display:flex;gap:6px;padding:calc(30px + env(safe-area-inset-top)) clamp(20px,5vw,56px) 0}
+.bf-bars span{flex:1;height:3px;border-radius:2px;background:rgba(243,233,220,0.14);overflow:hidden}
+.bf-bars i{display:block;height:100%;width:0;background:var(--star,#FF8A3D)}
+.bf-slides{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.bf-slides::-webkit-scrollbar{display:none}
+.bf-sl{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding:24px clamp(24px,8vw,120px)}
+.bf-k{font:600 11px/1 var(--font-mono);letter-spacing:0.22em;color:#FF8A3D;margin-bottom:22px}
+.bf-sl h2{margin:0 0 20px;font-family:var(--font-display);font-weight:600;font-size:clamp(32px,5vw,60px);line-height:1.02;letter-spacing:-0.015em}
+.bf-sl h2 em{font-style:normal;color:#FFB070}
+.bf-sl p{margin:0;max-width:34em;font-size:clamp(15px,1.5vw,18px);line-height:1.55;color:var(--text2)}
+.bf-art svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.bf-foot{display:flex;align-items:center;gap:12px;padding:18px clamp(20px,5vw,56px) calc(26px + env(safe-area-inset-bottom))}
+.bf-row{margin-left:auto;display:flex;gap:10px}
+.bf-paused{font:600 10px/1 var(--font-mono);letter-spacing:0.2em;text-transform:uppercase;color:var(--text3)}
+.bf-btn{position:relative;overflow:hidden;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,214,180,0.22);background:rgba(255,236,216,0.04);color:var(--text);font:600 14px var(--font-body);cursor:pointer}
+.bf-btn:hover{border-color:rgba(255,214,180,0.45)}
+.bf-btn:disabled{opacity:0.35;cursor:default}
+.bf-btn:focus-visible{outline:2px solid #FF8A3D;outline-offset:2px}
+.bf-next{background:#FF6A2B;border-color:#FF6A2B;color:#140E0A;min-width:118px}
+.bf-next span{position:relative;z-index:1}
+.bf-next i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,236,216,0.38)}
+@media (max-width:760px){
+  .bf-sl{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:18px;padding:16px 24px}
+  .bf-art{order:-1}.bf-art svg{max-width:240px}
+  .bf-k{margin-bottom:14px}.bf-sl h2{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){#tour-root .bf{animation:none}}
+@media (max-width:600px){body.is-playground::before{content:"PLAYGROUND  ·  TEST DATA"}}
 .in{position:absolute;inset:0;z-index:20;overflow:hidden;background:radial-gradient(90% 90% at 50% 50%,#10080a 0%,#050304 60%,#020102 100%);color:#F3E9DC}
 .in .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,0.9),transparent),radial-gradient(1.5px 1.5px at 161px 71px,rgba(255,205,165,0.9),transparent),radial-gradient(1px 1px at 97px 133px,rgba(255,255,255,0.55),transparent);background-size:251px 223px,401px 359px,307px 281px}
 .in .fx{position:absolute;pointer-events:none}
@@ -1955,6 +2002,7 @@ async function hubCall(action, payload, noSession) {
 async function sheetRead() {
   const data = await hubCall("read");
   if (data.profile) applyProfile(data.profile);
+  state.trackedAt = data.tracked_at || "";
   return data;
 }
 
@@ -2837,6 +2885,52 @@ function renderGrowthChart(platformId, compact) {
   const def=getPlatformDef(platformId);
   return renderGrowthChartGeneric(getGrowthEntries(platformId), {color:platUI(def.id),unitLabel:def.growthLabel,gradId:"growthFade_"+def.id,sourceLabel:def.label+" "+def.growthLabel,compact:compact});
 }
+// ── v10: TRACKING STATES ─────────────────────────────────────────
+// Three states, told apart by when the person's tracking task last checked in (the server records it) and by the
+// numbers already saved: never set up (no numbers have ever come in), stopped (nothing for 3+ days, usually because
+// the computer was off) and working. On the Playground, ?tracking=none|stale|ok in the address shows each one.
+const TRACK_STALE_DAYS = 3;
+function trackingState() {
+  if (playgroundOn()) {
+    const q = (location.search.match(/[?&]tracking=(none|stale|ok)\b/) || [])[1];
+    if (q) return {k:q, last: q === "none" ? "" : new Date(Date.now() - (q === "stale" ? 5 : 0) * 86400000 - 3600000).toISOString()};
+  }
+  let last = state.trackedAt || "";
+  state.growth.forEach(function(r){ const d = growthDateOf(r); if (d && (!last || new Date(d) > new Date(last))) last = d; });
+  const anyNumbers = state.growth.length > 0 || state.posts.some(function(p){ return !isSystemRow(p) && p.status === "published" && p.views !== "" && p.views != null && isFinite(Number(p.views)); });
+  if (!anyNumbers && !state.trackedAt) return {k:"none", last:""};
+  if (last && Date.now() - new Date(last).getTime() > TRACK_STALE_DAYS * 86400000) return {k:"stale", last:last};
+  return {k:"ok", last:last};
+}
+function lastUpdatedText(iso) {
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d.getTime())) return "";
+  const today = new Date().toDateString() === d.toDateString();
+  return today ? d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}) + " today" : d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
+}
+function openTrackingSetup() {
+  navigate("settings");
+  setTimeout(function(){ const el = document.getElementById("tracking-card"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 80);
+}
+function trackingInviteHTML() {
+  const ready = !!trackingAddress();
+  return '<div class="card trk-invite"><div class="card-body">'
+    + '<div class="trk-inv-h">No results coming in <em>yet</em>.</div>'
+    + '<p class="trk-inv-p">Arcturus can\'t read LinkedIn, Instagram or TikTok itself. A daily Claude task does it for you and sends the numbers here. It takes about 5 minutes to set up.</p>'
+    + '<ol class="trk-inv-steps">'
+    + '<li class="' + (ready ? 'ok' : '') + '"><i>' + (ready ? '✓' : '1') + '</i><span><b>' + (ready ? 'Your tracking key is ready.' : 'Your tracking key is on its way.') + '</b> ' + (ready ? 'It\'s already filled into the prompt.' : 'Ask Oli if it doesn\'t appear.') + '</span></li>'
+    + '<li><i>2</i><span><b>Copy the prompt</b> from Settings.</span></li>'
+    + '<li><i>3</i><span><b>Create a scheduled task</b> in the Claude desktop app, paste the prompt in, and set it to run once a day.</span></li></ol>'
+    + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">Set up tracking</button></div></div>';
+}
+function trackingStaleHTML(ts) {
+  return '<div class="trk-stale" role="status"><span>Tracking last sent numbers on <b>' + safe(lastUpdatedText(ts.last)) + '</b>. Is your computer switched on, with Claude open, at the task\'s run time?</span>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openTrackingSetup">How tracking works</button></div>';
+}
+function trackingLastHTML(ts) {
+  if (ts.k === "none" || !ts.last) return "";
+  return '<span class="trk-last' + (ts.k === "stale" ? ' stale' : '') + '">Last updated ' + safe(lastUpdatedText(ts.last)) + '</span>';
+}
 // ── OVERVIEW ──────────────────────────────────────────────────────
 function computeEngagementSnapshot(platformId) {
   const scored=state.posts.filter(function(p){return p.platform===platformId&&p.status==="published"&&getPostMetrics(p);})
@@ -2912,11 +3006,15 @@ function renderOverview() {
   html += greetingHTML();
   html += lastTransmissionHTML();
   html += stat4HTML();
+  const ts = trackingState();
+  if (ts.k === "stale") html += trackingStaleHTML(ts);
+  if (ts.k === "none") html += trackingInviteHTML();
   html += reachRowHTML();
   html += '<div class="ov-sec"></div>';
   html += renderAllTimeCard();
-  enabledPlatforms().forEach(function(def){
-    html += '<div class="platform-section-label">'+platformBadge(def.id,18)+'<span>'+def.label+'</span></div>';
+  // Never set up: the empty follower charts are left out, and the invitation above takes their place.
+  if (ts.k !== "none") enabledPlatforms().forEach(function(def){
+    html += '<div class="platform-section-label">'+platformBadge(def.id,18)+'<span>'+def.label+'</span>'+trackingLastHTML(ts)+'</div>';
     html += renderEngagementCard(def.id);
   });
   const posted=publishedPosts();
@@ -2930,8 +3028,8 @@ function renderOverview() {
         + '<span style="font-size:10px;color:var(--text3);font-family:var(--font-mono);flex-shrink:0">'+formatDate(p.published_at)+'</span>'
         + '<span class="tag" style="background:'+trackColor(trackKey)+'22;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
         + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'+safe(p.title)+'</span>'
-        + lockedVerdictBadge(p)
-        + (verdictNotApplicable(p)?"":metricsStatusTag(p))
+        + (ts.k === "none" ? '<button class="trk-link" data-on-click="call" data-fn="openTrackingSetup">Set up tracking</button>'
+          : lockedVerdictBadge(p) + (verdictNotApplicable(p)?"":metricsStatusTag(p)))
         + '</div>';
     });
   }
@@ -3940,7 +4038,6 @@ async function showGoogleButton() {
 }
 function googleDone(resp) { doLogin({credential: resp && resp.credential}); }
 async function doLoginInner(ev) {
-  unlockAudio();
   const credential = ev && ev.credential;
   if (!credential) { setLoginMessage("Google sign-in did not finish. Please try again.", true); return false; }
   setLoginMessage("Signing in…", false);
@@ -4361,26 +4458,6 @@ async function adminRun(label, fn) {
   catch(err) { if (!err.auth && !err.update) adminState.error = err.message; }
   adminState.busy = ""; refreshPeople();
 }
-function adminAddPerson() {
-  const display_name = String(adminState.name || "").trim();
-  const username = String(adminState.username || "").trim().toLowerCase();
-  if (!display_name || !username) { adminState.error = "Enter their name and a username."; refreshPeople(); return; }
-  adminRun("add", async function(){
-    const data = await hubCall("adminAdd", {display_name:display_name, username:username});
-    adminState.users = data.users || adminState.users;
-    adminState.reveal = {name:data.result.display_name, username:data.result.username, passcode:data.result.passcode, kind:"new"};
-    adminState.name = ""; adminState.username = "";
-  });
-}
-function adminResetPasscode(username) {
-  const u = adminState.users.find(function(x){ return x.username === username; });
-  if (!confirm("Make a new passcode for " + (u ? u.display_name : username) + "? They will be signed out everywhere and the old passcode stops working.")) return;
-  adminRun("reset:" + username, async function(){
-    const data = await hubCall("adminReset", {username:username});
-    adminState.users = data.users || adminState.users;
-    adminState.reveal = {name:data.result.display_name, username:data.result.username, passcode:data.result.passcode, kind:"reset"};
-  });
-}
 function adminSetActive(username, active) {
   const u = adminState.users.find(function(x){ return x.username === username; });
   if (!active && !confirm("Switch off " + (u ? u.display_name : username) + "? They will be signed out and cannot sign in until you switch them back on. Their posts are kept.")) return;
@@ -4525,7 +4602,7 @@ function trackingCardHTML() {
     ["Create a scheduled task in Claude","In the Claude desktop app, create a new scheduled task, paste the prompt in, and set it to run once a day at a time your computer is on."],
     ["Run it once to test","Run the task by hand, then press Refresh in Arcturus. Published posts should show their numbers and the Overview should show today's counts."],
   ];
-  let h = '<div class="card"><div class="card-header"><span class="card-title">Set up results tracking</span></div><div class="card-body">'
+  let h = '<div class="card" id="tracking-card"><div class="card-header"><span class="card-title">Set up results tracking</span></div><div class="card-body">'
     + '<div class="trk-callout"><b>This runs in the background, outside Arcturus.</b> Arcturus cannot read LinkedIn, Instagram or TikTok itself. A scheduled task in Claude does that for you and sends the numbers here. Until it is running, your posts show no results and your follower charts only move when it runs.</div>'
     + '<div class="trk-sub">What it needs</div><ul class="trk-needs">';
   needs.forEach(function(n){ h += '<li><b>'+n[0]+'</b> '+n[1]+'</li>'; });
@@ -4633,233 +4710,111 @@ window.addEventListener("resize", function(){
     else if(state.view==="calendar") renderMain();
   },150);
 });
-// ── v9.1: "INTRODUCING ARCTURUS 9" AND ASTRONAUT ONBOARDING ──────
+// Seen-the-briefing flag, one per person on this device. The name is kept from v9.1 so nobody sees it twice.
 const INTRO_KEY_PREFIX = "arcturus_intro_9_";
-let tour = {on:false, phase:"", step:0, max:-1, ready:false, queued:false, timer:null};
-let arcAudio = null;
-// Browsers only let sound play after a tap or click, so this is also called when someone presses Sign in.
-function unlockAudio() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!arcAudio) arcAudio = new AC();
-    if (arcAudio.state === "suspended") arcAudio.resume();
-  } catch (e) {}
-}
-document.addEventListener("pointerdown", unlockAudio, {once:true, passive:true});
-// One long score: strings swell in from nothing, crest on the ARCTURUS flash, then open out and ring away.
-function sting() {
-  try {
-    unlockAudio();
-    const ctx = arcAudio;
-    if (!ctx) return;
-    const t0 = ctx.currentTime + 0.1;
-    const out = ctx.createGain(); out.gain.value = 0.8;
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-    out.connect(comp); comp.connect(ctx.destination);
-    const len = Math.floor(ctx.sampleRate * 6);
-    const ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 2.4); }
-    const rev = ctx.createConvolver(); rev.buffer = ir;
-    const wet = ctx.createGain(); wet.gain.value = 0.7; const dry = ctx.createGain(); dry.gain.value = 0.55;
-    const bus = ctx.createGain(); bus.connect(dry); dry.connect(out); bus.connect(rev); rev.connect(wet); wet.connect(out);
-    // a bowed string: three detuned saws, slow attack, filter that opens as it swells, gentle vibrato
-    const bow = (freq, start, attack, hold, release, level, bright) => {
-      const end = start + attack + hold + release;
-      const g = ctx.createGain(); const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
-      g.gain.setValueAtTime(0.0001, t0 + start);
-      g.gain.exponentialRampToValueAtTime(level, t0 + start + attack);
-      g.gain.setValueAtTime(level, t0 + start + attack + hold);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + end);
-      lp.frequency.setValueAtTime(260, t0 + start);
-      lp.frequency.exponentialRampToValueAtTime(bright, t0 + start + attack);
-      lp.frequency.exponentialRampToValueAtTime(320, t0 + end);
-      const lfo = ctx.createOscillator(); const lg = ctx.createGain();
-      lfo.frequency.value = 4.6 + Math.random() * 1.2; lg.gain.value = freq * 0.0035; lfo.connect(lg);
-      [-8, 0, 8].forEach((cents) => {
-        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = cents + (Math.random() * 4 - 2);
-        lg.connect(o.frequency); o.connect(lp); o.start(t0 + start); o.stop(t0 + end + 0.2);
-      });
-      lfo.start(t0 + start); lfo.stop(t0 + end + 0.2);
-      lp.connect(g); g.connect(bus);
-    };
-    // deep drone under everything
-    [36.71, 73.42].forEach((f, k) => {
-      const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5 / (k + 1), t0 + 2.2); g.gain.setValueAtTime(0.5 / (k + 1), t0 + 5); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 11);
-      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 11.2);
-    });
-    // chord one: Dm9, entering voice by voice and cresting at the ARCTURUS flash (2.0s)
-    [[73.42, 0], [110, 0.25], [146.83, 0.5], [174.61, 0.75], [220, 1.0], [261.63, 1.2]].forEach((v) => bow(v[0], v[1], 2.0 - v[1], 1.2, 3.2, 0.2, 2600));
-    [[293.66, 1.0], [349.23, 1.3], [440, 1.6], [587.33, 1.8]].forEach((v) => bow(v[0], v[1], 2.1 - v[1] + 0.2, 1.0, 3.4, 0.11, 4200));
-    // chord two: Bb add9, a long pull that opens the sky as the 9 lands
-    [[116.54, 3.4], [174.61, 3.7], [293.66, 4.0], [392, 4.3], [523.25, 4.6]].forEach((v) => bow(v[0], v[1], 2.6, 1.6, 3.6, 0.16, 3000));
-    // resolution: open fifths that hang and ring away
-    [[73.42, 6.4], [110, 6.6], [164.81, 6.9], [220, 7.2], [329.63, 7.5]].forEach((v) => bow(v[0], v[1], 2.4, 1.2, 3.8, 0.15, 2400));
-    // the riser: filtered air building into the flash
-    const nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate); const nd = nb.getChannelData(0);
-    for (let k = 0; k < nd.length; k++) nd[k] = Math.random() * 2 - 1;
-    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
-    bp.frequency.setValueAtTime(240, t0); bp.frequency.exponentialRampToValueAtTime(5200, t0 + 2.0);
-    const ng = ctx.createGain(); ng.gain.setValueAtTime(0.0001, t0); ng.gain.exponentialRampToValueAtTime(0.22, t0 + 1.95); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.5);
-    ns.connect(bp); bp.connect(ng); ng.connect(bus); ns.start(t0); ns.stop(t0 + 2.6);
-    // one soft hit under the flash, and two bell tones for the 9
-    const boom = ctx.createOscillator(); const bg = ctx.createGain();
-    boom.type = 'sine'; boom.frequency.setValueAtTime(82, t0 + 2.0); boom.frequency.exponentialRampToValueAtTime(34, t0 + 4.2);
-    bg.gain.setValueAtTime(0.0001, t0 + 1.98); bg.gain.exponentialRampToValueAtTime(0.7, t0 + 2.06); bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 4.4);
-    boom.connect(bg); bg.connect(out); boom.start(t0 + 1.98); boom.stop(t0 + 4.5);
-    [[1174.66, 2.0], [1760, 2.9]].forEach((v) => {
-      const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = v[0];
-      g.gain.setValueAtTime(0.0001, t0 + v[1]); g.gain.exponentialRampToValueAtTime(0.09, t0 + v[1] + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0 + v[1] + 4);
-      o.connect(g); g.connect(bus); o.start(t0 + v[1]); o.stop(t0 + v[1] + 4.2);
-    });
-  } catch (e) {}
-}
-const TOUR_STEPS = [
-  {center:true, title:"Welcome aboard", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
-   body:"Arcturus is a red giant, the brightest star in the northern sky and a landmark sailors and stargazers have steered by for centuries. It felt like the right name for the place you steer your content from. Here is a new view of everything you post."},
-  {sel:'[data-tour="new"]', title:"Start here: New Post", ra:"14h 18m 22.4s", dec:"+19° 08′ 15″",
-   body:"Mission control for fresh ideas. Capture a thought the moment it strikes, give it a platform and a pillar, and it is logged before it drifts out of range."},
-  {sel:'[data-tour="overview"]', title:"Overview", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
-   body:"Your flight deck. See what is ready for launch, what is still in draft, how your reach is climbing and how long it has been since your last transmission. One glance and you know your bearings."},
-  {sel:'[data-tour="library"]', title:"Post Library", ra:"14h 16m 12.3s", dec:"+19° 14′ 08″",
-   body:"The database of everything you have ever put into orbit. Search by title or text, filter by status, platform or pillar, and pull any post back down to Earth to edit it, reuse it or see how it landed."},
-  {sel:'[data-tour="calendar"]', title:"Calendar", ra:"14h 17m 48.0s", dec:"+19° 05′ 41″",
-   body:"All about scheduling. Drag posts from the Needs a date tray onto a day to plan your launch window, and spot the gaps in your schedule before they turn into dead air."},
-  {sel:'[data-tour="settings"]', title:"Settings", ra:"14h 13m 05.6s", dec:"+19° 22′ 30″",
-   body:"The engine room. Your account, the platforms you post on, your pillars and your tracking. Set it up once and Arcturus keeps its course."},
-  {sel:'[data-tour="hud"]', title:"Where you are in the sky", ra:"14h 15m 39.7s", dec:"+19° 10′ 57″",
-   body:"These coordinates show where you are in Arcturus, and every view has its own patch of sky. The bar along the bottom is your status signal: green means everything you do is being saved and transmitted safely back to Earth. If it changes colour, check your connection before you carry on."},
-  {sel:'[data-tour="tour"]', title:"Come back any time", ra:"14h 14m 44.8s", dec:"+19° 02′ 19″",
-   body:"Astronaut onboarding replays this walkthrough whenever you want a refresher. Release notes shows what is new in each version, and Feedback sends a message straight back to mission control."}
+// ── v10: THE BRIEFING ─────────────────────────────────────────────
+// Five full-screen slides that replace both the "Introducing Arcturus 9" intro and the pointer tour. Each moves on by
+// itself after 7 seconds (the Next button fills to show when); resting the mouse on the words, or pressing and
+// holding on a phone, pauses it. Arrow
+// keys, swiping, Back and Skip all work. It opens by itself the first time someone signs in, and again from
+// Astronaut onboarding in the sidebar. The words only describe features this build really has.
+const BRIEF_MS = 7000;
+const BRIEF_ART = {
+  welcome:'<svg viewBox="0 0 300 220" aria-hidden="true"><circle cx="150" cy="110" r="90" fill="none" stroke="rgba(243,233,220,.18)"/><ellipse cx="150" cy="110" rx="130" ry="40" fill="none" stroke="rgba(255,106,43,.5)" transform="rotate(-18 150 110)"/><circle cx="150" cy="110" r="34" fill="#FF6A2B" opacity=".25"/><path d="M150 70 L154 106 L190 110 L154 114 L150 150 L146 114 L110 110 L146 106Z" fill="#FFD9A8"/><circle cx="150" cy="110" r="8" fill="#FFF3E0"/><circle cx="262" cy="76" r="5" fill="#FFE3C8"/></svg>',
+  write:'<svg viewBox="0 0 300 220" aria-hidden="true"><rect x="40" y="24" width="220" height="172" rx="10" fill="rgba(255,236,216,.07)" stroke="rgba(255,214,180,.3)"/><rect x="58" y="44" width="70" height="18" rx="9" fill="#B9A2F2"/><rect x="58" y="76" width="170" height="12" rx="3" fill="#F3E9DC"/><g fill="rgba(243,233,220,.35)"><rect x="58" y="102" width="184" height="7" rx="3"/><rect x="58" y="118" width="160" height="7" rx="3"/><rect x="58" y="134" width="176" height="7" rx="3"/><rect x="58" y="150" width="120" height="7" rx="3"/></g><rect x="200" y="166" width="44" height="18" rx="4" fill="#FF6A2B"/></svg>',
+  plan:'<svg viewBox="0 0 300 220" aria-hidden="true"><g fill="rgba(255,236,216,.06)" stroke="rgba(255,214,180,.25)">' + Array.from({length:15}, function(_, i){ return '<rect x="' + (30 + (i % 5) * 50) + '" y="' + (40 + Math.floor(i / 5) * 55) + '" width="44" height="48" rx="4"/>'; }).join("") + '</g><rect x="136" y="100" width="40" height="16" rx="3" fill="#74CDB4"/><rect x="186" y="44" width="40" height="16" rx="3" fill="#E98BA6"/><rect x="150" y="160" width="58" height="22" rx="4" fill="#7FB6F0" transform="rotate(-6 179 171)"/><path d="M200 182 l10 18 l4-8 l9 1z" fill="#F3E9DC"/></svg>',
+  track:'<svg viewBox="0 0 300 220" aria-hidden="true"><line x1="30" y1="190" x2="280" y2="190" stroke="rgba(243,233,220,.3)"/><path d="M30 178 C80 170 100 150 140 140 S210 80 270 46 L270 190 L30 190Z" fill="rgba(255,106,43,.18)"/><path d="M30 178 C80 170 100 150 140 140 S210 80 270 46" fill="none" stroke="#FF6A2B" stroke-width="2.5"/><circle cx="270" cy="46" r="6" fill="#FFE3C8"/></svg>',
+  pillars:'<svg viewBox="0 0 300 220" aria-hidden="true">' + ["#B9A2F2","#E98BA6","#74CDB4","#7FB6F0","#E8C877"].map(function(c, i){ return '<circle cx="' + (50 + i * 50) + '" cy="80" r="18" fill="' + c + '"/><rect x="' + (32 + i * 50) + '" y="116" width="36" height="' + (30 + [40,26,52,20,34][i]) + '" rx="4" fill="' + c + '" opacity=".55"/>'; }).join("") + '</svg>'
+};
+const BRIEF_SLIDES = [
+  {k:"01 WELCOME", h:"Welcome to <em>Arcturus</em>.", p:"Your place to plan, write and track posts across LinkedIn, Instagram and TikTok. Here's what's worth knowing.", art:"welcome"},
+  {k:"02 WRITE", h:"Every idea starts as a <em>draft</em>.", p:"Press N anywhere to start a post. Give it a pillar, write it, and add a photo brief so the shoot is planned before it's posted.", art:"write"},
+  {k:"03 PLAN", h:"Drag posts onto the <em>calendar</em>.", p:"Ready posts without a date wait in the Unscheduled tray. Drag one onto a day to schedule it. Mark a post as under embargo and it's flagged so it never goes out before it's cleared.", art:"plan"},
+  {k:"04 TRACK", h:"Set up tracking <em>once</em>.", p:"Settings has a ready-made prompt for a daily Claude task. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
+  {k:"05 MAKE IT YOURS", h:"Five pillars, five <em>tones</em>.", p:"Name your content pillars in Settings, pick a tone for each and hide the ones you don't use. You can watch this briefing again from Astronaut onboarding in the sidebar.", art:"pillars"}
 ];
+let tour = {on:false, phase:"", step:0, queued:false, ready:true, timer:null, raf:0, elapsed:0, last:0, paused:false, scrollT:0};
 function tourRoot() { return document.getElementById("tour-root"); }
-function introHTML() {
-  return '<div class="in"><div class="stars"></div><div class="fx glow"></div><div class="fx warp"></div><div class="fx ring"></div><div class="fx ring two"></div><div class="fx scan"></div>'
-    + '<div class="hud1 tl">SOCIAL CONTENT DATABASE</div><div class="hud1 tr">RA 14h 15m 39.7s  DEC +19° 10′ 57″</div>'
-    + '<div class="hud1 bl">ARCTURUS · 37 LIGHT YEARS · ORANGE GIANT</div><div class="hud1 br"><i></i>SIGNAL LOCKED</div>'
-    + '<div class="mid"><div class="intro-t">INTRODUCING</div>'
-    + '<div class="row"><span class="big t">ARCTURUS</span><span class="big n">9</span></div>'
-    + '<div class="tagline">A new view of everything you post.</div>'
-    + '<button type="button" class="go" data-on-click="call" data-fn="tourBegin">START ASTRONAUT ONBOARD →</button></div>'
-    + '<button type="button" class="skip" data-on-click="call" data-fn="tourSkip">SKIP ONBOARDING</button>'
-    + '<div class="flash"></div><div class="flash two"></div></div>';
+function briefHTML() {
+  const last = BRIEF_SLIDES.length - 1;
+  return '<div class="bf" id="bf" tabindex="-1" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-label="Arcturus briefing">'
+    + '<div class="bf-bars">' + BRIEF_SLIDES.map(function(){ return '<span><i></i></span>'; }).join("") + '</div>'
+    + '<div class="bf-slides" id="bf-slides">' + BRIEF_SLIDES.map(function(s, i){
+        return '<div class="bf-sl" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + BRIEF_SLIDES.length + '"><div class="bf-txt"><div class="bf-k">' + s.k + '</div><h2>' + s.h + '</h2><p>' + s.p + '</p></div><div class="bf-art">' + BRIEF_ART[s.art] + '</div></div>';
+      }).join("") + '</div>'
+    + '<div class="bf-foot"><button type="button" class="bf-btn" data-on-click="call" data-fn="tourSkip">Skip</button><span class="bf-paused" id="bf-paused" aria-live="polite"></span>'
+    + '<div class="bf-row"><button type="button" class="bf-btn" id="bf-back" data-on-click="call" data-fn="tourBack">Back</button>'
+    + '<button type="button" class="bf-btn bf-next" id="bf-next" data-on-click="call" data-fn="tourNext"><span id="bf-nl">Next</span><i id="bf-ni"></i></button></div></div></div>';
 }
-function startIntro() {
-  if (tour.on || !auth.session) return;
-  tour.on = true; tour.phase = "intro"; tour.queued = false;
-  const root = tourRoot(); if (!root) return;
-  root.classList.add("on");
-  root.innerHTML = introHTML();
-  renderWelcomeRoot(); renderOverlays();
-  sting();
+function briefSync(smooth) {
+  const box = document.getElementById("bf-slides"); if (!box) return;
+  const last = BRIEF_SLIDES.length - 1;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.scrollTo({left: tour.step * box.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto"});
+  document.querySelectorAll("#bf .bf-bars i").forEach(function(b, j){ b.style.width = j < tour.step ? "100%" : "0"; });
+  const nl = document.getElementById("bf-nl"); if (nl) nl.textContent = tour.step === last ? "Start using Arcturus" : "Next";
+  const bk = document.getElementById("bf-back"); if (bk) bk.disabled = tour.step === 0;
 }
-// Starts the walkthrough from the sidebar or from What's New (no intro)
-function startTour() {
-  if (tour.on) return;
-  if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; }
-  tour.on = true; tour.phase = "tour";
-  const root = tourRoot(); if (!root) return;
-  root.classList.add("on");
-  renderOverlays();
-  tourBegin();
+function briefGo(i, smooth) {
+  tour.step = Math.max(0, Math.min(BRIEF_SLIDES.length - 1, i));
+  tour.elapsed = 0;
+  briefSync(smooth !== false);
 }
-function tourBegin() {
-  tour.phase = "tour"; tour.max = -1; tour.ready = false;
-  if (state.view !== "overview") navigate("overview");
-  const root = tourRoot();
-  if (root) root.innerHTML = "";
-  setTimeout(function(){ tourShow(0, false); }, 90);
-}
-function clampN(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-function tourShow(i, keep) {
-  const root = tourRoot(); if (!root || !tour.on) return;
-  clearTimeout(tour.timer);
-  tour.step = i;
-  const st = TOUR_STEPS[i], last = TOUR_STEPS.length - 1;
-  const firstView = i > tour.max;
-  if (firstView) tour.max = i;
-  const W = window.innerWidth, H = window.innerHeight;
-  const tipW = Math.min(380, W - 32);
-  const el = st.sel ? document.querySelector(st.sel) : null;
-  const r = el ? el.getBoundingClientRect() : null;
-  const hasT = !!(r && r.width > 2 && r.height > 2);
-  const pad = 6;
-  let h = '<div class="tr-wrap"><div class="tr-grid"></div>' + (keep ? '' : '<div class="tr-sweep"></div>');
-  if (hasT) h += '<div class="tr-spot" style="left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + 2 * pad) + 'px;height:' + (r.height + 2 * pad) + 'px"><i></i><i></i><i></i><i></i></div>';
-  else h += '<div class="tr-dim"></div>';
-  const ringSize = hasT ? Math.max(90, Math.min(220, r.width)) : 280;
-  const rcx = hasT ? r.left + r.width / 2 : W / 2, rcy = hasT ? r.top + r.height / 2 : H / 2;
-  if (!keep) h += '<div class="tr-wring" style="left:' + (rcx - ringSize / 2) + 'px;top:' + (rcy - ringSize / 2) + 'px;width:' + ringSize + 'px;height:' + ringSize + 'px"></div>';
-  const dots = TOUR_STEPS.map(function(_, k){ return '<span class="' + (k === i ? 'on' : '') + '"></span>'; }).join("");
-  const ready = keep ? tour.ready : !firstView;
-  const showFill = !ready && !keep;
-  h += '<div class="tr-tip" id="tr-tip" role="dialog" aria-modal="true" aria-label="Astronaut onboarding">'
-    + '<div class="tr-step">STEP ' + (i + 1) + ' OF ' + TOUR_STEPS.length + '</div>'
-    + '<div class="tr-title">' + safe(st.title) + '</div><div class="tr-body">' + safe(st.body) + '</div>'
-    + '<div class="tr-dots">' + dots + '</div>'
-    + '<div class="tr-btns">' + (i === last ? '' : '<button type="button" class="tr-skip" data-on-click="call" data-fn="tourSkip">Skip tour</button>') + '<button type="button" class="tr-back" data-on-click="call" data-fn="tourBack"' + (i === 0 ? ' disabled' : '') + '>Back</button>'
-    + '<span class="tr-nextw"><button type="button" class="tr-next ' + (ready ? 'done' : (showFill ? 'fill' : '')) + '" id="tr-next" data-on-click="call" data-fn="tourNext"' + (ready ? '' : ' aria-disabled="true"') + '>'
-    + '<span class="tr-fill"></span><span class="tr-lab">' + (i === last ? 'Finish' : 'Next') + '</span></button>'
-    + (ready ? '' : '<span class="tr-lock" id="tr-lock"></span>') + '</span></div></div></div>';
-  root.innerHTML = h;
-  const tip = document.getElementById("tr-tip");
-  const th = tip.offsetHeight;
-  let tx, ty, path = "", tagX = 0, tagY = 0, ex = 0, ey = 0, sx = 0, sy = 0;
-  if (!hasT) { tx = (W - tipW) / 2; ty = Math.max(16, (H - th) / 2 - 10); }
-  else if (r.right + 110 + tipW + 24 <= W && r.left < W * 0.5) {
-    tx = r.right + 110; ty = clampN(r.top + r.height / 2 - th / 2, 16, H - th - 16);
-    sx = r.right + pad; sy = r.top + r.height / 2;
-    ex = tx; ey = clampN(sy, ty + 24, ty + th - 24);
-    const xm = sx + (ex - sx) * 0.45;
-    path = "M" + sx + " " + sy + " H" + xm + " V" + ey + " H" + ex;
-    tagX = Math.max(8, r.left - pad); tagY = Math.max(6, r.top - pad - 28);
-  } else {
-    tx = clampN(r.left + r.width / 2 - tipW / 2, 16, W - tipW - 16);
-    ty = Math.min(r.bottom + 90, H - th - 16);
-    sx = r.left + r.width / 2; sy = r.bottom + pad;
-    ex = clampN(sx, tx + 24, tx + tipW - 24); ey = ty;
-    const ym = sy + Math.max(20, (ey - sy) / 2);
-    path = "M" + sx + " " + sy + " V" + ym + " H" + ex + " V" + ey;
-    tagX = sx + 10; tagY = sy + 4;
-  }
-  tip.style.left = tx + "px"; tip.style.top = ty + "px"; tip.style.width = tipW + "px";
-  const wrap = root.querySelector(".tr-wrap");
-  if (hasT) {
-    wrap.insertAdjacentHTML("beforeend",
-      '<svg class="tr-svg" aria-hidden="true"><path class="tr-line" pathLength="1" d="' + path + '" fill="none" stroke="#FF8A3D" stroke-width="1.5"/>'
-      + '<circle cx="' + sx + '" cy="' + sy + '" r="3.5" fill="#FF8A3D"/><circle class="tr-end" cx="' + ex + '" cy="' + ey + '" r="4.5" fill="#FFD9A8"/></svg>'
-      + '<div class="tr-tag" style="left:' + tagX + 'px;top:' + tagY + 'px">RA ' + safe(st.ra) + '  DEC ' + safe(st.dec) + '</div>');
-  }
-  tip.style.animation = "none"; void tip.offsetWidth; tip.style.animation = "";
-  tip.classList.add("shown");
-  tour.ready = ready;
-  if (!ready) tour.timer = setTimeout(tourUnlock, 3000);
-}
-function tourUnlock() {
-  tour.ready = true;
-  const b = document.getElementById("tr-next");
-  if (b) { b.classList.remove("fill"); b.classList.add("done"); b.removeAttribute("aria-disabled"); }
-  const l = document.getElementById("tr-lock"); if (l && l.parentNode) l.parentNode.removeChild(l);
-}
-function tourNext() {
-  if (!tour.on || !tour.ready) return;
-  if (tour.step >= TOUR_STEPS.length - 1) endTour(true);
-  else tourShow(tour.step + 1, false);
-}
-function tourBack() {
-  if (!tour.on || tour.step <= 0) return;
-  tourShow(tour.step - 1, false);
-}
-// v9.2.4: leaves the intro or the tour at any point. It counts as seen, so the intro does not come back by itself.
-function tourSkip() {
+function briefTick(t) {
   if (!tour.on) return;
-  endTour(true);
+  const dt = tour.last ? t - tour.last : 0; tour.last = t;
+  const last = BRIEF_SLIDES.length - 1;
+  if (!tour.paused && !document.hidden && tour.step < last) { tour.elapsed += dt; if (tour.elapsed >= BRIEF_MS) briefGo(tour.step + 1); }
+  const f = tour.step === last ? 1 : Math.min(1, tour.elapsed / BRIEF_MS);
+  const bars = document.querySelectorAll("#bf .bf-bars i");
+  if (bars[tour.step]) bars[tour.step].style.width = (f * 100) + "%";
+  const ni = document.getElementById("bf-ni"); if (ni) ni.style.width = (tour.step === last ? 0 : f * 100) + "%";
+  tour.raf = requestAnimationFrame(briefTick);
 }
+function briefPause(p) {
+  tour.paused = p;
+  const el = document.getElementById("bf-paused"); if (el) el.textContent = p ? "Paused" : "";
+}
+function briefOpen() {
+  if (tour.on || !auth.session) return;
+  if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; }
+  const root = tourRoot(); if (!root) return;
+  tour.on = true; tour.phase = "brief"; tour.queued = false; tour.step = 0; tour.elapsed = 0; tour.last = 0; tour.paused = false;
+  root.classList.add("on");
+  root.innerHTML = briefHTML();
+  const bf = document.getElementById("bf");
+  // The briefing fills the screen, so a mouse only pauses it while it rests on the words being read.
+  bf.addEventListener("pointerover", function(e){ if (e.pointerType === "mouse") briefPause(!!e.target.closest(".bf-txt")); });
+  bf.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") briefPause(false); });
+  bf.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse" && !e.target.closest("button")) briefPause(true); });
+  ["pointerup", "pointercancel"].forEach(function(ev){ bf.addEventListener(ev, function(e){ if (e.pointerType !== "mouse") briefPause(false); }); });
+  const box = document.getElementById("bf-slides");
+  box.addEventListener("scroll", function(){
+    clearTimeout(tour.scrollT);
+    tour.scrollT = setTimeout(function(){
+      const i = Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+      if (i !== tour.step) { tour.step = i; tour.elapsed = 0; briefSync(false); }
+    }, 120);
+  }, {passive:true});
+  briefGo(0, false);
+  renderWelcomeRoot(); renderOverlays();
+  bf.focus();
+  tour.raf = requestAnimationFrame(briefTick);
+}
+// The names below are the ones the rest of the page already calls.
+function startIntro() { briefOpen(); }
+function startTour() { briefOpen(); }
+function tourBegin() { briefOpen(); }
+function tourNext() {
+  if (!tour.on) return;
+  if (tour.step >= BRIEF_SLIDES.length - 1) endTour(true); else briefGo(tour.step + 1);
+}
+function tourBack() { if (tour.on && tour.step > 0) briefGo(tour.step - 1); }
+// Leaving at any point counts as seen, so the briefing does not come back by itself.
+function tourSkip() { if (tour.on) endTour(true); }
 function endTour(finished) {
-  clearTimeout(tour.timer);
-  tour.on = false; tour.phase = ""; tour.ready = false; tour.queued = false;
+  cancelAnimationFrame(tour.raf); clearTimeout(tour.scrollT);
+  tour.on = false; tour.phase = ""; tour.queued = false; tour.paused = false;
   const root = tourRoot();
   if (root) { root.classList.remove("on"); root.innerHTML = ""; }
   if (finished && auth.username) lsSet(INTRO_KEY_PREFIX + auth.username, "1");
@@ -4867,14 +4822,18 @@ function endTour(finished) {
   renderWelcomeRoot();
   renderOverlays();
 }
-window.addEventListener("resize", function(){
-  if (tour.on && tour.phase === "tour") tourShow(tour.step, true);
+document.addEventListener("keydown", function(e){
+  if (!tour.on) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); tourNext(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); tourBack(); }
+  else if (e.key === "Escape") { e.preventDefault(); tourSkip(); }
 });
+window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminAddPerson:adminAddPerson,adminDismissReveal:adminDismissReveal,adminResetPasscode:adminResetPasscode,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
