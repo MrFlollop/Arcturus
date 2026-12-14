@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qr/w4WwG6/rrIn/p/onFLWIYPtFMsCyVvDVBuDVVUXk=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TdsvH4LIx4BtwgDXzetvNwEEjUx0CEDW10vkEmt3DEI=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -975,6 +975,17 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 .bf-sl.on .tt-prompt{animation:bfArt .7s .1s cubic-bezier(.2,.8,.2,1) both}
 .bf-sl.on .tt-facts,.bf-sl.on .tt-st,.bf-sl.on .tt-dur{animation:bfUp .6s .45s ease both}
 @media (max-width:760px){.tt-prompt textarea{max-height:170px}}
+
+/* v10: stand-in charts when telemetry is not set up */
+.ghost{position:relative;margin-top:10px;min-height:210px}
+.ghost svg{display:block;width:100%;height:210px}
+.ghost-cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 20px}
+.ghost-t{font-family:var(--font-display);font-size:18px;color:var(--text)}
+.ghost-s{font-size:12.5px;color:var(--text2);max-width:34em;line-height:1.5;margin-bottom:8px}
+.ghost-cta .btn{display:inline-flex;align-items:center;gap:8px}
+.ghost-cta .btn svg{width:16px;height:16px}
+.trk-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border:1px solid rgba(255,138,61,0.35);border-radius:10px;background:rgba(255,106,43,0.07);font-size:13px;color:var(--text2)}
+.trk-banner b{color:var(--text)}
 /* v10: tracking states */
 .nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
@@ -1584,7 +1595,18 @@ function niceMax(v) {
   const f = v / p;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
 }
+// A faint stand-in chart with a "Set up telemetry" button over it, for people whose numbers are not coming in yet.
+function ghostChartHTML(title, label, line, sub) {
+  const d = line || "M10 170 C90 162 140 150 200 128 S320 96 380 84 S520 40 600 30";
+  return '<div class="ov-h"><b>' + title + '</b><span class="mini-label">' + label + '</span></div>'
+    + '<div class="ghost"><svg viewBox="0 0 640 200" aria-hidden="true" preserveAspectRatio="none">'
+    + '<line x1="10" y1="186" x2="630" y2="186" stroke="rgba(243,233,220,0.14)"/>'
+    + '<path d="' + d + ' L600 186 L10 186Z" fill="rgba(255,138,61,0.07)"/><path d="' + d + '" fill="none" stroke="rgba(255,138,61,0.32)" stroke-width="2"/></svg>'
+    + '<div class="ghost-cta"><div class="ghost-t">No telemetry yet</div><div class="ghost-s">' + (sub || 'Set it up once and this chart fills itself in every day.') + '</div>'
+    + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">' + navIcon("signal") + 'Set up telemetry</button></div></div>';
+}
 function reachChartHTML() {
+  if (!state.loading && trackingState().k === "none") return ghostChartHTML("Your reach", "VIEWS ON YOUR POSTS", "", "Views on each post you publish are charted here, once telemetry is running.");
   const pts = publishedPosts().filter(function(p){ return p.views !== "" && p.views != null && isFinite(Number(p.views)); })
     .slice(0, 12).reverse().map(function(p){ return {d:p.published_at, v:Number(p.views)}; });
   let h = '<div class="ov-h"><b>Your reach</b><span class="mini-label">VIEWS ON YOUR LAST ' + Math.max(pts.length, 0) + ' POSTS</span></div>';
@@ -2537,6 +2559,13 @@ function normalisePost(p) {
   return Object.assign({},p,{platform:platform,body:body,post_url:post_url,status:status,photo_brief:p.photo_brief||"",embargoed:parseBool(p.embargoed)});
 }
 // v9.2: when the last posts are already on this device (warm), they are shown straight away and the Hub refreshes them.
+// Playground only: ?tracking=none previews Arcturus as someone without telemetry sees it, by hiding every number in
+// memory. Nothing is sent back to the server.
+function previewNoTelemetry() {
+  if (!playgroundOn() || !/[?&]tracking=none\b/.test(location.search)) return;
+  state.posts.forEach(function(p){ if (isSystemRow(p)) return; p.views = ""; p.likes = ""; p.comments = ""; p.shares = ""; p.verdict = ""; });
+  state.growth = [];
+}
 function hydrateFromCache() {
   const c = readPostCache();
   if (!c || (!c.posts.length && !c.growth.length)) return false;
@@ -2544,6 +2573,7 @@ function hydrateFromCache() {
     if (c.profile) applyProfile(c.profile);
     state.posts = c.posts.map(plainPost).filter(function(p){return !isGrowthRow(p);}).map(normalisePost);
     state.growth = c.growth.map(plainPost);
+    previewNoTelemetry();
     reapplyOutbox(false);
     return true;
   } catch(e) { state.posts = []; state.growth = []; return false; }
@@ -2557,6 +2587,7 @@ async function loadFromSheet(cold, warm) {
     savePostCache(data);
     state.posts=(data.posts||[]).map(plainPost).filter(function(p){return !isGrowthRow(p);}).map(normalisePost);
     state.growth=(data.growth||[]).map(plainPost);
+    previewNoTelemetry();
     reapplyOutbox(cold===true);
     if(editorState._postId){
       const open=state.posts.find(function(p){return p.id===editorState._postId;});
@@ -3165,7 +3196,13 @@ function renderOverview() {
   html += reachRowHTML();
   html += '<div class="ov-sec"></div>';
   html += renderAllTimeCard();
-  // Never set up: the empty follower charts are left out, and the invitation above takes their place.
+  // Never set up: each platform gets a stand-in chart with a "Set up telemetry" button instead of empty numbers.
+  if (ts.k === "none") enabledPlatforms().forEach(function(def, i){
+    html += '<div class="platform-section-label">'+platformBadge(def.id,18)+'<span>'+def.label+'</span></div>';
+    html += '<div class="card ov-chart" style="margin-bottom:16px">' + ghostChartHTML(def.id === "linkedin" ? "Connections and engagement" : "Followers and engagement", "GROWTH OVER TIME",
+      ["M10 160 C120 150 200 140 300 112 S460 70 630 52","M10 176 C100 170 220 150 320 140 S480 90 630 60","M10 150 C140 146 240 120 330 100 S470 80 630 40"][i % 3],
+      "Your " + safe(def.label) + " " + (def.id === "linkedin" ? "connections" : "followers") + " and engagement rate are charted here, once telemetry is running.") + '</div>';
+  });
   if (ts.k !== "none") enabledPlatforms().forEach(function(def){
     html += '<div class="platform-section-label">'+platformBadge(def.id,18)+'<span>'+def.label+'</span>'+trackingLastHTML(ts)+'</div>';
     html += renderEngagementCard(def.id);
@@ -3251,7 +3288,9 @@ function renderResults() {
     {id:"average",label:"Average",count:cnt.Average,color:"#F5C26B"},
     {id:"weak",label:"Weak",count:cnt.Weak,color:"#FF8A7A"},
   ];
-  let html='<div class="content"><div class="filters">';
+  let html='<div class="content">';
+  if(!state.loading && trackingState().k==="none") html += '<div class="trk-banner"><span><b>No numbers yet.</b> Views, likes and verdicts appear here once telemetry is running.</span><button class="btn btn-primary btn-sm" data-on-click="call" data-fn="openTrackingSetup">Set up telemetry</button></div>';
+  html += '<div class="filters">';
   chips.forEach(function(c){
     const active=f===c.id;
     html += '<button class="status-filter-chip" style="'+(active?"border-color:"+c.color+";background:"+c.color+";color:#140E0A":"border-color:"+c.color+"44;color:"+c.color)+'" data-on-click="call" data-fn="setResultsFilter" data-a="'+c.id+'">'+c.label+' <span style="opacity:0.75;font-family:var(--font-mono);font-size:10px">'+c.count+'</span></button>';
