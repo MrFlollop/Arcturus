@@ -61,14 +61,16 @@ async function signedIn(cred) {
 /* ------------------------------------------------------------------ the Hub */
 
 // Who each Hub login most likely is on Cloudflare: someone already here with the same username, else their
-// feedback email when it is a Sunday Treat one. Anything else is left for the admin to fill in.
+// feedback email when it is a Sunday Treat one that nobody else in the Hub shares (feedback often goes to the
+// admin, so a shared one says nothing about who the person is). Anything else is left for the admin to fill in.
 function guessEmail(u) {
   const own = String(u.email || '').trim().toLowerCase();
   if (own.endsWith('@' + DOMAIN)) return own;
   const same = cloud.find(p => p.username === u.username);
   if (same) return same.email;
   const fb = String(u.feedback_email || '').trim().toLowerCase();
-  if (fb.endsWith('@' + DOMAIN)) return fb;
+  const shared = hubUsers.filter(o => String(o.feedback_email || '').trim().toLowerCase() === fb).length > 1;
+  if (fb.endsWith('@' + DOMAIN) && !shared) return fb;
   return '';
 }
 
