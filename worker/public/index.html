@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TdsvH4LIx4BtwgDXzetvNwEEjUx0CEDW10vkEmt3DEI=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YvAJWPUbIrnOtYI9POIwunt50jyAv/5B7q2k+qj8MoE=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -754,10 +754,7 @@ body.calm-ed .sb-panel{background:rgba(40,28,22,0.92)!important}
 .sheet-bar.wait .sg-label,.sheet-bar.wait .sg-ic{color:#F5C26B}
 .sheet-bar.bad .sg-label,.sheet-bar.bad .sg-ic{color:#FF8A7A}
 @keyframes sgArc{0%,100%{opacity:0.25}50%{opacity:1}}
-.sheet-bar.busy .sg-a1,.sheet-bar.load .sg-a1{animation:sgArc 1.2s ease-in-out infinite}
-.sheet-bar.busy .sg-a2,.sheet-bar.load .sg-a2{animation:sgArc 1.2s ease-in-out infinite 0.25s}
 .sheet-bar.load .sg-label,.sheet-bar.load .sg-ic{color:#F5C26B}
-.sheet-bar.wait .sg-a1,.sheet-bar.wait .sg-a2,.sheet-bar.bad .sg-a1{stroke-dasharray:2 3}
 
 /* OVERVIEW */
 .lt{margin-top:30px;padding:22px 26px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;cursor:pointer}
@@ -957,9 +954,17 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 .sp-scan{inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.2) 1px,transparent 1px,transparent 3px);opacity:0.5;pointer-events:none}
 #tour-root.on{background:#0B0806}
 .adm-chip{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:5px;border:1px solid rgba(255,138,61,0.5);color:#FF8A3D;font:600 9.5px/1.4 var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;vertical-align:2px}
-.sheet-bar.ok .sg-ic{animation:sgLive 3.6s ease-in-out infinite}
-@keyframes sgLive{0%,100%{opacity:0.35}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet-bar.ok .sg-ic{animation:none}}
+/* Hub signal (approved 14 Dec): connected climbs slowly dot to big bar, loading/sending flashes the climb fast,
+   disconnected breathes slowly in red, a held change breathes in amber. */
+.sheet-bar.ok .sg-a0,.sheet-bar.ok .sg-a1,.sheet-bar.ok .sg-a2{animation:sgClimb 2.6s ease-in-out infinite}
+.sheet-bar.ok .sg-a1{animation-delay:.35s}.sheet-bar.ok .sg-a2{animation-delay:.7s}
+@keyframes sgClimb{0%,100%{opacity:.25}20%,45%{opacity:1}70%{opacity:.25}}
+.sheet-bar.busy .sg-a0,.sheet-bar.busy .sg-a1,.sheet-bar.busy .sg-a2,.sheet-bar.load .sg-a0,.sheet-bar.load .sg-a1,.sheet-bar.load .sg-a2{animation:sgFlash .7s linear infinite}
+.sheet-bar.busy .sg-a1,.sheet-bar.load .sg-a1{animation-delay:.12s}.sheet-bar.busy .sg-a2,.sheet-bar.load .sg-a2{animation-delay:.24s}
+@keyframes sgFlash{0%,100%{opacity:.2}25%,45%{opacity:1}65%{opacity:.2}}
+.sheet-bar.bad .sg-ic,.sheet-bar.wait .sg-ic{animation:sgBreathe 3s ease-in-out infinite}
+@keyframes sgBreathe{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet-bar .sg-ic,.sheet-bar .sg-ic *{animation:none!important}}
 .bf-logos .pbadge[alt="TikTok"],.tt-logos .pbadge[alt="TikTok"]{box-shadow:0 0 0 1.5px rgba(243,233,220,0.55),0 0 14px rgba(243,233,220,0.18)}
 .tt-facts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .tt-facts span{border:1px solid rgba(255,214,180,0.22);border-radius:9px;padding:8px 12px;font:500 11px/1.2 var(--font-mono);letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)}
@@ -1533,7 +1538,7 @@ function signalInfo() {
   if (state.sheetMessage === "All changes saved") return {k:"ok", label:"RECEIVED", text:"Transmission received. All changes saved."};
   return {k:"ok", label:"ARCTURUS HUB", text:"Signal locked · last contact " + hhmm(lastContact)};
 }
-const SIG_ICON = '<svg class="sg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2" fill="currentColor" stroke="none"/><path class="sg-a1" d="M8 14a6 6 0 0 1 8 0"/><path class="sg-a2" d="M4.5 10.5a11 11 0 0 1 15 0"/></svg>';
+const SIG_ICON = '<svg class="sg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle class="sg-a0" cx="12" cy="18" r="2" fill="currentColor" stroke="none"/><path class="sg-a1" d="M8 14a6 6 0 0 1 8 0"/><path class="sg-a2" d="M4.5 10.5a11 11 0 0 1 15 0"/></svg>';
 function renderSheetBar() {
   const s = signalInfo();
   return '<div class="sheet-bar ' + s.k + '" id="sheet-bar" role="status">' + SIG_ICON
