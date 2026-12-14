@@ -1,0 +1,24 @@
+.sig { display: flex; align-items: center; gap: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 14px 0; }
+.sig .big { flex: 0 0 96px; height: 96px; border-radius: 16px; background: #0b0806; display: flex; align-items: center; justify-content: center; }
+.sig .big svg { width: 64px; height: 64px; }
+.sig .tag { font: 600 10px/1 'JetBrains Mono', monospace; letter-spacing: .18em; color: var(--muted, #9E907D); margin-bottom: 6px; }
+.sig b { display: block; font-size: 16px; margin-bottom: 4px; }
+.sig span { display: block; font-size: 13.5px; line-height: 1.55; color: var(--muted, #C9BBA6); }
+.sig .bar { margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; background: #0b0806; border: 1px solid rgba(255,214,180,.14); font: 13px 'Hanken Grotesk', sans-serif; color: #F3E9DC; }
+.sig .bar svg { width: 18px; height: 18px; flex: none; }
+.sig .bar em { font: normal 600 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .14em; }
+.ok svg, .ok em { color: #8FD0A5; }
+.load svg, .load em { color: #F5C26B; }
+.bad svg, .bad em { color: #FF8A7A; }
+/* Connected: the dot, then each bar, light up in turn, slowly. */
+.ok .b0, .ok .b1, .ok .b2 { animation: climb 2.6s ease-in-out infinite; }
+.ok .b1 { animation-delay: .35s; } .ok .b2 { animation-delay: .7s; }
+@keyframes climb { 0%, 100% { opacity: .25; } 20%, 45% { opacity: 1; } 70% { opacity: .25; } }
+/* Loading: the same climb, fast. */
+.load .b0, .load .b1, .load .b2 { animation: flash .7s linear infinite; }
+.load .b1 { animation-delay: .12s; } .load .b2 { animation-delay: .24s; }
+@keyframes flash { 0%, 100% { opacity: .2; } 25%, 45% { opacity: 1; } 65% { opacity: .2; } }
+/* Disconnected: the whole icon breathes in red. */
+.bad svg { animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sig svg, .sig svg * { animation: none !important; } }
