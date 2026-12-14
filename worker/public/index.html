@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-npEGvJmPHQ7kq9T7yq+6KIPjd32IpJtq8+gyCpWhleU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-07J6JzYTCr4inC6daTbxkn3N/nuI6k7c3l8PC1XM/BQ=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -874,6 +874,8 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 #tour-root{position:fixed;inset:0;z-index:950;pointer-events:none}
 #tour-root.on{pointer-events:auto}
 /* v10: tracking states */
+.nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
 .trk-invite{margin:16px 0;border-color:rgba(255,138,61,0.35);background:radial-gradient(ellipse 70% 120% at 100% 0%,rgba(255,106,43,0.12),transparent 70%),var(--bg2)}
 .trk-inv-h{font-family:var(--font-display);font-weight:600;font-size:24px;line-height:1.1;margin-bottom:8px}
 .trk-inv-h em{font-style:normal;color:#FFB070}
@@ -1862,6 +1864,7 @@ const NAV_ICONS = {
   plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   chart:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
+  signal:'<path d="M4 20 10 14"/><path d="M6.5 8.5a7 7 0 0 1 9 9"/><path d="M5 5a11 11 0 0 1 14 14"/><circle cx="10" cy="14" r="1.6"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   layers:'<polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17 12 22 21 17"/>',
@@ -2393,7 +2396,7 @@ function isRated(post) {
 // Only the Tracking state is tagged. A post that has finished tracking simply shows its verdict (or nothing).
 function metricsStatusTag(post) {
   if(!isTracking(post)) return "";
-  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Tracking</span>';
+  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Live</span>';
 }
 // v9.2.6: Instagram views are not tracked, so an Instagram post can never earn a verdict. It shows a grey N/A in the
 // verdict's place instead of Tracking or nothing. An older Instagram post that does have views or a verdict is shown
@@ -2876,7 +2879,7 @@ function sortPosts(list) {
 function renderGrowthChartGeneric(entries, opts) {
   const color=opts.color, unitLabel=opts.unitLabel, gradId=opts.gradId, compact=opts.compact;
   if(entries.length===0){
-    return '<div class="empty" style="padding:'+(compact?"8px 0":"20px 0")+'"><div class="empty-title">No growth data yet</div><div class="empty-sub">Your tracking task adds the '+safe(opts.sourceLabel)+' count each day. The line appears from the second one.</div></div>';
+    return '<div class="empty" style="padding:'+(compact?"8px 0":"20px 0")+'"><div class="empty-title">No growth data yet</div><div class="empty-sub">Your telemetry adds the '+safe(opts.sourceLabel)+' count each day. The line appears from the second one.</div></div>';
   }
   const numSize = compact ? 22 : 28;
   if(entries.length===1){
@@ -2949,6 +2952,12 @@ function lastUpdatedText(iso) {
   const today = new Date().toDateString() === d.toDateString();
   return today ? d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}) + " today" : d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
 }
+// The sidebar's way into telemetry, with a dot for how it is doing: green working, amber stopped, orange not set up.
+function telemetryNavHTML() {
+  const k = state.loading ? "" : trackingState().k;
+  const tip = k === "ok" ? "Telemetry is coming in" : k === "stale" ? "Telemetry has stopped coming in" : k === "none" ? "Telemetry is not set up yet" : "";
+  return '<button class="nav-item" data-on-click="call" data-fn="openTrackingSetup"' + (tip ? ' title="' + tip + '"' : '') + '>' + navIcon("signal") + (k === "ok" ? 'Telemetry' : 'Set up telemetry') + (k ? '<span class="nav-tdot ' + k + '" aria-label="' + tip + '"></span>' : '') + '</button>';
+}
 function openTrackingSetup() {
   navigate("settings");
   setTimeout(function(){ const el = document.getElementById("tracking-card"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 80);
@@ -2959,18 +2968,18 @@ function trackingInviteHTML() {
     + '<div class="trk-inv-h">No results coming in <em>yet</em>.</div>'
     + '<p class="trk-inv-p">Arcturus can\'t read LinkedIn, Instagram or TikTok itself. A daily Claude task does it for you and sends the numbers here. It takes about 5 minutes to set up.</p>'
     + '<ol class="trk-inv-steps">'
-    + '<li class="' + (ready ? 'ok' : '') + '"><i>' + (ready ? '✓' : '1') + '</i><span><b>' + (ready ? 'Your tracking key is ready.' : 'Your tracking key is on its way.') + '</b> ' + (ready ? 'It\'s already filled into the prompt.' : 'Ask Oli if it doesn\'t appear.') + '</span></li>'
+    + '<li class="' + (ready ? 'ok' : '') + '"><i>' + (ready ? '✓' : '1') + '</i><span><b>' + (ready ? 'Your telemetry key is ready.' : 'Your telemetry key is on its way.') + '</b> ' + (ready ? 'It\'s already filled into the prompt.' : 'Ask Oli if it doesn\'t appear.') + '</span></li>'
     + '<li><i>2</i><span><b>Copy the prompt</b> from Settings.</span></li>'
     + '<li><i>3</i><span><b>Create a scheduled task</b> in the Claude desktop app, paste the prompt in, and set it to run once a day.</span></li></ol>'
-    + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">Set up tracking</button></div></div>';
+    + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">Set up telemetry</button></div></div>';
 }
 function trackingStaleHTML(ts) {
-  return '<div class="trk-stale" role="status"><span>Tracking last sent numbers on <b>' + safe(lastUpdatedText(ts.last)) + '</b>. Is your computer switched on, with Claude open, at the task\'s run time?</span>'
-    + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openTrackingSetup">How tracking works</button></div>';
+  return '<div class="trk-stale" role="status"><span>Telemetry last received on <b>' + safe(lastUpdatedText(ts.last)) + '</b>. Is your computer switched on, with Claude open, at the task\'s run time?</span>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="openTrackingSetup">How telemetry works</button></div>';
 }
 function trackingLastHTML(ts) {
   if (ts.k === "none" || !ts.last) return "";
-  return '<span class="trk-last' + (ts.k === "stale" ? ' stale' : '') + '">Last updated ' + safe(lastUpdatedText(ts.last)) + '</span>';
+  return '<span class="trk-last' + (ts.k === "stale" ? ' stale' : '') + '">Telemetry received ' + safe(lastUpdatedText(ts.last)) + '</span>';
 }
 // ── OVERVIEW ──────────────────────────────────────────────────────
 function computeEngagementSnapshot(platformId) {
@@ -3069,7 +3078,7 @@ function renderOverview() {
         + '<span style="font-size:10px;color:var(--text3);font-family:var(--font-mono);flex-shrink:0">'+formatDate(p.published_at)+'</span>'
         + '<span class="tag" style="background:'+trackColor(trackKey)+'22;color:'+trackColor(trackKey)+'">'+safe(trackLabel(trackKey))+'</span>'
         + '<span style="flex:1;font-size:13px;cursor:pointer;min-width:120px" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'+safe(p.title)+'</span>'
-        + (ts.k === "none" ? '<button class="trk-link" data-on-click="call" data-fn="openTrackingSetup">Set up tracking</button>'
+        + (ts.k === "none" ? '<button class="trk-link" data-on-click="call" data-fn="openTrackingSetup">Set up telemetry</button>'
           : lockedVerdictBadge(p) + (verdictNotApplicable(p)?"":metricsStatusTag(p)))
         + '</div>';
     });
@@ -3133,7 +3142,7 @@ function renderResults() {
   });
   const chips=[
     {id:"all",label:"All",count:base.length,color:"#FF8A3D"},
-    {id:"tracking",label:"Tracking",count:nTracking,color:"#9CB8E8"},
+    {id:"tracking",label:"Live",count:nTracking,color:"#9CB8E8"},
     {id:"rated",label:"Rated",count:nRated,color:"#9AA3B2"},
     {id:"strong",label:"Strong",count:cnt.Strong,color:"#8FD0A5"},
     {id:"average",label:"Average",count:cnt.Average,color:"#F5C26B"},
@@ -3162,7 +3171,7 @@ function renderResults() {
     list.forEach(function(p){ html += resultRowHTML(p); });
     html += '</div>';
   }
-  html += '<div class="res-note">Tracking posts show live numbers in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, compared with that platform\'s own recent average.</div>';
+  html += '<div class="res-note">Live posts are still receiving telemetry, so their numbers show in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, compared with that platform\'s own recent average.</div>';
   html += '</div>';
   return html;
 }
@@ -3493,7 +3502,7 @@ function renderUrlModal() {
   const platLabel=getPlatformDef(editorState.platform).label;
   return '<div class="modal-overlay" data-on-click="urlModalClose"><div class="modal" data-on-click="stop" style="width:400px">'
     + '<div class="modal-title">'+platLabel+' URL</div>'
-    + '<div class="modal-sub">Paste the live post link once it is up, or type NA if you are not tracking this one.</div>'
+    + '<div class="modal-sub">Paste the live post link once it is up, or type NA if you do not want telemetry for this one.</div>'
     + '<div class="form-group"><input class="form-input" id="url-modal-input" maxlength="2000" value="'+safe(editorState.post_url||"")+'" placeholder="https://..." autofocus></div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">'
     + '<button class="btn btn-ghost" data-on-click="urlModalClose">Cancel</button>'
@@ -3622,7 +3631,7 @@ function renderPerformanceSection() {
     const lockDate=new Date(new Date(editorState.published_at).getTime()+METRICS_LOCK_DAYS*24*60*60*1000);
     verdictLine='<span style="color:var(--text3)">Locks in on '+formatDate(lockDate.toISOString())+'</span>';
   }
-  let html = '<hr class="section-divider"><div class="section-heading">Post Performance <span style="font-weight:400;text-transform:none;letter-spacing:normal">(filled in automatically from your metrics tracking)</span></div><div class="perf-grid">';
+  let html = '<hr class="section-divider"><div class="section-heading">Post Performance <span style="font-weight:400;text-transform:none;letter-spacing:normal">(filled in automatically by your telemetry)</span></div><div class="perf-grid">';
   ["views","likes","comments","shares"].forEach(function(f){
     const n=fmtNum(stored[f]);
     html += '<div class="perf-stat"><div class="perf-stat-label">'+(f.charAt(0).toUpperCase()+f.slice(1))+'</div><div class="perf-stat-value">'+(n===null?"-":safe(n))+'</div></div>';
@@ -3813,7 +3822,7 @@ function postNowModalHTML() {
   const def=getPlatformDef(pn.platform||post.platform);
   return '<div class="modal-overlay" style="z-index:290" data-on-click="backdropPostNow"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pn-h" style="width:440px">'
     + '<div class="modal-title" id="pn-h">Did it go out?</div>'
-    + '<div class="modal-sub">If <b>'+(safe(post.title)||"your post")+'</b> is now live on '+safe(def.label)+', paste its link here so its results can be tracked. You can also add the link later.</div>'
+    + '<div class="modal-sub">If <b>'+(safe(post.title)||"your post")+'</b> is now live on '+safe(def.label)+', paste its link here so its telemetry can come in. You can also add the link later.</div>'
     + '<div class="form-group"><input class="form-input" id="postnow-url" maxlength="2000" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..." data-on-keydown="postNowKey"></div>'
     + '<div class="postnow-hint">'+safe(POST_NOW_LINK_HELP[def.id]||"")+'</div>'
     + '<div class="login-msg'+(state.postNowError?' error':'')+'" role="status">'+safe(state.postNowError)+'</div>'
@@ -3848,6 +3857,7 @@ function renderSidebarBody() {
   html += navItem({id:"settings",label:"Settings"});
   html += '</nav><div class="sb-panel">'
     + '<button class="nav-item tour" data-tour="tour" data-on-click="call" data-fn="startTour">'+navIcon("spark")+'Astronaut onboarding<span class="nav-new">NEW</span></button>'
+    + telemetryNavHTML()
     + '<button class="nav-item" data-on-click="call" data-fn="openReleaseNotes">'+navIcon("notes")+'Release notes</button>'
     + '<button class="nav-item" data-on-click="call" data-fn="openFeedback">'+navIcon("feedback")+'Feedback</button>'
     + '<button class="user-block" data-on-click="call" data-fn="signOut" title="Sign out" aria-label="Sign out '+safe(fullName)+'">'
@@ -3952,7 +3962,7 @@ function renderMainInner() {
   }else if(state.view==="calendar"){
     html=topbarHTML("Calendar")+open+withHead(renderCalendar(),"Calendar",calendarSub())+'</div>';
   }else if(state.view==="settings"){
-    html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms, pillars and tracking.")+'</div>';
+    html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms, pillars and telemetry.")+'</div>';
   }else if(state.view==="results"){
     html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="navigate" data-a="overview">← Overview</button>')+open+withHead(renderResults(),"All results","Every published post, with its numbers and verdict.")+'</div>';
   }else{
@@ -4314,7 +4324,7 @@ function welcomeHTML() {
     ["Your posts are private to you","Every post is kept in Arcturus's own database, which Oli looks after. Arcturus only ever shows you your own posts. Oli can see everyone's, so please keep anything truly confidential out of it."],
     ["It saves as you type","There is no save button. Your words are kept on this device as you type and sent to Arcturus a moment later. The dot beside the ARCTURUS wordmark shows Saving, Saved or Unsaved."],
     ["Choose your platforms","Settings has a switch for LinkedIn, Instagram and TikTok. Turn off the ones you do not use and they disappear from menus and filters."],
-    ["Results fill themselves in","Views, likes and comments are copied in by a tracking task that Oli sets up. A post is Tracking for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
+    ["Results fill themselves in","Views, likes and comments come in by telemetry, a daily Claude task you set up from Settings. A post is Live for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
     ["Make it yours","In Settings you can rename your pillars, change their colours and hide the ones you do not use."],
   ];
   let html = '<div class="modal-overlay" data-on-click="backdropWelcome"><div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h">'
@@ -4521,11 +4531,11 @@ function adminDismissReveal() { adminState.reveal = null; refreshPeople(); }
 function adminCopyPasscode(btn) { copyToClipboard(adminState.reveal ? adminState.reveal.passcode : "", btn, "Passcode copied"); }
 function adminRotateKeyFor(username) {
   const u = adminState.users.find(function(x){ return x.username === username; });
-  if (!confirm("Give " + (u ? u.display_name : username) + " a new tracking key? Their old one stops working at once, so their tracking task needs the new address from their Settings.")) return;
+  if (!confirm("Give " + (u ? u.display_name : username) + " a new telemetry key? Their old one stops working at once, so their telemetry task needs the new address from their Settings.")) return;
   adminRun("key:" + username, async function(){
     const data = await hubCall("adminRotateKey", {username:username});
     adminState.users = data.users || adminState.users;
-    showToast("New tracking key made ✓");
+    showToast("New telemetry key made ✓");
   });
 }
 async function loadAdminFeedback() {
@@ -4550,7 +4560,7 @@ function peopleInnerHTML() {
       h += '<div class="people-row"><div><div class="people-name">'+safe(u.display_name)+status+role+'</div>'
         + '<div class="people-sub">'+safe(u.email)+' · '+(Number(u.post_count)||0)+' posts'+seen+'</div></div>'
         + '<div class="people-actions">'
-        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminRotateKeyFor" data-a="'+uq+'">New tracking key</button>'
+        + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminRotateKeyFor" data-a="'+uq+'">New telemetry key</button>'
         + '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="call" data-fn="adminSignOutUser" data-a="'+uq+'">Sign out</button>'
         + (u.is_self ? '' : '<button class="btn btn-ghost btn-sm" '+(busy?'disabled':'')+' data-on-click="adminSetActive" data-a="'+uq+'" data-b="'+(u.active?'false':'true')+'">'+(u.active?'Switch off':'Switch on')+'</button>')
         + '</div></div>';
@@ -4628,7 +4638,7 @@ function trackingPrompt() {
   return L.join("\n");
 }
 function copyTrackingPrompt(btn) {
-  if (!trackingAddress()) { showToast("Your tracking address is not ready yet. Ask Oli.", true); return; }
+  if (!trackingAddress()) { showToast("Your telemetry address is not ready yet. Ask Oli.", true); return; }
   copyToClipboard(trackingPrompt(), btn, "Prompt copied");
 }
 function trackingCardHTML() {
@@ -4640,11 +4650,11 @@ function trackingCardHTML() {
     ["A computer that is on","with Claude open at the time the task runs. A missed day is fine, the next run catches up."],
   ];
   const steps = [
-    ["Copy the prompt","Press Copy prompt below. It already contains your personal tracking address, so there is nothing to fill in."],
+    ["Copy the prompt","Press Copy prompt below. It already contains your personal telemetry address, so there is nothing to fill in."],
     ["Create a scheduled task in Claude","In the Claude desktop app, create a new scheduled task, paste the prompt in, and set it to run once a day at a time your computer is on."],
     ["Run it once to test","Run the task by hand, then press Refresh in Arcturus. Published posts should show their numbers and the Overview should show today's counts."],
   ];
-  let h = '<div class="card" id="tracking-card"><div class="card-header"><span class="card-title">Set up results tracking</span></div><div class="card-body">'
+  let h = '<div class="card" id="tracking-card"><div class="card-header"><span class="card-title">Set up telemetry</span></div><div class="card-body">'
     + '<div class="trk-callout"><b>This runs in the background, outside Arcturus.</b> Arcturus cannot read LinkedIn, Instagram or TikTok itself. A scheduled task in Claude does that for you and sends the numbers here. Until it is running, your posts show no results and your follower charts only move when it runs.</div>'
     + '<div class="trk-sub">What it needs</div><ul class="trk-needs">';
   needs.forEach(function(n){ h += '<li><b>'+n[0]+'</b> '+n[1]+'</li>'; });
@@ -4654,7 +4664,7 @@ function trackingCardHTML() {
     + '<label class="form-label" for="track-prompt">Your Claude scheduled-task prompt</label>'
     + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="12" data-on-focus="focusSelect">'+safe(trackingPrompt())+'</textarea>'
     + '<div class="pe-foot"><button class="btn btn-primary" data-on-click="copyTracking" '+(ready?'':'disabled')+'>Copy prompt</button>'
-    + '<span class="pe-msg">'+(ready?'Treat this prompt like a password. It holds your personal tracking key.':'Your tracking key is not ready yet. Ask Oli.')+'</span></div>'
+    + '<span class="pe-msg">'+(ready?'Treat this prompt like a password. It holds your personal telemetry key.':'Your telemetry key is not ready yet. Ask Oli.')+'</span></div>'
     + '<div class="set-text" style="margin-top:12px"><b>Safe by design.</b> The key can only add numbers to your own posts and follower counts. It cannot read the words of your posts, change what you have written, or reach anyone else\'s posts. If it ever leaks, ask Oli for a new one.</div>'
     + '</div></div>';
   return h;
@@ -4875,7 +4885,7 @@ const BRIEF_SLIDES = [
   {k:"01 WELCOME", h:"Welcome to <em>Arcturus</em>.", p:"Your place to plan, write and track posts across LinkedIn, Instagram and TikTok. Here's what's worth knowing.", art:"welcome"},
   {k:"02 WRITE", h:"Every idea starts as a <em>draft</em>.", p:"Press N anywhere to start a post. Give it a pillar, write it, and add a photo brief so the shoot is planned before it's posted.", art:"write"},
   {k:"03 PLAN", h:"Drag posts onto the <em>calendar</em>.", p:"Ready posts without a date wait in the Unscheduled tray. Drag one onto a day to schedule it. Mark a post as under embargo and it's flagged so it never goes out before it's cleared.", art:"plan"},
-  {k:"04 TRACK", h:"Set up tracking <em>once</em>.", p:"Settings has a ready-made prompt for a daily Claude task. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
+  {k:"04 TELEMETRY", h:"Set up telemetry <em>once</em>.", p:"Settings has a ready-made prompt for a daily Claude task. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
   {k:"05 MAKE IT YOURS", h:"Five pillars, five <em>tones</em>.", p:"Name your content pillars in Settings, pick a tone for each and hide the ones you don't use. You can watch this briefing again from Astronaut onboarding in the sidebar.", art:"pillars"}
 ];
 let tour = {on:false, phase:"", step:0, queued:false, ready:true, timer:null, raf:0, elapsed:0, last:0, paused:false, scrollT:0};
@@ -4952,12 +4962,12 @@ function briefOpen() {
   tour.raf = requestAnimationFrame(briefTick);
 }
 // The first time someone signs in: the ARCTURUS opening (with its music), whose Start button leads into the briefing.
-// No version number on it. From the sidebar, Astronaut onboarding goes straight to the briefing.
+// No version number on it. Astronaut onboarding in the sidebar plays it again, music and all.
 function introHTML() {
   return '<div class="in"><div class="stars"></div><div class="fx glow"></div><div class="fx warp"></div><div class="fx ring"></div><div class="fx ring two"></div><div class="fx scan"></div>'
     + '<div class="hud1 tl">SOCIAL CONTENT DATABASE</div><div class="hud1 tr">RA 14h 15m 39.7s  DEC +19° 10′ 57″</div>'
     + '<div class="hud1 bl">ARCTURUS · 37 LIGHT YEARS · ORANGE GIANT</div><div class="hud1 br"><i></i>SIGNAL LOCKED</div>'
-    + '<div class="mid"><div class="intro-t">INTRODUCING</div>'
+    + '<div class="mid"><div class="intro-t">WELCOME TO</div>'
     + '<div class="row"><span class="big t">ARCTURUS</span></div>'
     + '<div class="tagline">A new view of everything you post.</div>'
     + '<button type="button" class="go" data-on-click="call" data-fn="tourBegin">START ASTRONAUT ONBOARD →</button></div>'
@@ -4972,7 +4982,7 @@ function startIntro() {
   renderWelcomeRoot(); renderOverlays();
   sting();
 }
-function startTour() { briefOpen(); }
+function startTour() { if (state.showWhatsNew) { state.showWhatsNew = false; state.whatsNewManual = false; } startIntro(); }
 function tourBegin() {
   if (tour.on && tour.phase === "intro") { tour.on = false; tour.phase = ""; }
   briefOpen();
