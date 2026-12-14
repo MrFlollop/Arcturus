@@ -1,11 +1,11 @@
 // The copy tool (stage 2). It reads everyone's posts from the Apps Script Hub with the admin's own Hub sign-in
-// (Hub action adminExport, Code.gs v8.4.0 or newer) and hands them to this Worker's database, one person at a time.
+// (Hub action adminExport, Code.gs v8.5.0 or newer; Hub sign-in with the same Google credential, action googleLogin) and hands them to this Worker's database, one person at a time.
 // The data goes from Google to Cloudflare through this browser only. Nothing is written back to Google.
 'use strict';
 const CV = '9.4.3';                 // sent to the Hub, which wants 8.2.0 or newer
 const PAGE_CV = '10.0.0';           // sent to this Worker
 let SOURCE = '', HERE = 'playground', DOMAIN = 'sundaytreat.com';
-let session = '', hubSession = '', hubUsers = [], cloud = [];
+let session = '', credential = '', hubSession = '', hubUsers = [], cloud = [];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +44,8 @@ async function showNow() {
   } catch (e) { $('now').textContent = 'Could not check: ' + e.message; }
 }
 
-async function signedIn(credential) {
+async function signedIn(cred) {
+  credential = cred;
   say('meSay', 'Signing in');
   try {
     const r = await post('/api', { action: 'login', credential, cv: PAGE_CV });
@@ -54,7 +55,6 @@ async function signedIn(credential) {
     $('nowCard').hidden = false; $('hubCard').hidden = false;
     $('liveCard').hidden = HERE !== 'live';
     await showNow();
-    $('hubUser').focus();
   } catch (e) { session = ''; say('meSay', e.message, 'err'); }
 }
 
@@ -63,6 +63,8 @@ async function signedIn(credential) {
 // Who each Hub login most likely is on Cloudflare: someone already here with the same username, else their
 // feedback email when it is a Sunday Treat one. Anything else is left for the admin to fill in.
 function guessEmail(u) {
+  const own = String(u.email || '').trim().toLowerCase();
+  if (own.endsWith('@' + DOMAIN)) return own;
   const same = cloud.find(p => p.username === u.username);
   if (same) return same.email;
   const fb = String(u.feedback_email || '').trim().toLowerCase();
@@ -71,14 +73,11 @@ function guessEmail(u) {
 }
 
 async function readHub() {
-  const username = $('hubUser').value.trim(), passcode = $('hubPass').value;
-  if (!username || !passcode) { say('hubSay', 'Enter your Hub username and passcode.', 'err'); return; }
   $('hubBtn').disabled = true;
   say('hubSay', 'Signing in to the Hub');
   try {
-    const login = await post(SOURCE, { action: 'login', username, passcode, remember: false, cv: CV });
+    const login = await post(SOURCE, { action: 'googleLogin', credential, remember: false, cv: CV });
     hubSession = login.session;
-    $('hubPass').value = '';
     say('hubSay', 'Reading who is in the Hub (this takes a few seconds)');
     const ex = await hub('adminExport');
     hubUsers = ex.users || [];
@@ -92,7 +91,7 @@ async function readHub() {
     }).join('');
     $('whoCard').hidden = false;
   } catch (e) {
-    say('hubSay', /Unknown action/.test(e.message) ? 'The Hub needs Code.gs v8.4.0 or newer for this. Paste it in and deploy a new version first.' : e.message, 'err');
+    say('hubSay', /Unknown action/.test(e.message) ? 'The Hub needs Code.gs v8.5.0 or newer for this. Paste it in and deploy a new version first.' : e.message, 'err');
   }
   $('hubBtn').disabled = false;
 }
@@ -160,7 +159,6 @@ async function makeLive() {
 
 (async () => {
   $('hubBtn').addEventListener('click', readHub);
-  $('hubPass').addEventListener('keydown', e => { if (e.key === 'Enter') readHub(); });
   $('goBtn').addEventListener('click', run);
   $('liveBtn').addEventListener('click', makeLive);
   try {
