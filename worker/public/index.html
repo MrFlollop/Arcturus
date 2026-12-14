@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YvAJWPUbIrnOtYI9POIwunt50jyAv/5B7q2k+qj8MoE=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JK/HK2y0OXGPzoJgLj8ldydnOD6JweO8/ac9SkfDuJE=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -2520,7 +2520,7 @@ function isRated(post) {
 // Only the Tracking state is tagged. A post that has finished tracking simply shows its verdict (or nothing).
 function metricsStatusTag(post) {
   if(!isTracking(post)) return "";
-  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Live</span>';
+  return '<span class="tag" style="background:#9CB8E822;color:#9CB8E8">'+navIcon("repeat")+'Transmitting</span>';
 }
 // v9.2.6: Instagram views are not tracked, so an Instagram post can never earn a verdict. It shows a grey N/A in the
 // verdict's place instead of Tracking or nothing. An older Instagram post that does have views or a verdict is shown
@@ -3244,7 +3244,7 @@ function resultRowHTML(p) {
     const f=fmtNum(p[field]);
     return '<span class="res-num'+(f===null?" muted":muted)+'" data-l="'+label+'">'+(f===null?"-":f)+'</span>';
   };
-  const erTitle=tracking?"Live figure. The verdict locks in "+METRICS_LOCK_DAYS+" days after publishing.":"Engagement rate";
+  const erTitle=tracking?"Still transmitting. The verdict locks in "+METRICS_LOCK_DAYS+" days after publishing.":"Engagement rate";
   const erCell='<span class="res-num'+(m?muted:" muted")+'" data-l="eng." title="'+erTitle+'">'+(m?(m.er*100).toFixed(1)+"%":"-")+'</span>';
   let status;
   if(verdictNotApplicable(p)) status=naVerdictTag();
@@ -3287,7 +3287,7 @@ function renderResults() {
   });
   const chips=[
     {id:"all",label:"All",count:base.length,color:"#FF8A3D"},
-    {id:"tracking",label:"Live",count:nTracking,color:"#9CB8E8"},
+    {id:"tracking",label:"Transmitting",count:nTracking,color:"#9CB8E8"},
     {id:"rated",label:"Rated",count:nRated,color:"#9AA3B2"},
     {id:"strong",label:"Strong",count:cnt.Strong,color:"#8FD0A5"},
     {id:"average",label:"Average",count:cnt.Average,color:"#F5C26B"},
@@ -3318,7 +3318,7 @@ function renderResults() {
     list.forEach(function(p){ html += resultRowHTML(p); });
     html += '</div>';
   }
-  html += '<div class="res-note">Live posts are still receiving telemetry, so their numbers show in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, compared with that platform\'s own recent average.</div>';
+  html += '<div class="res-note">Transmitting posts are still receiving telemetry, so their numbers show in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, compared with that platform\'s own recent average.</div>';
   html += '</div>';
   return html;
 }
@@ -4462,7 +4462,7 @@ function welcomeHTML() {
     ["Your posts are private to you","Every post is kept in Arcturus's own database, which Oli looks after. Arcturus only ever shows you your own posts. Oli can see everyone's, so please keep anything truly confidential out of it."],
     ["It saves as you type","There is no save button. Your words are kept on this device as you type and sent to Arcturus a moment later. The dot beside the ARCTURUS wordmark shows Saving, Saved or Unsaved."],
     ["Choose your platforms","Settings has a switch for LinkedIn, Instagram and TikTok. Turn off the ones you do not use and they disappear from menus and filters."],
-    ["Results fill themselves in","Views, likes and comments come in by telemetry, a daily Claude task you set up from Telemetry in the sidebar. A post is Live for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
+    ["Results fill themselves in","Views, likes and comments come in by telemetry, a daily Claude task you set up from Telemetry in the sidebar. A post is Transmitting for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
     ["Make it yours","In Settings you can rename your pillars, change their colours and hide the ones you do not use."],
   ];
   let html = '<div class="modal-overlay" data-on-click="backdropWelcome"><div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h">'
