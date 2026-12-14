@@ -1,5 +1,5 @@
 // Publish-sound ideas for Arcturus, made live in the browser with Web Audio (no sound files).
-// Each is a short, low, satellite-like "beep beep" with a little space echo.
+// Round 2 (14 Dec): higher, two-beep, Sputnik-style radio blips with a little hiss and a light echo.
 let ctx = null;
 function audio() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -8,7 +8,7 @@ function audio() {
   return ctx;
 }
 // A shared echo: a soft reverb tail plus one or two distant repeats, like a signal coming back from far away.
-function space(c, out, { wet = 0.45, delay = 0.32, feedback = 0.28, tail = 2.6 } = {}) {
+function space(c, out, { wet = 0.45, delay = 0.32, feedback = 0.28, tail = 2.6, tone = 1400 } = {}) {
   const input = c.createGain();
   const dry = c.createGain(); dry.gain.value = 0.9;
   const len = Math.floor(c.sampleRate * tail), ir = c.createBuffer(2, len, c.sampleRate);
@@ -17,7 +17,7 @@ function space(c, out, { wet = 0.45, delay = 0.32, feedback = 0.28, tail = 2.6 }
   const wg = c.createGain(); wg.gain.value = wet;
   const dl = c.createDelay(2); dl.delayTime.value = delay;
   const fb = c.createGain(); fb.gain.value = feedback;
-  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = tone;
   input.connect(dry); dry.connect(out);
   input.connect(rev); rev.connect(wg); wg.connect(out);
   input.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wg);
@@ -36,22 +36,46 @@ function beep(c, dest, t, { f = 220, dur = 0.12, type = 'sine', level = 0.35, su
   o.connect(lp); lp.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
   if (sub) { const s = c.createOscillator(); s.type = 'sine'; s.frequency.setValueAtTime(f / 2, t); const sg = c.createGain(); sg.gain.value = sub; s.connect(sg); sg.connect(g); s.start(t); s.stop(t + dur + 0.05); }
 }
+// Radio hiss: filtered noise under the beeps, like a weak short-wave signal.
+function hiss(c, dest, t, dur, { level = 0.05, f = 2600, q = 0.6, crackle = 0 } = {}) {
+  const len = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (crackle && Math.random() < crackle ? 6 : 1);
+  const n = c.createBufferSource(); n.buffer = buf;
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.04);
+  g.gain.setValueAtTime(level, t + dur - 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(bp); bp.connect(g); g.connect(dest); n.start(t); n.stop(t + dur);
+}
+// A beep with a fast wobble in pitch, like a drifting radio signal.
+function wobble(c, dest, t, { f = 1000, dur = 0.14, level = 0.3, depth = 14, rate = 28, type = 'sine', cutoff = 4000 } = {}) {
+  const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t);
+  const l = c.createOscillator(); l.frequency.value = rate; const lg = c.createGain(); lg.gain.value = depth; l.connect(lg); lg.connect(o.frequency);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cutoff;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.008);
+  g.gain.setValueAtTime(level, t + dur * 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(lp); lp.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05); l.start(t); l.stop(t + dur + 0.05);
+}
 const SOUNDS = [
-  { id: 'deep', name: 'Deep beacon', note: 'Two low, round beeps with a long echo. The calmest of the five.',
-    play(c, out) { const d = space(c, out, { wet: 0.55, delay: 0.42, feedback: 0.32 }); const t = c.currentTime + 0.05;
-      beep(c, d, t, { f: 196, dur: 0.16, sub: 0.6, level: 0.42, cutoff: 900 }); beep(c, d, t + 0.26, { f: 196, dur: 0.16, sub: 0.6, level: 0.42, cutoff: 900 }); } },
-  { id: 'sputnik', name: 'Old satellite', note: 'A buzzier, retro pulse, three quick beeps like early radio from orbit.',
-    play(c, out) { const d = space(c, out, { wet: 0.35, delay: 0.3, feedback: 0.22 }); const t = c.currentTime + 0.05;
-      [0, 0.22, 0.44].forEach(k => beep(c, d, t + k, { f: 147, dur: 0.11, type: 'square', level: 0.34, cutoff: 700, sub: 0.4 })); } },
-  { id: 'uplink', name: 'Uplink confirmed', note: 'A low note then one a step higher, as if the signal was received. The most "done!" of the five.',
-    play(c, out) { const d = space(c, out, { wet: 0.45, delay: 0.36, feedback: 0.26 }); const t = c.currentTime + 0.05;
-      beep(c, d, t, { f: 165, dur: 0.15, sub: 0.5, level: 0.4, cutoff: 1100 }); beep(c, d, t + 0.22, { f: 247, dur: 0.22, sub: 0.5, level: 0.38, cutoff: 1300 }); } },
-  { id: 'sonar', name: 'Deep-space ping', note: 'One soft, very deep ping with a falling echo, more sonar than beep.',
-    play(c, out) { const d = space(c, out, { wet: 0.7, delay: 0.5, feedback: 0.38, tail: 3.4 }); const t = c.currentTime + 0.05;
-      beep(c, d, t, { f: 110, dur: 0.5, sub: 0.7, level: 0.36, cutoff: 600, glide: 0.94 }); beep(c, d, t, { f: 880, dur: 0.08, level: 0.05, cutoff: 3000 }); } },
-  { id: 'chirp', name: 'Telemetry chirp', note: 'Two short beeps that dip slightly in pitch, a little brighter and quicker than the others.',
-    play(c, out) { const d = space(c, out, { wet: 0.4, delay: 0.28, feedback: 0.24 }); const t = c.currentTime + 0.05;
-      beep(c, d, t, { f: 330, dur: 0.09, level: 0.5, glide: 0.85, sub: 0.35, cutoff: 1600 }); beep(c, d, t + 0.16, { f: 330, dur: 0.09, level: 0.5, glide: 0.85, sub: 0.35, cutoff: 1600 }); } }
+  { id: 'sputnik57', name: 'Sputnik 1957', note: 'Two bright, buzzy beeps over a little radio hiss. The closest to the real thing.',
+    play(c, out) { const d = space(c, out, { wet: 0.25, delay: 0.2, feedback: 0.18, tail: 1.4, tone: 3000 }); const t = c.currentTime + 0.05;
+      hiss(c, out, t - 0.02, 0.75, { level: 0.035 });
+      beep(c, d, t, { f: 880, dur: 0.15, type: 'square', level: 0.3, cutoff: 2400 }); beep(c, d, t + 0.27, { f: 880, dur: 0.15, type: 'square', level: 0.3, cutoff: 2400 }); } },
+  { id: 'shortwave', name: 'Short-wave', note: 'Two wavering beeps with crackle, like a signal drifting in and out.',
+    play(c, out) { const d = space(c, out, { wet: 0.22, delay: 0.18, feedback: 0.16, tail: 1.2, tone: 3200 }); const t = c.currentTime + 0.05;
+      hiss(c, out, t - 0.02, 0.7, { level: 0.04, f: 2200, crackle: 0.004 });
+      wobble(c, d, t, { f: 1050, dur: 0.13, level: 0.38 }); wobble(c, d, t + 0.22, { f: 1050, dur: 0.13, level: 0.38 }); } },
+  { id: 'ground', name: 'Ground station', note: 'Two clean, even beeps with a soft echo. Tidy and calm, the least retro.',
+    play(c, out) { const d = space(c, out, { wet: 0.3, delay: 0.24, feedback: 0.2, tail: 1.6, tone: 2600 }); const t = c.currentTime + 0.05;
+      beep(c, d, t, { f: 740, dur: 0.12, type: 'triangle', level: 0.45, cutoff: 3000 }); beep(c, d, t + 0.2, { f: 740, dur: 0.12, type: 'triangle', level: 0.45, cutoff: 3000 }); } },
+  { id: 'bleepup', name: 'Bleep-bleep up', note: 'A beep and then a higher one, a cheerful "got it". The most celebratory.',
+    play(c, out) { const d = space(c, out, { wet: 0.28, delay: 0.22, feedback: 0.2, tail: 1.5, tone: 3000 }); const t = c.currentTime + 0.05;
+      hiss(c, out, t - 0.02, 0.6, { level: 0.025 });
+      beep(c, d, t, { f: 660, dur: 0.11, type: 'square', level: 0.27, cutoff: 2200 }); beep(c, d, t + 0.17, { f: 990, dur: 0.16, type: 'square', level: 0.27, cutoff: 2600 }); } },
+  { id: 'pips', name: 'Radio pips', note: 'Two very short, high pips, like a time signal. The quickest and most minimal.',
+    play(c, out) { const d = space(c, out, { wet: 0.2, delay: 0.16, feedback: 0.15, tail: 1.0, tone: 3500 }); const t = c.currentTime + 0.05;
+      beep(c, d, t, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); beep(c, d, t + 0.14, { f: 1200, dur: 0.07, level: 0.45, cutoff: 5000 }); } }
 ];
 const list = document.getElementById('list');
 SOUNDS.forEach((s, i) => {

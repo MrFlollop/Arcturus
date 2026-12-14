@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-07J6JzYTCr4inC6daTbxkn3N/nuI6k7c3l8PC1XM/BQ=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0vA+n0mRJG3ve9qbM2BYwblatZgpXyqXUIxoE+BHILg=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -873,6 +873,84 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 /* INTRO ("Introducing Arcturus 9") AND TOUR */
 #tour-root{position:fixed;inset:0;z-index:950;pointer-events:none}
 #tour-root.on{pointer-events:auto}
+/* v10: the app background takes the opening's orange glow and faint scan lines, in place of the old haze */
+.app-space .as-glow{position:absolute;left:50%;top:-38%;width:1400px;height:1100px;margin-left:-560px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,61,0.20) 0%,rgba(255,106,43,0.08) 45%,transparent 100%)}
+.app-space .as-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.22) 0,rgba(0,0,0,0.22) 1px,transparent 1px,transparent 3px);opacity:0.45}
+#tour-root .bf::before{content:"";position:absolute;left:50%;top:55%;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,0.22) 0%,rgba(255,106,43,0.09) 30%,transparent 62%);pointer-events:none}
+#tour-root .bf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.2) 1px,transparent 1px,transparent 3px);opacity:0.55;pointer-events:none}
+#tour-root .bf>*{position:relative;z-index:1}
+.bf-logos{display:flex;gap:12px;margin-top:22px}
+.bf-logos span{display:inline-flex}
+.bf-logos .pbadge{border-radius:9px;display:block}
+.bf-sl.on .bf-logos span{animation:aPop .45s cubic-bezier(.3,1.6,.5,1) both}
+/* v10: release notes, a small scrolling box with a burst of hyperspace across the top */
+.rn-back{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,3,5,0.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:overlayFade .2s var(--ease)}
+.rn{position:relative;width:min(460px,100%);max-height:min(640px,86vh);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#0D0908;border:1px solid rgba(255,200,160,0.22);box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 60px rgba(255,106,43,0.12);color:var(--text);animation:rnIn .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rnIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.rn-top{position:absolute;left:0;right:0;top:0;height:150px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.rn-warp{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(255,214,170,0.75) 0deg 0.3deg,transparent 0.3deg 7deg);-webkit-mask-image:radial-gradient(circle,transparent 6%,#000 22%,transparent 60%);mask-image:radial-gradient(circle,transparent 6%,#000 22%,transparent 60%);opacity:.5;animation:rnWarp 9s linear infinite}
+@keyframes rnWarp{from{transform:scale(.7) rotate(0)}to{transform:scale(1.25) rotate(30deg)}}
+.rn-glow{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,0.5) 0%,rgba(255,106,43,0.18) 35%,transparent 68%)}
+.rn-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.25) 0,rgba(0,0,0,0.25) 1px,transparent 1px,transparent 3px)}
+.rn-head{position:relative;padding:30px 26px 14px}
+.rn-k{display:flex;align-items:center;gap:8px;font:600 10px/1 var(--font-mono);letter-spacing:0.2em;color:#E3D5C0}
+.rn-k .star{width:18px;height:18px}
+.rn-head h2{margin:12px 0 0;font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1;letter-spacing:-0.01em}
+.rn-head h2 em{font-style:normal;color:#FFB070}
+.rn-list{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 26px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,200,160,0.3) transparent}
+.rn-rel{display:flex;align-items:baseline;gap:10px;margin:16px 0 8px;padding-top:12px;border-top:1px solid rgba(255,200,160,0.14)}
+.rn-rel.latest{margin-top:6px;border-top:0;padding-top:0}
+.rn-ver{font:600 12px var(--font-mono);color:#F3E9DC}
+.rn-date{font:500 10px var(--font-mono);letter-spacing:0.14em;color:var(--text3)}
+.rn-badge{margin-left:auto;font:600 9px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:rgba(255,106,43,0.18);color:#FF8A3D}
+.rn-item{display:flex;gap:12px;padding:9px 0}
+.rn-ic{flex:0 0 26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:rgba(255,106,43,0.14);color:#FF8A3D}
+.rn-ic .nav-icon{width:14px;height:14px;margin:0}
+.rn-item b{display:block;font-weight:600;font-size:14px;color:#FFF3E0}
+.rn-item p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--text2)}
+.rn-end{margin:14px 0 4px;font:500 10px var(--font-mono);letter-spacing:0.12em;color:var(--text3);text-align:center}
+.rn-foot{display:flex;justify-content:flex-end;padding:12px 18px;border-top:1px solid rgba(255,200,160,0.14);background:rgba(10,6,5,0.6)}
+.rn-close{height:38px;padding:0 18px;border-radius:8px;border:0;background:var(--accent);color:#140E0A;font:600 14px var(--font-body);cursor:pointer}
+.rn-close:focus-visible{outline:2px solid #FFB070;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rn-warp,.rn,.rn-back{animation:none}}
+
+/* v10: telemetry page + tidier settings */
+.set-list{display:flex;flex-direction:column;padding-top:4px;padding-bottom:4px}
+.set-list .set-row{padding:10px 0;border-top:1px solid var(--border)}
+.set-list .set-row:first-child{border-top:0}
+.set-hint{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--text3);margin-left:8px;text-transform:uppercase}
+.set-ver{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--text3);letter-spacing:.04em}
+.set-intro{margin-bottom:12px}
+.tm-wrap{gap:14px}
+.tm-status{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;border:1px solid var(--border);background:var(--surface)}
+.tm-status .tm-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:#E0703A;box-shadow:0 0 0 4px #E0703A26,0 0 14px #E0703A88}
+.tm-status.ok .tm-dot{background:#5FC08A;box-shadow:0 0 0 4px #5FC08A26,0 0 14px #5FC08A88}
+.tm-status.stale .tm-dot{background:#E8B44C;box-shadow:0 0 0 4px #E8B44C26,0 0 14px #E8B44C88}
+.tm-status>div{flex:1;min-width:0}
+.tm-st-h{font-family:var(--font-display);font-size:20px;color:var(--text);line-height:1.2}
+.tm-st-p{font-size:13px;color:var(--text2);line-height:1.5;margin-top:3px}
+.tm-jump{flex:0 0 auto;text-decoration:none}
+.tm-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tm-facts>div{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.tm-facts b{font-family:var(--font-display);font-weight:400;font-size:19px;color:var(--text)}
+.tm-facts span{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:flex;gap:6px;align-items:center}
+.tm-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.tm-flow::before{content:"";position:absolute;left:18px;right:18px;top:18px;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 12%,var(--accent) 88%,transparent);opacity:.55}
+.tm-flow li{position:relative;font-size:12.5px;color:var(--text2);line-height:1.5}
+.tm-flow .tm-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--accent);color:var(--accent);position:relative;margin-bottom:10px;box-shadow:0 0 16px #E0703A33}
+.tm-flow b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+.tm-flow p{margin:0}
+.tm-time{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.tm-dur{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+@media (max-width:720px){
+  .tm-flow{grid-template-columns:1fr 1fr;row-gap:18px}
+  .tm-flow::before{display:none}
+  .tm-facts{grid-template-columns:1fr 1fr 1fr}
+  .tm-facts b{font-size:15px}
+  .tm-facts{gap:6px}
+  .tm-facts>div{padding:10px}
+  .tm-status{flex-wrap:wrap}
+}
 /* v10: tracking states */
 .nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
@@ -1346,6 +1424,7 @@ const VIEW_HUD = {
   results:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · RESULTS"},
   library:{ra:"14h 16m 12.3s", dec:"+19° 14′ 08″", sector:"SECTOR 02 · POST LIBRARY"},
   calendar:{ra:"14h 17m 48.0s", dec:"+19° 05′ 41″", sector:"SECTOR 03 · CALENDAR"},
+  telemetry:{ra:"14h 14m 51.2s", dec:"+19° 17′ 44″", sector:"SECTOR 06 · TELEMETRY"},
   settings:{ra:"14h 13m 05.6s", dec:"+19° 22′ 30″", sector:"SECTOR 04 · SETTINGS"},
   editor:{ra:"14h 18m 22.4s", dec:"+19° 08′ 15″", sector:"SECTOR 05 · POST EDITOR"}
 };
@@ -1380,7 +1459,7 @@ function hudBLHTML() {
     + '<div class="c">37 LIGHT YEARS · ORANGE GIANT · ' + APP_VERSION.toUpperCase() + '</div></div></div>';
 }
 function appSpaceHTML() {
-  return '<div class="app-space" aria-hidden="true"><div class="as-bg"></div><div class="as-stars"></div><svg class="as-dust"><rect width="100%" height="100%" filter="url(#d1)"/></svg></div>';
+  return '<div class="app-space" aria-hidden="true"><div class="as-bg"></div><div class="as-stars"></div><div class="as-glow"></div><div class="as-scan"></div></div>';
 }
 function sidebarSceneHTML() {
   const rect = function(f){ return '<rect width="100%" height="100%" filter="url(#' + f + ')"/>'; };
@@ -2953,14 +3032,20 @@ function lastUpdatedText(iso) {
   return today ? d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}) + " today" : d.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
 }
 // The sidebar's way into telemetry, with a dot for how it is doing: green working, amber stopped, orange not set up.
+// A NEW badge that shows for 30 days from the first time this device sees the feature, then goes by itself.
+function newBadge(key) {
+  const k = "arcturus_new_" + key;
+  let first = Number(lsGet(k) || 0);
+  if (!first) { first = Date.now(); lsSet(k, String(first)); }
+  return Date.now() - first < 30 * 86400000 ? '<span class="nav-new">NEW</span>' : '';
+}
 function telemetryNavHTML() {
   const k = state.loading ? "" : trackingState().k;
   const tip = k === "ok" ? "Telemetry is coming in" : k === "stale" ? "Telemetry has stopped coming in" : k === "none" ? "Telemetry is not set up yet" : "";
-  return '<button class="nav-item" data-on-click="call" data-fn="openTrackingSetup"' + (tip ? ' title="' + tip + '"' : '') + '>' + navIcon("signal") + (k === "ok" ? 'Telemetry' : 'Set up telemetry') + (k ? '<span class="nav-tdot ' + k + '" aria-label="' + tip + '"></span>' : '') + '</button>';
+  return '<button class="nav-item'+(state.view==="telemetry"?' active':'')+'" data-on-click="call" data-fn="openTrackingSetup"' + (tip ? ' title="' + tip + '"' : '') + '>' + navIcon("signal") + (k === "ok" ? 'Telemetry' : 'Set up telemetry') + newBadge("telemetry") + (k ? '<span class="nav-tdot ' + k + '" aria-label="' + tip + '"></span>' : '') + '</button>';
 }
 function openTrackingSetup() {
-  navigate("settings");
-  setTimeout(function(){ const el = document.getElementById("tracking-card"); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 80);
+  navigate("telemetry");
 }
 function trackingInviteHTML() {
   const ready = !!trackingAddress();
@@ -2969,7 +3054,7 @@ function trackingInviteHTML() {
     + '<p class="trk-inv-p">Arcturus can\'t read LinkedIn, Instagram or TikTok itself. A daily Claude task does it for you and sends the numbers here. It takes about 5 minutes to set up.</p>'
     + '<ol class="trk-inv-steps">'
     + '<li class="' + (ready ? 'ok' : '') + '"><i>' + (ready ? '✓' : '1') + '</i><span><b>' + (ready ? 'Your telemetry key is ready.' : 'Your telemetry key is on its way.') + '</b> ' + (ready ? 'It\'s already filled into the prompt.' : 'Ask Oli if it doesn\'t appear.') + '</span></li>'
-    + '<li><i>2</i><span><b>Copy the prompt</b> from Settings.</span></li>'
+    + '<li><i>2</i><span><b>Copy the prompt</b> from the Telemetry page.</span></li>'
     + '<li><i>3</i><span><b>Create a scheduled task</b> in the Claude desktop app, paste the prompt in, and set it to run once a day.</span></li></ol>'
     + '<button class="btn btn-primary" data-on-click="call" data-fn="openTrackingSetup">Set up telemetry</button></div></div>';
 }
@@ -3856,7 +3941,7 @@ function renderSidebarBody() {
   html += '<div class="sidebar-section-label" style="margin-top:8px">'+(isAdminUser()?"Admin":"Account")+'</div>';
   html += navItem({id:"settings",label:"Settings"});
   html += '</nav><div class="sb-panel">'
-    + '<button class="nav-item tour" data-tour="tour" data-on-click="call" data-fn="startTour">'+navIcon("spark")+'Astronaut onboarding<span class="nav-new">NEW</span></button>'
+    + '<button class="nav-item tour" data-tour="tour" data-on-click="call" data-fn="startTour">'+navIcon("spark")+'Astronaut onboarding'+newBadge("onboarding")+'</button>'
     + telemetryNavHTML()
     + '<button class="nav-item" data-on-click="call" data-fn="openReleaseNotes">'+navIcon("notes")+'Release notes</button>'
     + '<button class="nav-item" data-on-click="call" data-fn="openFeedback">'+navIcon("feedback")+'Feedback</button>'
@@ -3961,8 +4046,10 @@ function renderMainInner() {
     html=topbarHTML("Post Library")+open+withHead(renderLibrary(),"Post library",librarySub())+'</div>';
   }else if(state.view==="calendar"){
     html=topbarHTML("Calendar")+open+withHead(renderCalendar(),"Calendar",calendarSub())+'</div>';
+  }else if(state.view==="telemetry"){
+    html=topbarHTML("Telemetry")+open+withHead(renderTelemetry(),"Telemetry","How your numbers get into Arcturus, and how to switch it on.")+'</div>';
   }else if(state.view==="settings"){
-    html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms, pillars and telemetry.")+'</div>';
+    html=topbarHTML("Settings")+open+withHead(renderSettings(),"Settings","Your account, platforms and pillars.")+'</div>';
   }else if(state.view==="results"){
     html=topbarHTML("All Results",'<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="navigate" data-a="overview">← Overview</button>')+open+withHead(renderResults(),"All results","Every published post, with its numbers and verdict.")+'</div>';
   }else{
@@ -4206,31 +4293,22 @@ function feedbackModalHTML() {
 }
 function whatsNewHTML() {
   const sorted=CHANGELOG.slice().sort(function(a,b){ return cmpVersion(b.version,a.version); });
-  // v9.2.9: every release ever made, newest first. The latest sits at the top, marked, with a dividing line
-  // between it and everything earlier.
+  // v10: a small box, newest release first, scrolling down through every earlier one. A burst of hyperspace sits
+  // across the top. Version numbers stay small.
   const releases=sorted.filter(function(r){ return cmpVersion(r.version,APP_VERSION)<=0; });
-  const latest=releases[0];
-  const parts=String(latest.version).replace(/^v/i,"").split(".");
-  const big=parts.length>1 ? safe(parts.slice(0,-1).join("."))+'<span>.'+safe(parts[parts.length-1])+'</span>' : safe(parts[0]);
   const relName=function(r){ return r.label ? r.label : r.version; };
-  let h='<div class="wn" role="dialog" aria-modal="true" aria-labelledby="wn-h">'+spaceSceneHTML(true)
-    + '<div class="wn-in"><div class="wn-top"><div class="wn-brand">'+starMark()+'<span id="wn-h">WHAT\'S NEW IN ARCTURUS</span></div><div class="wn-date">'+safe(String(latest.date).toUpperCase())+'</div></div>'
-    + '<div class="wn-hero"><div class="wn-ver">'+big+'</div><div class="wn-what">What\'s new</div></div>'
-    + '<div class="wn-list">';
+  let h='<div class="rn-back" data-on-click="backdropRn"><div class="rn" role="dialog" aria-modal="true" aria-labelledby="rn-h">'
+    + '<div class="rn-top" aria-hidden="true"><div class="rn-warp"></div><div class="rn-glow"></div><div class="rn-scan"></div></div>'
+    + '<div class="rn-head"><div class="rn-k">'+starMark()+'ARCTURUS · RELEASE NOTES</div><h2 id="rn-h">What\'s <em>new</em></h2></div>'
+    + '<div class="rn-list">';
   releases.forEach(function(r,i){
-    if(i===0){
-      h += '<div class="wn-latest"><span class="wn-badge">Latest</span><b>'+safe(relName(r))+'</b><span>'+safe(String(r.date).toUpperCase())+'</span></div>';
-    } else {
-      if(i===1) h += '<div class="wn-divider" role="separator"><span>Earlier releases</span></div>';
-      h += '<div class="wn-rel"><b>'+safe(relName(r))+'</b><span>'+safe(String(r.date).toUpperCase())+'</span></div>';
-    }
+    h += '<div class="rn-rel'+(i===0?' latest':'')+'"><span class="rn-ver">'+safe(relName(r))+'</span><span class="rn-date">'+safe(String(r.date).toUpperCase())+'</span>'+(i===0?'<span class="rn-badge">Latest</span>':'')+'</div>';
     r.items.forEach(function(item){
-      h += '<div class="wn-item'+(i>0?' old':'')+'"><span class="ic">'+navIcon(item.i)+'</span><div><b>'+safe(item.t)+'</b><p>'+safe(item.d)+'</p></div></div>';
+      h += '<div class="rn-item"><span class="rn-ic">'+navIcon(item.i)+'</span><div><b>'+safe(item.t)+'</b><p>'+safe(item.d)+'</p></div></div>';
     });
   });
-  h += '<div class="wn-end">That is everything, back to the first build on '+safe(releases[releases.length-1].date)+'.</div>';
-  h += '</div><div class="wn-foot"><span class="hint">'+releases.length+' RELEASES · SCROLL FOR THE FULL HISTORY</span>'
-    + '<div class="wn-btns"><button type="button" data-on-click="call" data-fn="dismissWhatsNew">Close</button><button type="button" class="go" data-on-click="call" data-fn="startTour">Show me around</button></div></div>'
+  h += '<div class="rn-end">That\'s everything, back to the first build.</div></div>'
+    + '<div class="rn-foot"><button type="button" class="rn-close" data-on-click="call" data-fn="dismissWhatsNew">Close</button></div>'
     + '</div></div>';
   return h;
 }
@@ -4324,7 +4402,7 @@ function welcomeHTML() {
     ["Your posts are private to you","Every post is kept in Arcturus's own database, which Oli looks after. Arcturus only ever shows you your own posts. Oli can see everyone's, so please keep anything truly confidential out of it."],
     ["It saves as you type","There is no save button. Your words are kept on this device as you type and sent to Arcturus a moment later. The dot beside the ARCTURUS wordmark shows Saving, Saved or Unsaved."],
     ["Choose your platforms","Settings has a switch for LinkedIn, Instagram and TikTok. Turn off the ones you do not use and they disappear from menus and filters."],
-    ["Results fill themselves in","Views, likes and comments come in by telemetry, a daily Claude task you set up from Settings. A post is Live for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
+    ["Results fill themselves in","Views, likes and comments come in by telemetry, a daily Claude task you set up from Telemetry in the sidebar. A post is Live for 42 days, then it is rated Strong, Average or Weak. Follower and connection counts are collected by the same task."],
     ["Make it yours","In Settings you can rename your pillars, change their colours and hide the ones you do not use."],
   ];
   let html = '<div class="modal-overlay" data-on-click="backdropWelcome"><div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-h">'
@@ -4475,7 +4553,7 @@ async function togglePlatform(id) {
 function platformsCardHTML() {
   const on = enabledPlatforms().map(function(p){ return p.id; });
   let h = '<div class="card"><div class="card-header"><span class="card-title">Platforms</span></div><div class="card-body">'
-    + '<div class="set-text" style="margin-bottom:12px">Choose the platforms you post on. Switching one off hides it from menus, filters and the Overview. Posts you already wrote for it are kept.</div>'
+    + '<div class="set-text set-intro">Switch off the ones you do not use. Their posts are kept.</div>'
     + '<div class="plat-row">';
   PLATFORMS_DEF.forEach(function(p){
     const isOn = on.indexOf(p.id) !== -1;
@@ -4641,45 +4719,81 @@ function copyTrackingPrompt(btn) {
   if (!trackingAddress()) { showToast("Your telemetry address is not ready yet. Ask Oli.", true); return; }
   copyToClipboard(trackingPrompt(), btn, "Prompt copied");
 }
-function trackingCardHTML() {
+function renderTelemetry() {
   const ready = !!trackingAddress();
+  const st = state.loading ? {k:"", last:""} : trackingState();
+  const head = st.k === "ok" ? ["ok","Telemetry is coming in","Last received "+lastUpdatedText(st.last)+". Nothing to do."]
+    : st.k === "stale" ? ["stale","Telemetry has stopped","Nothing has arrived since "+lastUpdatedText(st.last)+". Check the task is still switched on in Claude and that your computer was on at its time."]
+    : ["none","Telemetry is not set up yet","Until it is, published posts show no views, likes or followers. Setting it up takes about 5 minutes."];
+  const flow = [
+    ["clock","A Claude task wakes up","Once a day, at the time you choose, on your computer."],
+    ["list","It asks Arcturus what is due","Arcturus replies with your published posts that need fresh numbers."],
+    ["eye","It reads your accounts","In Chrome, where you are already signed in to LinkedIn, Instagram and TikTok."],
+    ["up","It sends the numbers back","Views, likes, comments, shares and followers land here. Nothing else changes."],
+  ];
+  const ic = {
+    clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+    list:'<path d="M8 7h10M8 12h10M8 17h6"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/>',
+    eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    up:'<path d="M12 19V6M6 11l6-6 6 6"/>'
+  };
   const needs = [
-    ["The Claude desktop app","with scheduled tasks (Cowork). This is where the task lives and runs."],
-    ["The Claude in Chrome extension","so the task can read your accounts."],
+    ["The Claude desktop app","with scheduled tasks (Cowork). The task lives and runs there."],
+    ["Claude in Chrome","the browser extension, so the task can read your accounts."],
     ["Your accounts signed in","LinkedIn, Instagram and TikTok, in that same Chrome."],
-    ["A computer that is on","with Claude open at the time the task runs. A missed day is fine, the next run catches up."],
+    ["Your computer on","with Claude open at the task's time. A missed day is fine; the next run catches up."],
   ];
   const steps = [
-    ["Copy the prompt","Press Copy prompt below. It already contains your personal telemetry address, so there is nothing to fill in."],
-    ["Create a scheduled task in Claude","In the Claude desktop app, create a new scheduled task, paste the prompt in, and set it to run once a day at a time your computer is on."],
-    ["Run it once to test","Run the task by hand, then press Refresh in Arcturus. Published posts should show their numbers and the Overview should show today's counts."],
+    ["Copy the prompt","It already holds your personal telemetry address, so there is nothing to fill in.","under a minute"],
+    ["Make a scheduled task in Claude","In the Claude desktop app, create a new scheduled task, paste the prompt and set it to run daily at a time your computer is usually on.","about 2 minutes"],
+    ["Run it once to test","Run the task by hand and let it finish, then press Refresh here. Your published posts should show numbers.","about 2 minutes"],
   ];
-  let h = '<div class="card" id="tracking-card"><div class="card-header"><span class="card-title">Set up telemetry</span></div><div class="card-body">'
-    + '<div class="trk-callout"><b>This runs in the background, outside Arcturus.</b> Arcturus cannot read LinkedIn, Instagram or TikTok itself. A scheduled task in Claude does that for you and sends the numbers here. Until it is running, your posts show no results and your follower charts only move when it runs.</div>'
-    + '<div class="trk-sub">What it needs</div><ul class="trk-needs">';
+  let h = '<div class="content"><div class="settings-wrap tm-wrap">';
+  if (head[0]) {
+    h += '<div class="tm-status '+head[0]+'"><span class="tm-dot"></span><div><div class="tm-st-h">'+head[1]+'</div><div class="tm-st-p">'+head[2]+'</div></div>'
+      + (head[0]==="ok" ? '' : '<a class="btn btn-primary tm-jump" href="#tm-setup">'+(head[0]==="stale"?"Check set-up":"Set it up")+'</a>') + '</div>';
+  }
+  h += '<div class="tm-facts"><div><b>5 minutes</b><span>to set up, once</span></div><div><b>Every day</b><span>runs by itself</span></div><div><b>3 platforms</b><span>'
+    + platformBadge("linkedin",16)+platformBadge("instagram",16)+platformBadge("tiktok",16)+'</span></div></div>';
+  h += '<div class="card"><div class="card-header"><span class="card-title">How it works</span></div><div class="card-body">'
+    + '<div class="set-text" style="margin-bottom:14px">Arcturus cannot log in to LinkedIn, Instagram or TikTok itself, and those sites do not share your numbers with other apps. So a small Claude task does the reading for you, as you, and posts the results back here.</div><ol class="tm-flow">';
+  flow.forEach(function(f,i){ h += '<li><span class="tm-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ic[f[0]]+'</svg></span><b>'+f[1]+'</b><p>'+f[2]+'</p></li>'; });
+  h += '</ol></div></div>';
+  h += '<div class="card" id="tm-setup"><div class="card-header"><span class="card-title">Set it up</span><span class="tm-time">About 5 minutes</span></div><div class="card-body">'
+    + '<div class="trk-sub">You will need</div><ul class="trk-needs">';
   needs.forEach(function(n){ h += '<li><b>'+n[0]+'</b> '+n[1]+'</li>'; });
-  h += '</ul><div class="trk-sub">Set it up</div><ol class="trk-steps">';
-  steps.forEach(function(st){ h += '<li><b>'+st[0]+'</b><p>'+st[1]+'</p></li>'; });
+  h += '</ul><div class="trk-sub">Three steps</div><ol class="trk-steps">';
+  steps.forEach(function(st2){ h += '<li><b>'+st2[0]+'</b> <span class="tm-dur">'+st2[2]+'</span><p>'+st2[1]+'</p></li>'; });
   h += '</ol>'
     + '<label class="form-label" for="track-prompt">Your Claude scheduled-task prompt</label>'
-    + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="12" data-on-focus="focusSelect">'+safe(trackingPrompt())+'</textarea>'
+    + '<textarea class="form-input trk-prompt" id="track-prompt" readonly rows="10" data-on-focus="focusSelect">'+safe(trackingPrompt())+'</textarea>'
     + '<div class="pe-foot"><button class="btn btn-primary" data-on-click="copyTracking" '+(ready?'':'disabled')+'>Copy prompt</button>'
     + '<span class="pe-msg">'+(ready?'Treat this prompt like a password. It holds your personal telemetry key.':'Your telemetry key is not ready yet. Ask Oli.')+'</span></div>'
-    + '<div class="set-text" style="margin-top:12px"><b>Safe by design.</b> The key can only add numbers to your own posts and follower counts. It cannot read the words of your posts, change what you have written, or reach anyone else\'s posts. If it ever leaks, ask Oli for a new one.</div>'
     + '</div></div>';
+  h += '<div class="card"><div class="card-header"><span class="card-title">Safe by design</span></div><div class="card-body"><div class="set-text">'
+    + 'The key can only add numbers to your own posts and follower counts. It cannot read the words of your posts, change what you have written, or reach anyone else\'s posts. The task reads your accounts the way you would, and never posts, likes or messages anything.'
+    + '</div></div></div>';
+  h += '</div></div>';
   return h;
 }
 function renderSettings() {
   const pr = auth.profile || {};
   const who = safe(pr.display_name || auth.username || "");
   const admin = isAdminUser();
+  const fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   let html = '<div class="content"><div class="settings-wrap">';
-  html += '<div class="card"><div class="card-header"><span class="card-title">Account</span></div><div class="card-body"><div class="set-row">'
-    + '<div class="set-text">Signed in as <b>'+who+'</b>'+(pr.username?' ('+safe(pr.username)+')':'')+(admin?' · <b>Admin</b>':'')+'. Sign out here if you are on a shared device. Refresh brings in anything changed on another device.</div>'
-    + '<div class="set-actions"><button class="btn btn-ghost" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button><button class="btn btn-ghost" data-on-click="call" data-fn="openWelcome">How Arcturus works</button><button class="btn btn-ghost" data-on-click="call" data-fn="signOut">Sign out</button></div></div></div></div>';
+  html += '<div class="card"><div class="card-header"><span class="card-title">Account</span><span class="set-ver">Arcturus '+safe(APP_VERSION)+'</span></div><div class="card-body set-list">'
+    + '<div class="set-row"><div class="set-text">Signed in as <b>'+who+'</b>'+(admin?' · Admin':'')+'</div>'
+    + '<div class="set-actions"><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="loadFromSheet">↻ Refresh</button><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="signOut">Sign out</button></div></div>';
+  if (fine) {
+    const xon = crosshairOn();
+    html += '<div class="set-row"><div class="set-text">Crosshair cursor <span class="set-hint">This computer only</span></div>'
+      + '<div class="set-actions"><button type="button" id="xh-toggle" class="pe-toggle'+(xon?' on':'')+'" aria-pressed="'+xon+'" data-on-click="call" data-fn="toggleCrosshair">'+(xon?'On':'Off')+'</button></div></div>';
+  }
+  html += '</div></div>';
   html += platformsCardHTML();
   html += '<div class="card"><div class="card-header"><span class="card-title">Pillars</span></div><div class="card-body">'
-    + '<div class="set-text" style="margin-bottom:6px">Name your pillars, choose one of the five tones for each and hide the ones you do not use. The short name is what tags and filters show; it follows the name unless you change it. Renaming changes the label on every post that uses the pillar. Hiding one keeps its posts and only removes it from menus and filters.</div>';
+    + '<div class="set-text set-intro">Tags and filters show the short name. Renaming updates every post; hiding a pillar keeps its posts.</div>';
   settingsState.pillars.forEach(function(p){ html += pillarRowHTML(p); });
   html += '<div class="pe-foot"><button class="btn btn-primary" id="pe-save" data-on-click="call" data-fn="peSave" '+(settingsState.dirty?'':'disabled')+'>Save pillars</button>'
     + '<button class="btn btn-ghost" id="pe-reset" data-on-click="call" data-fn="peReset" '+(settingsState.dirty?'':'disabled')+'>Undo changes</button>'
@@ -4687,17 +4801,6 @@ function renderSettings() {
   if (admin) {
     html += '<div class="card" id="people-card">'+peopleInnerHTML()+'</div>';
   }
-  html += trackingCardHTML();
-  if (window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    const xon = crosshairOn();
-    html += '<div class="card"><div class="card-header"><span class="card-title">Pointer</span></div><div class="card-body"><div class="set-row">'
-      + '<div class="set-text"><b>Crosshair cursor.</b> The cross that follows your mouse. Switch it off to use your normal pointer. This is saved on this computer only.</div>'
-      + '<div class="set-actions"><button type="button" id="xh-toggle" class="pe-toggle'+(xon?' on':'')+'" aria-pressed="'+xon+'" data-on-click="call" data-fn="toggleCrosshair">'+(xon?'On':'Off')+'</button></div>'
-      + '</div></div></div>';
-  }
-  html += '<div class="card"><div class="card-header"><span class="card-title">About</span></div><div class="card-body"><div class="set-row">'
-    + '<div class="set-text"><b>Arcturus</b> <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3)">'+safe(APP_VERSION)+'</span></div>'
-    + '</div></div></div>';
   html += '</div></div>';
   return html;
 }
@@ -4885,7 +4988,7 @@ const BRIEF_SLIDES = [
   {k:"01 WELCOME", h:"Welcome to <em>Arcturus</em>.", p:"Your place to plan, write and track posts across LinkedIn, Instagram and TikTok. Here's what's worth knowing.", art:"welcome"},
   {k:"02 WRITE", h:"Every idea starts as a <em>draft</em>.", p:"Press N anywhere to start a post. Give it a pillar, write it, and add a photo brief so the shoot is planned before it's posted.", art:"write"},
   {k:"03 PLAN", h:"Drag posts onto the <em>calendar</em>.", p:"Ready posts without a date wait in the Unscheduled tray. Drag one onto a day to schedule it. Mark a post as under embargo and it's flagged so it never goes out before it's cleared.", art:"plan"},
-  {k:"04 TELEMETRY", h:"Set up telemetry <em>once</em>.", p:"Settings has a ready-made prompt for a daily Claude task. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
+  {logos:true, k:"04 TELEMETRY", h:"Set up telemetry <em>once</em>.", p:"The Telemetry page in the sidebar has a ready-made prompt for a daily Claude task. About 5 minutes to set up. Once it's running on your computer, it fills in views, likes and followers, and the Overview shows which posts and pillars are working.", art:"track"},
   {k:"05 MAKE IT YOURS", h:"Five pillars, five <em>tones</em>.", p:"Name your content pillars in Settings, pick a tone for each and hide the ones you don't use. You can watch this briefing again from Astronaut onboarding in the sidebar.", art:"pillars"}
 ];
 let tour = {on:false, phase:"", step:0, queued:false, ready:true, timer:null, raf:0, elapsed:0, last:0, paused:false, scrollT:0};
@@ -4895,7 +4998,7 @@ function briefHTML() {
   return '<div class="bf" id="bf" tabindex="-1" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-label="Arcturus briefing">'
     + '<div class="bf-bars">' + BRIEF_SLIDES.map(function(){ return '<span><i></i></span>'; }).join("") + '</div>'
     + '<div class="bf-slides" id="bf-slides">' + BRIEF_SLIDES.map(function(s, i){
-        return '<div class="bf-sl" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + BRIEF_SLIDES.length + '"><div class="bf-txt"><div class="bf-k">' + s.k + '</div><h2>' + s.h + '</h2><p>' + s.p + '</p></div><div class="bf-art">' + BRIEF_ART[s.art] + '</div></div>';
+        return '<div class="bf-sl" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + BRIEF_SLIDES.length + '"><div class="bf-txt"><div class="bf-k">' + s.k + '</div><h2>' + s.h + '</h2><p>' + s.p + '</p>' + (s.logos ? '<div class="bf-logos">' + ["linkedin","instagram","tiktok"].map(function(id, j){ return '<span style="animation-delay:' + (0.55 + j * 0.15).toFixed(2) + 's">' + platformBadge(id, 34) + '</span>'; }).join("") + '</div>' : '') + '</div><div class="bf-art">' + BRIEF_ART[s.art] + '</div></div>';
       }).join("") + '</div>'
     + '<div class="bf-foot"><button type="button" class="bf-btn" data-on-click="call" data-fn="tourSkip">Skip</button><span class="bf-paused" id="bf-paused" aria-live="polite"></span>'
     + '<div class="bf-row"><button type="button" class="bf-btn" id="bf-back" data-on-click="call" data-fn="tourBack">Back</button>'
@@ -5061,6 +5164,7 @@ const ACTIONS = {
   backdropPostNow: function(el, ev){ if (ev.target === el) dismissPostNow(); },
   backdropFeedback: function(el, ev){ if (ev.target === el) closeFeedback(); },
   backdropWelcome: function(el, ev){ if (ev.target === el) closeWelcome(); },
+  backdropRn: function(el, ev){ if (ev.target === el) dismissWhatsNew(); },
   postNowKey: function(el, ev){ if (ev.key === "Enter") { ev.preventDefault(); confirmPostNow(); } },
   reload: function(){ location.reload(); },
   signedOutGo: function(){ handleSessionEnded("You have signed out.", false); },
