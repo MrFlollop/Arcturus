@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Copy Arcturus to Cloudflare</title>
+<link rel="icon" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="copy.css">
+</head>
+<body>
+<main>
+  <p class="kicker" data-env>Arcturus</p>
+  <h1>Copy Arcturus to Cloudflare</h1>
+  <p>This copies everyone's posts, follower counts, Bin, pillars, platforms and tracking keys from the Apps Script Hub (the Google Sheet) into this Arcturus on Cloudflare. It only reads from Google: nothing in the Sheet is changed. Run it again whenever you want Cloudflare refreshed.</p>
+  <p class="warn">Running it replaces each copied person's posts on Cloudflare, so any test edits made here since the last copy are lost.</p>
+
+  <section class="card">
+    <h2>1. Sign in here</h2>
+    <p>With your Sunday Treat Google account. Only an Arcturus admin can use the copy tool.</p>
+    <div id="gbtn"></div>
+    <div id="meSay" class="status" role="status"></div>
+  </section>
+
+  <section class="card" id="nowCard" hidden>
+    <h2>On Cloudflare now</h2>
+    <div id="now" role="status">Checking</div>
+  </section>
+
+  <section class="card" id="hubCard" hidden>
+    <h2>2. Read the old Hub</h2>
+    <p>Your Google sign-in is used once more to sign in to the old Hub on Google, which then lists everyone in it. Needs Hub v8.5.0 or newer.</p>
+    <p><button id="hubBtn" class="btn" type="button">Read the Hub</button></p>
+    <div id="hubSay" class="status" role="status"></div>
+  </section>
+
+  <section class="card" id="whoCard" hidden>
+    <h2>3. Check who goes where</h2>
+    <p>Each person in the Hub is matched to their Sunday Treat email, which is how they sign in here. Untick anyone you do not want copied.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>In the Hub</th><th>Posts</th><th>Growth</th><th>Bin</th><th>Email on Cloudflare</th></tr></thead>
+      <tbody id="who"></tbody>
+    </table></div>
+    <p><button id="goBtn" class="btn" type="button">Copy now</button></p>
+    <div id="status" class="status" role="status"></div>
+    <div class="bar" hidden id="barWrap"><div id="bar"></div></div>
+    <ul id="steps"></ul>
+    <p><a id="open" class="btn ghost" href="./" hidden>Open Arcturus here</a></p>
+  </section>
+
+  <section class="card" id="liveCard" hidden>
+    <h2>Make this the real Arcturus</h2>
+    <p>Do this once, on the switch-over evening, after the final copy has been checked. From then on the copy tool is switched off for good, so the team's work here can never be overwritten.</p>
+    <div class="row">
+      <input id="liveWord" class="inp" type="text" placeholder="Type ARCTURUS IS LIVE" autocomplete="off">
+      <button id="liveBtn" class="btn" type="button">Switch the copy tool off</button>
+    </div>
+    <div id="liveSay" class="status" role="status"></div>
+  </section>
+</main>
+<script src="copy.js"></script>
+</body>
+</html>
