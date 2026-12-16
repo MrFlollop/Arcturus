@@ -29,6 +29,22 @@
       "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "arcturus-photos-playground" }],
       // Every night at 03:00 UTC: verdicts, emptying the bin after 30 days, expired sign-ins, and a backup copy into the bucket.
       "triggers": { "crons": ["0 3 * * *"] }
+    },
+    "live": {
+      "name": "arcturus",
+      "vars": {
+        "ENV": "live",
+        "ALLOWED_DOMAIN": "sundaytreat.com",
+        "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
+        "SUPER_ADMINS": "oliver.clubb@sundaytreat.com",
+        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec"
+      },
+      // Made by hand in the dashboard on 16 Dec 2026 with the location set to Western Europe.
+      "d1_databases": [{ "binding": "DB", "database_name": "arcturus-live", "database_id": "cb541797-ad26-4a9e-be1c-46945f22eaa1" }],
+      "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "arcturus-photos" }],
+      "triggers": { "crons": ["0 3 * * *"] },
+      // The real address. Until switch-over the page shows a REHEARSAL stripe (no "live_at" in the database yet).
+      "routes": [{ "pattern": "arcturus.sundaytreat.com", "custom_domain": true }]
     }
   }
 }
