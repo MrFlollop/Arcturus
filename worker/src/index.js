@@ -39,6 +39,8 @@ async function ping(env) {
     google_client_id: String(env.GOOGLE_CLIENT_ID || ''), google_domain: allowedDomain(env), photos: !!env.PHOTOS,
     // Where the copy tool reads from: the Apps Script Hub's web app address (public; every old page has it).
     copy_source: String(env.COPY_SOURCE || ''),
+    // Stage 4: the live Worker before Make live is a rehearsal, filled from the Hub, and the page says so.
+    rehearsal: envName(env) === 'live' && !(await env.DB.prepare(`SELECT value FROM meta WHERE key = 'live_at'`).first().catch(() => null)),
     // Only on a local test server (DEV_LOGIN_EMAIL in .dev.vars, never set on Cloudflare).
     dev_login: !!env.DEV_LOGIN_EMAIL
   };
