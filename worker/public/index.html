@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcxcCL2mUttXwe2xYMW3BjlJhOPtZYAXLaOPW5HPuGU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Bq/dZw8Z1i7mpZxgM2RDILjCPuqOVKqWyAd2J0Z7r8w=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <title>Arcturus</title>
@@ -243,7 +244,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="dat
 .cal-agenda-day-label{font-size:11px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:6px;padding:0 2px}
 .cal-agenda-day-label.today{color:var(--accent);font-weight:600}
 .cal-agenda-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;box-shadow:var(--shadow)}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   .sidebar{display:none}
   .app{padding-bottom:0}
   .main{width:100%}
@@ -381,7 +382,7 @@ a.btn{text-decoration:none}
 .passcode-box b.code{display:block;font-family:var(--font-mono);font-size:20px;letter-spacing:0.08em;color:var(--text);margin:6px 0 10px;word-break:break-all;user-select:all}
 .passcode-box p{font-size:12px;color:var(--text2);line-height:1.5}
 .add-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   .login-wrap{flex-direction:column}
   .login-main{align-items:flex-start;padding:24px 16px}
   .flow{grid-template-columns:minmax(0,1fr)}
@@ -485,7 +486,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 @keyframes spPulse{0%,100%{opacity:0.5}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.space *,.splash *,.fbx *{animation:none!important}}
 /* On phones the drifting layers stay still, so the soft edge of the star is drawn once and not on every frame */
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   .sp-sun .l,.sp-dust.da{animation:none}
   .sp-label{left:28px}
   .sp-cap{left:24px;right:24px;max-width:none;font-size:10px;letter-spacing:0.1em;bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -516,7 +517,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .sp-stage.s1{left:0;width:160px}.sp-stage.s2{left:30%;width:170px}.sp-stage.s3{left:62%;width:200px}
 .sp-stage em{display:block;font-style:normal;font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;color:var(--star)}
 .sp-stage span{display:block;font-size:15px;margin-top:6px;color:#F3E9DC}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   .sp-hero .star{width:80px;height:80px}
   .sp-word{font-size:24px}
   .sp-tag{font-size:21px}
@@ -552,7 +553,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .lg-btn:active{transform:scale(0.98)}
 .lg-btn:disabled{opacity:0.7;cursor:default}
 .lg-love{margin-top:22px;text-align:center;font-size:13px;line-height:1.5;color:#B7A892}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   .lg-card{padding:30px 22px 24px}
   .lg-word{font-size:22px}
 }
@@ -583,7 +584,7 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 @keyframes fbxTrail{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fbxRing{0%{transform:scale(0.4);opacity:0}15%{opacity:0.9}100%{transform:scale(2.4);opacity:0}}
 @keyframes fbxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){.fb-head{font-size:30px}.fbx-thanks{font-size:36px}}
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){.fb-head{font-size:30px}.fbx-thanks{font-size:36px}}
 @media (max-height:640px){.lg .sp-cap{display:none}}
 
 /* =================================================================
@@ -1015,6 +1016,25 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
 @media (min-width:601px) and (max-width:1100px) and (pointer:coarse){
   .lg-card{width:440px}
 }
+/* v10.2.1: an opened-out folding phone or a tablet now uses the phone layout (top bar, round menu button, one
+   scrolling column), like ST Hub, and spreads out a little where there is room. */
+@media (min-width:761px) and (max-width:1100px) and (pointer:coarse){
+  .stat4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* v10.2.1: on an opened-out folding phone or a tablet the page itself scrolls, like ST Hub. Safari only tucks its
+   own toolbars away when the page scrolls, and nothing stays pinned at the bottom: the signal line ends the page. */
+@media (min-width:601px) and (max-width:1100px) and (pointer:coarse){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:visible;overscroll-behavior:auto}
+  body{position:static;inset:auto}
+  .app{display:block;height:auto;min-height:100vh;overflow:visible;position:relative}
+  .app-space{position:fixed;left:0;top:0;bottom:0;right:0}
+  .main{display:block;overflow:visible;position:relative}
+  .view-enter,.editor-wrap{overflow:visible;min-height:0}
+  .content,.editor-form{position:static;inset:auto;overflow:visible;padding-bottom:12px!important}
+  .sheet-bar{position:static;height:auto!important;padding:6px 16px calc(100px + env(safe-area-inset-bottom))!important}
+  .speed-dial{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 /* v10: tracking states */
 .nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
@@ -1190,7 +1210,7 @@ body.is-rehearsal::before{content:"REHEARSAL  ·  COPY OF YOUR REAL POSTS  ·  C
 .tr-lock{position:absolute;inset:0;z-index:2;cursor:not-allowed}
 
 @media (max-width:1000px){.hud-s{display:none}}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   :root{--sidebar-w:0px}
   .app-space{left:0}
   .topbar{padding:max(24px,env(safe-area-inset-top)) 16px 0;align-items:center;flex-wrap:nowrap}
@@ -1230,7 +1250,7 @@ body.is-rehearsal::before{content:"REHEARSAL  ·  COPY OF YOUR REAL POSTS  ·  C
 /* v9.2.1: phone fixes (slim status bar, Filters button, editor Back and Delete, 360px header) */
 .lib-fbtn{display:none}
 .lib-fpanel{display:contents}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){
   /* status bar: one slim row, icon-only refresh, menu button sits clear above it */
   .sheet-bar{flex-wrap:nowrap;min-height:0;height:auto;padding:6px 14px calc(6px + env(safe-area-inset-bottom));gap:8px}
   .sheet-bar .sg-text{white-space:nowrap;font-size:12px;flex:1;min-width:0}
@@ -1269,7 +1289,7 @@ body.is-rehearsal::before{content:"REHEARSAL  ·  COPY OF YOUR REAL POSTS  ·  C
 }
 
 /* v9.2.1: unfolded foldable (about 904 x 640): icon rail, two-column dashboard, two-column editor */
-@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:760px){
+@media (min-width:861px) and (max-width:1100px) and (max-height:760px) and (pointer:fine){
   :root{--sidebar-w:76px}
   .sidebar-logo{padding:18px 0 6px;text-align:center}
   .sidebar-logo-name{justify-content:center;font-size:0;gap:0;letter-spacing:0}
@@ -1354,20 +1374,44 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .wn-brand .star{width:26px;height:26px}
 }
 /* the foldable rail: phone-sized headline rules above must not undo the rail */
-@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse){
-  .topbar{height:calc(var(--header-h) + 18px)}
-  .content.is-ov > .ov-greet{font-size:clamp(26px,3.6vw,32px)}
-  .view-h1,.view-h1.big{margin-top:6px}
+/* v10.2.1: unfolded foldable tidy (Oli, 17 Dec): the telemetry light sits on its icon so the rail stays centred,
+   the Last transmission card drops its empty divider, and short (sideways) screens get tighter spacing */
+@media (min-width:861px) and (max-width:1100px) and (max-height:760px) and (pointer:fine){
+  .sidebar .nav-item{position:relative}
+  .sidebar .nav-tdot{position:absolute;top:8px;left:calc(50% + 6px);margin:0}
+  .sb-panel .nav-item.tour{height:auto;margin-bottom:4px}
+  .content.is-ov > .lt{flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+  .content.is-ov > .stat4{align-self:start}
+  .content.is-ov > .ov-row{display:contents}
+  .content.is-ov > .ov-row > .ov-chart{grid-column:2;grid-row:2}
+  .content.is-ov > .ov-row > .ov-next{grid-column:2;grid-row:3;align-self:start}
+  .content.is-ov > .lt .lt-div{display:none}
+  .content.is-ov > .lt .lt-main{min-width:0;flex:1 1 100%}
+  .content.is-ov > .lt .lt-orb{width:44px;height:44px}
+  .content.is-ov > .lt .lt-orb .r2{inset:11px}
+  .content.is-ov > .lt .lt-orb .r3{inset:19px}
+  .content.is-ov > .lt .lt-post{flex:1 1 100%}
 }
+@media (min-width:861px) and (max-width:1100px) and (max-height:640px) and (pointer:fine){
+  .sidebar-logo{padding:10px 0 2px}
+  .sidebar-new{padding:6px 12px}
+  .sidebar-new .btn{padding:9px 0}
+  .sidebar-nav{padding:0 8px}
+  .nav-item,.sb-panel .nav-item,.sb-panel .nav-item.tour{padding:9px 0!important}
+  .sb-panel{margin:6px 8px 8px;padding:4px 0;gap:0}
+  .user-block{margin-top:2px;padding:4px 0}
+  .user-avatar{width:30px;height:30px;font-size:11px}
+  .topbar{padding-top:calc(12px + env(safe-area-inset-top))!important;height:calc(var(--header-h) + 8px + env(safe-area-inset-top))!important}
+  .content.is-ov > .ov-greet{margin:0 0 2px;font-size:26px}
+  .content.is-ov{gap:10px 14px}
+  .content.is-ov > .lt{padding:12px 16px;gap:10px}
+  .content.is-ov > .lt .lt-big .lt-hl{font-size:24px}
+  .content.is-ov > .stat4 .stat-card{padding:10px 14px}
+  .content.is-ov > .stat4 .stat-value{font-size:22px}
+  .view-h1,.view-h1.big{font-size:26px;margin-top:2px}
+}
+
 /* narrow unfolded (about 640px upright): one column so nothing is squeezed */
-@media (min-width:601px) and (max-width:760px) and (min-height:480px) and (pointer:coarse){
-  .content.is-ov{display:block}
-  .post-grid{grid-template-columns:minmax(0,1fr)}
-  .editor-form{display:block}
-  .editor-form > :nth-child(7){display:block}
-  .editor-form > :nth-child(7) textarea{min-height:240px}
-  .stat4{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 /* TOUCH PERFORMANCE: the sky is drawn from still gradients. The live version used full-screen fractal-noise filters,
    blend modes, masks, blurred 1100px discs and background blur, which is what made iPhone and the foldable slow. */
 @media (hover:none) and (pointer:coarse){
@@ -1398,18 +1442,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .sidebar-logo{padding-top:calc(40px + env(safe-area-inset-top))}
   .topbar{padding-top:calc(30px + env(safe-area-inset-top))}
 }
-@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse){
-  .sidebar-logo{padding-top:calc(18px + env(safe-area-inset-top))}
-  .topbar{padding-top:calc(22px + env(safe-area-inset-top));height:calc(var(--header-h) + 18px + env(safe-area-inset-top))}
-}
 /* v9.2.7: keyboard hints (1 to 4 on the menu, Esc on Back). Only on screens with a mouse or trackpad, and not on
    the slim icon rail. */
 .kbd{display:none;margin-left:auto;font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.04em;line-height:1.5;color:#B7A892;border:1px solid rgba(255,200,160,0.28);border-radius:4px;padding:0 6px}
 .btn .kbd{margin-left:6px}
 .btn-primary .kbd{color:#140E0A;border-color:rgba(20,14,10,0.35)}
 @media (hover:hover) and (pointer:fine){.kbd{display:inline-block}}
-@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:760px){.nav-item .kbd{display:none}}
-@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse){.kbd{display:none!important}}
+@media (min-width:861px) and (max-width:1100px) and (max-height:760px) and (pointer:fine){.nav-item .kbd{display:none}}
+@media (max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse){.kbd{display:none!important}}
 /* v9.2.9: release notes history. The latest release is marked, then a clear line, then every earlier release. */
 .wn-latest{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
 .wn-latest b{font-weight:600;font-size:22px;color:#FFF3E0}
@@ -1498,7 +1538,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.2.0";
+const APP_VERSION = "v10.2.1";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1844,6 +1884,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.2.1", date:"17 Dec 2026", signOut:false, items:[
+    {i:"layers", t:"Made for a folding phone.", d:"Opened out, a folding phone or a tablet now gets the easy phone layout, like ST Hub: a top bar, the round menu button and one page that scrolls, so Safari tucks its buttons away. Arcturus also opens full screen from a Home Screen icon. If yours still shows Safari, remove the icon and add it again."}
+  ]},
   {version:"v10.2.0", date:"17 Dec 2026", signOut:false, items:[
     {i:"chart", t:"Fairer verdicts.", d:"Each verdict now weighs reach as well as engagement, both against your usual post on that platform. A post seen by far more people than usual is no longer marked Weak. Hover a verdict in Results, or open the post, to see both numbers. Past verdicts have been worked out again."},
     {i:"library", t:"Tidy your drafts.", d:"The Library has a Tidy tab that sorts your drafts into possible duplicates, drafts untouched for two months, and thin LinkedIn drafts. Keep, Park, Merge or Bin each one, with Undo. Parked posts leave your lists and calendar but stay searchable under Parked."}
@@ -3834,7 +3877,7 @@ function calCardHTML(post) {
 }
 // Mobile gets a genuinely different layout: an agenda list, one row per day that has something, tap-to-reschedule
 // instead of drag (touch drag-and-drop across a scrolling list is unreliable).
-const PHONE_MQ = "(max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse)";
+const PHONE_MQ = "(max-width:600px), (max-width:860px) and (pointer:fine), (max-height:479px) and (pointer:coarse), (max-width:1100px) and (pointer:coarse)";
 function isMobileViewport() {
   return window.matchMedia ? window.matchMedia(PHONE_MQ).matches : window.innerWidth <= 600;
 }
@@ -4471,7 +4514,8 @@ function currentViewKey() {
 }
 function grabScroll() {
   const el=document.querySelector("#main-area .content, #main-area .editor-form");
-  return el?{key:lastViewKey,top:el.scrollTop}:null;
+  const se=document.scrollingElement;
+  return el?{key:lastViewKey,top:el.scrollTop,win:se?se.scrollTop:0}:null;
 }
 function renderMainInner() {
   const main=document.getElementById("main-area");if(!main)return;
@@ -4508,6 +4552,8 @@ function renderMainInner() {
     const el=main.querySelector(".content, .editor-form");
     if(el) el.scrollTop=snap.top;
   }
+  if(!arrived&&snap&&snap.key===key&&snap.win>0) window.scrollTo(0,snap.win);
+  else if(arrived&&document.scrollingElement&&document.scrollingElement.scrollTop>0) window.scrollTo(0,0);
 }
 function showCrash(err) {
   hideSplash();
