@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DxCi08bEGc+7NcK7lJKhKzJ7jwz8i/Tt/gZPbvWM8Zw=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u93RfsIDSwJi5imSVbxYEt5qHolCPtOCKb2XGUFCAWk=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -1463,7 +1463,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.0.0";
+const APP_VERSION = "v10.0.1";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1809,6 +1809,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.0.1", date:"17 Dec 2026", signOut:false, items:[
+    {i:"spark", t:"Telemetry sets itself up.", d:"Paste your telemetry prompt into a new Claude chat and Claude now creates the daily task for you, then does a first run so you can check it works."}
+  ]},
   {version:"v10.0.0", date:"9 Dec 2026", items:[
     {i:"lock", t:"Sign in with Google.", d:"Use the Google button and your Sunday Treat account. No more usernames or passcodes, and anyone in the team can have their own Arcturus."},
     {i:"spark", t:"A new home on Cloudflare.", d:"Arcturus and your posts now live on Cloudflare, which makes loading and saving quicker. Everything you wrote has come across."}
@@ -4757,6 +4760,12 @@ function trackingPrompt() {
   const L = [];
   L.push("You are my daily social tracking assistant for Arcturus, my content dashboard. Each day you collect the latest numbers from my own social accounts and send them to Arcturus, so my dashboard stays up to date. Work carefully and do only what is listed below.");
   L.push("");
+  L.push("FIRST TIME ONLY: SET UP THE SCHEDULE");
+  L.push("If you are reading this in an ordinary chat, not as a scheduled task that is already running, set it up first:");
+  L.push("1. Create a scheduled task named \"Arcturus telemetry\" that runs every day at 9:00 am, with this whole message as its prompt, word for word. Use your scheduled task tool if you have one. If you do not, tell me exactly where to click in the Claude desktop app to make it, and stop there.");
+  L.push("2. Once the task is saved, do one run now by following the steps below, so I can check it works.");
+  L.push("When this runs as the scheduled task, skip this section and start at STEP 0.");
+  L.push("");
   L.push("MY DETAILS");
   L.push("- Name: " + name);
   L.push("- Platforms to track: " + enabledPlatforms().map(function(p){ return p.label; }).join(", "));
@@ -5096,7 +5105,7 @@ function teleSlides() {
     {k:"03 COPY THE PROMPT", h:"Copy your <em>prompt</em>.", p:"It already holds your personal telemetry address, so there is nothing to fill in. Treat it like a password: the key inside can only add numbers to your own posts.", extra:'<div class="tt-dur">UNDER A MINUTE</div>',
       artHTML:'<div class="tt-prompt"><textarea readonly rows="9" id="track-prompt" data-on-focus="focusSelect" aria-label="Your Claude scheduled-task prompt">' + safe(trackingPrompt()) + '</textarea>'
         + '<button type="button" class="bf-btn bf-next tt-copy" data-on-click="copyTracking" ' + (ready ? '' : 'disabled') + '><span>' + (ready ? 'Copy prompt' : 'Key not ready yet. Ask Oli.') + '</span></button></div>'},
-    {k:"04 SCHEDULE IT", h:"Make a daily task in <em>Claude</em>.", p:"Open the Claude desktop app and create a new scheduled task. Paste the prompt in, set it to repeat every day, and pick a time your computer is usually on, like 9am. Save it.", extra:'<div class="tt-dur">ABOUT 2 MINUTES</div>', art:TELE_ART.task},
+    {k:"04 SCHEDULE IT", h:"Make a daily task in <em>Claude</em>.", p:"Open the Claude desktop app and paste the prompt into a new chat. Claude sets up the daily task for you and does a first run. Or make the scheduled task yourself: paste the prompt in, set it to every day at a time your computer is usually on, like 9am, and save it.", extra:'<div class="tt-dur">ABOUT 2 MINUTES</div>', art:TELE_ART.task},
     {k:"05 TEST IT", h:"Run it once, then <em>Refresh</em>.", p:"Run the task by hand and let it finish. Then press Refresh in Arcturus: your published posts show their numbers and the Telemetry light in the sidebar turns green. After that it runs every day on its own.", extra:'<div class="tt-dur">ABOUT 2 MINUTES</div>', art:BRIEF_ART.track}
   ];
 }
