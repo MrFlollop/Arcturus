@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u93RfsIDSwJi5imSVbxYEt5qHolCPtOCKb2XGUFCAWk=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EXnDZqKLXm6OPio/AhjgtM11EqFbGSci/muI8/Lp/UA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -236,7 +236,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="dat
 .cal-card img{width:10px;height:10px;flex-shrink:0}
 .cal-tray{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
 .cal-tray-cards{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.cal-tray-card{padding:8px 12px;border-radius:20px;border:1.5px dashed var(--border2);background:var(--bg2);font-size:12px;cursor:grab;display:flex;align-items:center;gap:6px;transition:all 0.15s var(--ease)}
+.cal-tray-card{padding:8px 12px;border-radius:20px;border:1.5px solid var(--border2);background:var(--bg2);font-size:12px;cursor:grab;display:flex;align-items:center;gap:6px;transition:all 0.15s var(--ease)}
 .cal-tray-card:active{cursor:grabbing}
 .cal-tray.drag-over{border-color:var(--accent);background:#C25B3F08}
 .cal-agenda-day{margin-bottom:18px}
@@ -688,6 +688,14 @@ body.calm-ed .sb-panel{background:rgba(40,28,22,0.92)!important}
 .post-card-body{font-weight:300;color:#D8CBB8}
 .cal-cell.today{border-color:rgba(255,138,61,0.8);background:rgba(255,106,43,0.16);box-shadow:0 0 18px rgba(255,106,43,0.22)}
 .cal-cell.drag-over,.cal-tray.drag-over{border-color:var(--accent2);background:rgba(255,106,43,0.18)}
+/* v10.0.2: make a calendar drag obvious on desktop. Every day lights up faintly as a target, the day under the
+   pointer glows with "Move here", the post being moved fades in place, and a clear pill follows the pointer. */
+body.cal-dragging .cal-cell{border-color:rgba(255,138,61,0.32)}
+body.cal-dragging .cal-cell.drag-over{position:relative;border-color:#FF8A3D;border-width:1.5px;background:rgba(255,106,43,0.26);box-shadow:0 0 0 1px rgba(255,138,61,0.5),0 0 22px rgba(255,106,43,0.35)}
+body.cal-dragging .cal-cell.drag-over::after{content:"Move here";position:absolute;right:6px;bottom:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#FFD9B8;pointer-events:none}
+body.cal-dragging .cal-tray{border-color:rgba(255,138,61,0.32)}
+.cal-card.dragging,.cal-tray-card.dragging{opacity:.3}
+.cal-ghost{position:fixed;top:-200px;left:-400px;max-width:240px;padding:7px 12px;border-radius:16px;background:#FF6A2B;color:#140E0A;font-family:var(--font-body);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.45);pointer-events:none;z-index:9999}
 .cal-cell-date{color:var(--text2)}
 .cal-agenda-day-label.today{color:var(--accent2)}
 .cal-tray-card{background:var(--bg2);border-color:var(--border2)}
@@ -1463,7 +1471,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.0.1";
+const APP_VERSION = "v10.0.2";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1809,6 +1817,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.0.2", date:"17 Dec 2026", signOut:false, items:[
+    {i:"calendar", t:"Clearer calendar moves.", d:"When you drag a post on the calendar, its title follows your pointer, the day underneath lights up with Move here, and a note confirms the new date."}
+  ]},
   {version:"v10.0.1", date:"17 Dec 2026", signOut:false, items:[
     {i:"spark", t:"Telemetry sets itself up.", d:"Paste your telemetry prompt into a new Claude chat and Claude now creates the daily task for you, then does a first run so you can check it works."}
   ]},
@@ -3625,12 +3636,43 @@ function renderCalendarDesktop() {
 function handleCalDrop(evt,dateStr,cell) {
   evt.preventDefault();
   if(cell) cell.classList.remove("drag-over");
-  if(!draggedPostId) return;
+  if(!draggedPostId) { calDragEnd(); return; }
   updateSuggestedDate(draggedPostId,dateStr);
   draggedPostId=null;
+  calDragEnd();
+  const d=new Date(dateStr+"T12:00:00");
+  if(!isNaN(d.getTime())) showToast("Moved to "+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}));
 }
+// v10.0.2: desktop drag feedback. The browser's own drag picture of a glass card can come out almost invisible,
+// so a solid pill with the post's title follows the pointer instead, and the page shows where it can land.
+function calDragStart(el, ev, id) {
+  draggedPostId = id;
+  const dt = ev.dataTransfer;
+  if (dt) {
+    dt.effectAllowed = "move";
+    try { dt.setData("text/plain", id); } catch(e) {}
+    const post = state.posts.find(function(p){ return p.id === id; });
+    let g = document.getElementById("cal-ghost");
+    if (!g) { g = document.createElement("div"); g.id = "cal-ghost"; g.className = "cal-ghost"; document.body.appendChild(g); }
+    g.textContent = (post && post.title) || "Untitled";
+    try { dt.setDragImage(g, 14, 14); } catch(e) {}
+  }
+  setTimeout(function(){ el.classList.add("dragging"); document.body.classList.add("cal-dragging"); }, 0);
+}
+function calMarkTarget(el) {
+  if (el.classList.contains("drag-over")) return;
+  document.querySelectorAll(".cal-cell.drag-over").forEach(function(c){ if (c !== el) c.classList.remove("drag-over"); });
+  el.classList.add("drag-over");
+}
+function calDragEnd() {
+  document.body.classList.remove("cal-dragging");
+  document.querySelectorAll(".cal-cell.drag-over,.cal-tray.drag-over").forEach(function(c){ c.classList.remove("drag-over"); });
+  document.querySelectorAll(".cal-card.dragging,.cal-tray-card.dragging").forEach(function(c){ c.classList.remove("dragging"); });
+}
+document.addEventListener("dragend", calDragEnd);
 function handleTrayDrop(evt) {
   evt.preventDefault();
+  calDragEnd();
   document.getElementById("cal-tray").classList.remove("drag-over");
   if(!draggedPostId) return;
   const post=state.posts.find(function(p){return p.id===draggedPostId;});
@@ -5322,9 +5364,9 @@ const ACTIONS = {
   trayOver: function(el, ev){ ev.preventDefault(); $("cal-tray").classList.add("drag-over"); },
   trayLeave: function(){ $("cal-tray").classList.remove("drag-over"); },
   trayDrop: function(el, ev){ handleTrayDrop(ev); },
-  dragPost: function(el, ev, d){ draggedPostId = d.a; ev.dataTransfer.effectAllowed = "move"; try { ev.dataTransfer.setData("text/plain", d.a); } catch(e) {} },
-  cellOver: function(el, ev){ ev.preventDefault(); el.classList.add("drag-over"); },
-  cellLeave: function(el){ el.classList.remove("drag-over"); },
+  dragPost: function(el, ev, d){ calDragStart(el, ev, d.a); },
+  cellOver: function(el, ev){ ev.preventDefault(); if (ev.dataTransfer) ev.dataTransfer.dropEffect = "move"; calMarkTarget(el); },
+  cellLeave: function(el, ev){ if (ev.relatedTarget && el.contains(ev.relatedTarget)) return; el.classList.remove("drag-over"); },
   calDrop: function(el, ev, d){ handleCalDrop(ev, d.a, el); },
   urlModalClose: function(){ state.showUrlModal = false; render(); },
   pubDateCancel: function(){ editorState.editingPublishedDate = false; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
