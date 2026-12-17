@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9aNkkwrd0OgWNwIKna+jEqhtO3cqpmoIoWAt2D4Qoao=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcxcCL2mUttXwe2xYMW3BjlJhOPtZYAXLaOPW5HPuGU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -207,7 +207,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="dat
 .pillar-bar-fill{height:100%;border-radius:4px}
 .pillar-bar-val{font-size:11px;font-family:var(--font-mono);color:var(--text3);text-align:right}
 /* RESULTS */
-.res-head,.res-row{display:grid;grid-template-columns:92px 22px minmax(0,1fr) 64px 56px 62px 52px 56px 84px;gap:10px;align-items:center;padding:10px 14px}
+.res-head,.res-row{display:grid;grid-template-columns:92px 22px minmax(0,1fr) 64px 56px 62px 52px 56px 128px;gap:10px;align-items:center;padding:10px 14px}
 .res-head{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);font-family:var(--font-mono);border-bottom:1px solid var(--border)}
 .res-head span.r{text-align:right}
 .res-row{border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s var(--ease)}
@@ -218,7 +218,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator,input[type="dat
 .res-metrics{display:contents}
 .res-num{font-family:var(--font-mono);font-size:12px;text-align:right;color:var(--text)}
 .res-num.muted{color:var(--text3)}
-.res-status{display:flex;justify-content:flex-end}
+.res-status{display:flex;justify-content:flex-end;white-space:nowrap}
 .res-note{font-size:10px;color:var(--text3);font-family:var(--font-mono);margin-top:12px;line-height:1.6}
 /* CALENDAR */
 .cal-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -1425,6 +1425,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lg-hint{margin-top:12px;text-align:center;font-size:13px;color:#B7A892}
 .lg-play{margin-bottom:14px;text-align:center;font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;color:#FF8A3D}
 body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT THE REAL ARCTURUS";position:fixed;top:0;left:0;right:0;z-index:9999;height:22px;line-height:22px;text-align:center;font:700 11px/22px var(--font-mono);letter-spacing:0.18em;white-space:nowrap;overflow:hidden;color:#140E0A;background:repeating-linear-gradient(135deg,#FF8A3D 0 12px,#F5C26B 12px 24px);pointer-events:none}
+/* 10.2.0: Library Tidy */
+.lib-mode{display:inline-flex;border:1px solid var(--border2);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.lib-mode button{font:500 13px var(--font-body);padding:8px 16px;min-height:38px;background:transparent;color:var(--text2);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lib-mode button.on{background:var(--accent);color:#140E0A;font-weight:600}
+.lib-mode b,.tidy-n{font:500 11px var(--font-mono);background:rgba(255,236,216,.14);border-radius:10px;padding:1px 7px}
+.lib-mode button.on b,.status-filter-chip.on .tidy-n{background:rgba(20,14,10,.18)}
+.tidy-hint{font-size:13px;color:var(--text2);margin:0 0 14px;max-width:72ch;line-height:1.55}
+.tidy-list{display:grid;gap:10px;max-width:920px}
+.tidy-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,236,216,.14)}
+.tidy-title{display:block;background:none;border:0;padding:0;margin:0 0 8px;text-align:left;color:var(--text);font:600 14px/1.35 var(--font-body);cursor:pointer}
+.tidy-title:hover{color:var(--accent)}
+.tidy-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:11px var(--font-mono);color:var(--text3)}
+.tidy-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tidy-acts .btn{min-height:38px}
+.tidy-bin{color:#FF8A7A}
+.tidy-why{font:11px var(--font-mono);color:#F5C26B;margin-bottom:10px}
+.tidy-opts{display:grid;gap:8px}
+.tidy-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text);cursor:pointer;font:inherit}
+.tidy-opt.on{border-color:var(--accent);background:rgba(255,106,43,.08)}
+.tidy-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border2);flex:none;margin-top:2px}
+.tidy-opt.on .tidy-radio{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 45%,transparent 50%)}
+.tidy-opt-body{display:grid;gap:6px;min-width:0}
+.tidy-opt-title{font:600 13.5px/1.35 var(--font-body)}
+.tidy-undo{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:#1b1520;color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;font-size:13px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .25s var(--ease);max-width:calc(100vw - 32px);z-index:210}
+.tidy-undo.show{transform:translate(-50%,0)}
+.verdict-why{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+@media (prefers-reduced-motion:reduce){.tidy-undo{transition:none}}
 </style>
 </head>
 <body>
@@ -1471,7 +1498,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.1.0";
+const APP_VERSION = "v10.2.0";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1817,6 +1844,10 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.2.0", date:"17 Dec 2026", signOut:false, items:[
+    {i:"chart", t:"Fairer verdicts.", d:"Each verdict now weighs reach as well as engagement, both against your usual post on that platform. A post seen by far more people than usual is no longer marked Weak. Hover a verdict in Results, or open the post, to see both numbers. Past verdicts have been worked out again."},
+    {i:"library", t:"Tidy your drafts.", d:"The Library has a Tidy tab that sorts your drafts into possible duplicates, drafts untouched for two months, and thin LinkedIn drafts. Keep, Park, Merge or Bin each one, with Undo. Parked posts leave your lists and calendar but stay searchable under Parked."}
+  ]},
   {version:"v10.1.0", date:"17 Dec 2026", signOut:false, items:[
     {i:"lock", t:"ST Hub looks after access.", d:"Who can use Arcturus is now set in ST Hub, under People and access, the same as BOARD. Nothing changes for you if you already use Arcturus."}
   ]},
@@ -2075,6 +2106,7 @@ const STATUSES = [
   {id:"draft",label:"Drafting",color:"#F5C26B"},
   {id:"ready",label:"Ready",color:"#8FD0A5"},
   {id:"published",label:"Published",color:"#9AA3B2"},
+  {id:"parked",label:"Parked",color:"#B3A7C9"},   // 10.2.0: set from Tidy. Out of the lists and calendar, still searchable.
 ];
 // Every platform Arcturus knows. Which ones a person sees is decided by their profile (see enabledPlatforms).
 const PLATFORMS_DEF = [
@@ -2209,6 +2241,7 @@ async function sheetRead() {
   const data = await hubCall("read");
   if (data.profile) applyProfile(data.profile);
   state.trackedAt = data.tracked_at || "";
+  if (data.tidy && typeof data.tidy === "object") state.tidy = data.tidy;
   return data;
 }
 
@@ -2357,6 +2390,7 @@ function showToast(msg,isError) {
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className="toast";},3000);
 }
 function navigate(view,id) {
+  tidyFlush();
   // Leaving the editor (or switching to a different post): save anything pending first,
   // then clear editorState so the next editor open always starts from the stored post.
   if(state.view==="editor" && (view!=="editor" || (id && id!==editorState._postId))){
@@ -2599,7 +2633,7 @@ function normalisePost(p) {
   const body = p.body || p.body_linkedin || p.body_instagram || p.body_threads || p.notes || "";
   const post_url = p.post_url || p.linkedin_url || "";
   // v8: the Idea status is gone, so any leftover idea (or blank) becomes Drafting
-  const status = (p.status==="ready"||p.status==="published") ? p.status : "draft";
+  const status = (p.status==="ready"||p.status==="published"||p.status==="parked") ? p.status : "draft";
   return Object.assign({},p,{platform:platform,body:body,post_url:post_url,status:status,photo_brief:p.photo_brief||"",embargoed:parseBool(p.embargoed)});
 }
 // v9.2: when the last posts are already on this device (warm), they are shown straight away and the Hub refreshes them.
@@ -3292,6 +3326,8 @@ function resultRowHTML(p) {
   else if(tracking) status=metricsStatusTag(p);
   else if(p.verdict) status=verdictBadge(p.verdict);
   else status='<span class="tag" style="background:#9AA3B222;color:#9AA3B2">No data</span>';
+  const why=scoreText(p);
+  if(why) status='<span title="'+safe(why+" against your usual "+getPlatformDef(p.platform).label+" post")+'">'+status+'</span>';
   return '<div class="res-row" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+p.id+'">'
     + '<span class="res-date">'+formatDate(p.published_at)+'</span>'
     + '<span class="res-badge">'+platformBadge(p.platform,18)+'</span>'
@@ -3359,7 +3395,7 @@ function renderResults() {
     list.forEach(function(p){ html += resultRowHTML(p); });
     html += '</div>';
   }
-  html += '<div class="res-note">Transmitting posts are still receiving telemetry, so their numbers show in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, compared with that platform\'s own recent average.</div>';
+  html += '<div class="res-note">Transmitting posts are still receiving telemetry, so their numbers show in grey. Each post gets its verdict '+METRICS_LOCK_DAYS+' days after publishing, from two measures against your usual post on that platform (the median of the ten before it): reach (views) and engagement (likes, comments and shares per view). Hover a verdict to see both.</div>';
   html += '</div>';
   return html;
 }
@@ -3380,15 +3416,16 @@ function setStatusFilter(id) { state.statusFilter=id; renderMain(); }
 function statusFilterMatches(p) {
   const f=state.statusFilter;
   if(f==="all") return true;
-  if(f==="unposted") return p.status!=="published";
+  if(f==="unposted") return p.status!=="published"&&p.status!=="parked";
   return p.status===f;
 }
 function renderLibrary() {
+  if(state.libMode==="tidy") return renderTidy();
   let filtered=state.posts.filter(function(p){
     if(isSystemRow(p)) return false;
     if(state.filterPillar&&p.pillar!==state.filterPillar)return false;
     if(state.filterPlatform&&p.platform!==state.filterPlatform)return false;
-    if(!statusFilterMatches(p))return false;
+    if(!statusFilterMatches(p) && !(state.search && p.status==="parked" && state.statusFilter==="unposted"))return false;
     if(state.search){
       const q=state.search.toLowerCase();
       return (p.title||"").toLowerCase().indexOf(q)!==-1||(p.body||"").toLowerCase().indexOf(q)!==-1;
@@ -3402,7 +3439,7 @@ function renderLibrary() {
   const mainPosts=filtered.filter(function(p){ return !inEmbargoGroup(p); });
   const embargoedReady=filtered.filter(inEmbargoGroup);
   const realPostCount=state.posts.filter(function(p){return !isSystemRow(p);}).length;
-  let html = '<div class="content">'
+  let html = '<div class="content">' + libModeHTML(tidyCount())
     + '<div class="filters">'
     + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">';
   const activeFilters=(state.filterPillar?1:0)+(state.filterPlatform?1:0);
@@ -3460,6 +3497,282 @@ function renderLibrary() {
   }
   html += '</div>';
   return html;
+}
+
+// ── TIDY (10.2.0) ──────────────────────────────────────────────────
+// A second mode of the Library. Drafts are sorted into three piles, each post in one pile only:
+//   Possible duplicates: same platform, titles sharing most of their words (or "(copy)" posts left by a save clash)
+//   Not touched in 2 months: drafts and Ready posts with no edit for TIDY_STALE_DAYS
+//   Thin: LinkedIn drafts under TIDY_THIN_WORDS words (short Instagram and TikTok captions are normal)
+// Keep hides a post from Tidy for 60 days; Park sets the new Parked status; Merge folds the other posts' words into
+// the one kept and bins the rest; Bin is the normal Bin. Each action waits TIDY_UNDO_MS for Undo before it is sent.
+const TIDY_STALE_DAYS = 60, TIDY_THIN_WORDS = 20, TIDY_KEEP_DAYS = 60, TIDY_UNDO_MS = 6000;
+const TIDY_STOP = ["the","and","for","with","our","you","your","from","this","that","are","was","not","what","how","why","about","into","its","his","her","new","all","post","photo","photos","pic","pics"];
+const TIDY_PILES = [
+  {id:"dup", label:"Possible duplicates", hint:"Choose the one to keep, then Merge: the others' words and photo briefs are added to it, and they go to the Bin. If they are different posts, choose Not duplicates and they won't be paired again."},
+  {id:"stale", label:"Not touched in 2 months", hint:"Your longest-waiting drafts, longest first. Keep the ones you still believe in. Park the rest: they leave your lists and calendar but stay searchable under Parked."},
+  {id:"thin", label:"Thin", hint:"LinkedIn drafts with under "+TIDY_THIN_WORDS+" words. Keep one to work on it, or Bin it if the idea has gone."}
+];
+let tidyPending = null, tidyTimer = null;
+function tidyData() {
+  if (!state.tidy || typeof state.tidy !== "object") state.tidy = {kept:{}, pairs:[]};
+  if (!state.tidy.kept || typeof state.tidy.kept !== "object") state.tidy.kept = {};
+  if (!Array.isArray(state.tidy.pairs)) state.tidy.pairs = [];
+  return state.tidy;
+}
+function tidyIsKept(p) {
+  const at = tidyData().kept[p.id];
+  return !!at && (Date.now() - new Date(at).getTime()) < TIDY_KEEP_DAYS * 864e5;
+}
+function tidyWords(title) {
+  return String(title || "").toLowerCase()
+    .replace(/\(copy\)/g, " ").replace(/\bfor (insta(gram)?|linkedin|tiktok|ig|li)\b/g, " ")
+    .replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
+    .map(function(w){ return w.length > 3 ? w.replace(/s$/, "") : w; })
+    .filter(function(w, i, all){ return w.length > 2 && TIDY_STOP.indexOf(w) === -1 && all.indexOf(w) === i; });
+}
+function tidyPairKey(a, b) { return [String(a), String(b)].sort().join("|"); }
+function tidyLooksSame(a, b) {
+  if (a.platform !== b.platform) return false;
+  if (tidyData().pairs.indexOf(tidyPairKey(a.id, b.id)) !== -1) return false;
+  const copy = /\(copy\)/i.test(a.title || "") || /\(copy\)/i.test(b.title || "");
+  if (a.status === "published" || b.status === "published") { if (!copy) return false; }
+  const wa = tidyWords(a.title), wb = tidyWords(b.title);
+  if (!wa.length || !wb.length) return false;
+  if (wa.join(" ") === wb.join(" ")) return true;
+  let both = 0;
+  wa.forEach(function(w){ if (wb.indexOf(w) !== -1) both++; });
+  return both >= 2 && both / Math.min(wa.length, wb.length) >= 0.6;
+}
+function tidyAgeDays(p) {
+  const t = new Date(p.updated_at || p.created_at || 0).getTime();
+  return isNaN(t) ? 9999 : Math.floor((Date.now() - t) / 864e5);
+}
+// {dup:[[post,...],...], stale:[post,...], thin:[post,...]}
+function tidyPiles() {
+  const open = state.posts.filter(function(p){ return !isSystemRow(p) && (p.status === "draft" || p.status === "ready"); });
+  const published = state.posts.filter(function(p){ return !isSystemRow(p) && p.status === "published"; });
+  // Duplicates: join every matching pair into groups (each group has at least one unposted post).
+  const pool = open.concat(published), parent = {};
+  const find = function(id){ while (parent[id] && parent[id] !== id) id = parent[id]; return id; };
+  pool.forEach(function(p){ parent[p.id] = p.id; });
+  for (let i = 0; i < open.length; i++) {
+    for (let j = 0; j < pool.length; j++) {
+      const a = open[i], b = pool[j];
+      if (a.id === b.id || (j < open.length && j <= i)) continue;
+      if (tidyIsKept(a) && tidyIsKept(b)) continue;
+      if (tidyLooksSame(a, b)) parent[find(a.id)] = find(b.id);
+    }
+  }
+  const groups = {};
+  pool.forEach(function(p){ const r = find(p.id); (groups[r] = groups[r] || []).push(p); });
+  const dup = Object.keys(groups).map(function(k){ return groups[k]; })
+    .filter(function(g){ return g.length > 1 && g.length <= 6 && g.some(function(p){ return p.status !== "published"; }); })
+    .sort(function(a, b){ return b.length - a.length; });
+  const inDup = {};
+  dup.forEach(function(g){ g.forEach(function(p){ inDup[p.id] = 1; }); });
+  const rest = open.filter(function(p){ return !inDup[p.id] && !tidyIsKept(p); });
+  const stale = rest.filter(function(p){ return tidyAgeDays(p) >= TIDY_STALE_DAYS; })
+    .sort(function(a, b){ return tidyAgeDays(b) - tidyAgeDays(a); });
+  const inStale = {};
+  stale.forEach(function(p){ inStale[p.id] = 1; });
+  const thin = rest.filter(function(p){ return !inStale[p.id] && p.status === "draft" && p.platform === "linkedin" && wordCount(p.body || "") < TIDY_THIN_WORDS; })
+    .sort(function(a, b){ return wordCount(a.body || "") - wordCount(b.body || ""); });
+  return {dup:dup, stale:stale, thin:thin};
+}
+function tidyCount() { const t = tidyPiles(); return t.dup.length + t.stale.length + t.thin.length; }
+function setLibMode(m) { tidyFlush(); state.libMode = m === "tidy" ? "tidy" : "all"; renderMain(); }
+function setTidyPile(id) { tidyFlush(); state.tidyPile = id; renderMain(); }
+function libModeHTML(n) {
+  const tidy = state.libMode === "tidy";
+  return '<div class="lib-mode" role="tablist"><button role="tab" aria-selected="'+(!tidy)+'" class="'+(tidy?"":"on")+'" data-on-click="call" data-fn="setLibMode" data-a="all">All posts</button>'
+    + '<button role="tab" aria-selected="'+tidy+'" class="'+(tidy?"on":"")+'" data-on-click="call" data-fn="setLibMode" data-a="tidy">Tidy'+(n?' <b>'+n+'</b>':'')+'</button></div>';
+}
+function tidyMetaHTML(p) {
+  const w = wordCount(p.body || ""), age = tidyAgeDays(p);
+  return '<div class="tidy-meta">'+pillarTag(p.pillar)+statusTag(p.status)+platformBadge(p.platform,16)
+    + '<span>'+plural(w, "word")+'</span><span>'+(age < 1 ? "edited today" : "edited "+plural(age, "day")+" ago")+'</span>'
+    + embargoTag(p) + '</div>';
+}
+function tidyTitle(p) { return safe(p.title) || '<em style="color:var(--text3);font-weight:400">Untitled post</em>'; }
+function tidyCardHTML(p) {
+  const pl = getPillar(p.pillar);
+  return '<div class="tidy-card"><div class="post-card-pillar-bar" style="background:'+(pl?lift(pl.color):"var(--border)")+';width:56px"></div>'
+    + '<button class="tidy-title" data-on-click="call" data-fn="navigate" data-a="editor" data-b="'+safe(p.id)+'">'+tidyTitle(p)+'</button>'
+    + tidyMetaHTML(p)
+    + '<div class="tidy-acts"><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="tidyAct" data-a="keep" data-b="'+safe(p.id)+'">Keep</button>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="tidyAct" data-a="park" data-b="'+safe(p.id)+'">Park</button>'
+    + '<button class="btn btn-ghost btn-sm tidy-bin" data-on-click="call" data-fn="tidyAct" data-a="bin" data-b="'+safe(p.id)+'">Bin</button></div></div>';
+}
+function tidyKeeperOf(g) {
+  const ids = g.map(function(p){ return p.id; });
+  const pick = state.tidyPick && state.tidyPick[ids.slice().sort().join("|")];
+  if (pick && ids.indexOf(pick) !== -1) return pick;
+  const pub = g.find(function(p){ return p.status === "published"; });
+  if (pub) return pub.id;
+  const ready = g.filter(function(p){ return p.status === "ready"; });
+  const from = ready.length ? ready : g;
+  return from.slice().sort(function(a, b){ return wordCount(b.body || "") - wordCount(a.body || ""); })[0].id;
+}
+function tidyGroupHTML(g) {
+  const keeper = tidyKeeperOf(g), gid = g.map(function(p){ return p.id; }).sort().join("|");
+  const exact = g.every(function(p){ return tidyWords(p.title).join(" ") === tidyWords(g[0].title).join(" "); });
+  let h = '<div class="tidy-card"><div class="tidy-why">'+(exact?"Same title":"Similar titles")+' · '+g.length+' posts</div><div class="tidy-opts">';
+  g.forEach(function(p){
+    const on = p.id === keeper;
+    h += '<button class="tidy-opt'+(on?" on":"")+'" aria-pressed="'+on+'" data-on-click="call" data-fn="tidyPick" data-a="'+safe(gid)+'" data-b="'+safe(p.id)+'">'
+      + '<span class="tidy-radio"></span><span class="tidy-opt-body"><span class="tidy-opt-title">'+tidyTitle(p)+'</span>'+tidyMetaHTML(p)+'</span></button>';
+  });
+  h += '</div><div class="tidy-acts"><button class="btn btn-sm btn-primary" data-on-click="call" data-fn="tidyAct" data-a="merge" data-b="'+safe(gid)+'">Merge into the one ticked</button>'
+    + '<button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="tidyAct" data-a="notdup" data-b="'+safe(gid)+'">Not duplicates</button></div></div>';
+  return h;
+}
+function tidyPick(gid, id) { state.tidyPick = state.tidyPick || {}; state.tidyPick[gid] = id; renderMain(); }
+function renderTidy() {
+  const piles = tidyPiles();
+  const counts = {dup:piles.dup.length, stale:piles.stale.length, thin:piles.thin.length};
+  const total = counts.dup + counts.stale + counts.thin;
+  if (!state.tidyPile || (!counts[state.tidyPile] && total)) state.tidyPile = TIDY_PILES.find(function(p){ return counts[p.id]; }) ? TIDY_PILES.find(function(p){ return counts[p.id]; }).id : "dup";
+  let html = '<div class="content">' + libModeHTML(total);
+  if (!total) {
+    return html + '<div class="empty"><div class="empty-title">All tidy</div><div class="empty-sub">No duplicates, nothing left untouched for two months, and no thin LinkedIn drafts. Posts you chose to Keep come back here after '+TIDY_KEEP_DAYS+' days if they still haven\'t moved.</div></div></div>';
+  }
+  html += '<div class="filters tidy-piles">';
+  TIDY_PILES.forEach(function(p){
+    const on = state.tidyPile === p.id;
+    html += '<button class="status-filter-chip'+(on?" on":"")+'" style="'+(on?"border-color:var(--accent);background:var(--accent);color:#140E0A":"")+'" data-on-click="call" data-fn="setTidyPile" data-a="'+p.id+'">'+p.label+' <b class="tidy-n">'+counts[p.id]+'</b></button>';
+  });
+  html += '</div>';
+  const pile = TIDY_PILES.find(function(p){ return p.id === state.tidyPile; });
+  html += '<div class="tidy-hint">'+safe(pile.hint)+'</div>';
+  const list = piles[pile.id];
+  if (!list.length) html += '<div class="empty"><div class="empty-title">Pile clear</div><div class="empty-sub">Choose another pile above.</div></div>';
+  else {
+    html += '<div class="tidy-list">';
+    list.forEach(function(x){ html += pile.id === "dup" ? tidyGroupHTML(x) : tidyCardHTML(x); });
+    html += '</div>';
+  }
+  return html + '</div>';
+}
+// Every action changes this device straight away and is sent once Undo has had its chance.
+function tidyAct(kind, ref) {
+  tidyFlush();
+  const now = new Date().toISOString();
+  const findPost = function(id){ return state.posts.find(function(p){ return p.id === id; }); };
+  let undo, commit, msg;
+  if (kind === "keep") {
+    const p = findPost(ref); if (!p) return;
+    tidyData().kept[p.id] = now;
+    undo = function(){ delete tidyData().kept[p.id]; };
+    commit = tidySaveState; msg = 'Kept "'+(p.title||"Untitled post")+'"';
+  } else if (kind === "park") {
+    const p = findPost(ref); if (!p) return;
+    const was = p.status; p.status = "parked";
+    undo = function(){ p.status = was; };
+    commit = function(){ queueSave(p.id, {status:"parked"}, false); pumpOutbox(); };
+    msg = 'Parked "'+(p.title||"Untitled post")+'"';
+  } else if (kind === "bin") {
+    const p = findPost(ref); if (!p) return;
+    const at = state.posts.indexOf(p); state.posts.splice(at, 1);
+    undo = function(){ state.posts.splice(at, 0, p); };
+    commit = function(){ queueDelete(p.id); pumpOutbox(); };
+    msg = 'Binned "'+(p.title||"Untitled post")+'". Kept 30 days.';
+  } else if (kind === "notdup") {
+    const ids = String(ref).split("|"), added = [];
+    ids.forEach(function(a){ ids.forEach(function(b){ if (a < b) { const k = tidyPairKey(a, b); if (tidyData().pairs.indexOf(k) === -1) { tidyData().pairs.push(k); added.push(k); } } }); });
+    undo = function(){ state.tidy.pairs = tidyData().pairs.filter(function(k){ return added.indexOf(k) === -1; }); };
+    commit = tidySaveState; msg = "Marked as different posts";
+  } else if (kind === "merge") {
+    const group = String(ref).split("|").map(findPost).filter(Boolean);
+    if (group.length < 2) return;
+    const keeper = findPost(tidyKeeperOf(group));
+    const others = group.filter(function(p){ return p !== keeper; });
+    const before = {body:keeper.body || "", photo_brief:keeper.photo_brief || ""};
+    const changes = {};
+    if (keeper.status !== "published") {
+      let body = before.body, brief = before.photo_brief;
+      others.forEach(function(o){
+        const t = (o.title || "Untitled post").trim();
+        if ((o.body || "").trim() && o.body.trim() !== body.trim()) body = (body.trim() ? body.replace(/\s+$/, "") + "\n\n" : "") + "--- From \"" + t + "\" ---\n" + o.body.trim();
+        if ((o.photo_brief || "").trim() && o.photo_brief.trim() !== brief.trim()) brief = (brief.trim() ? brief.replace(/\s+$/, "") + "\n\n" : "") + "From \"" + t + "\": " + o.photo_brief.trim();
+      });
+      if (body !== before.body) changes.body = body;
+      if (brief !== before.photo_brief) changes.photo_brief = brief;
+    }
+    const spots = others.map(function(o){ return state.posts.indexOf(o); });
+    Object.assign(keeper, changes);
+    state.posts = state.posts.filter(function(p){ return others.indexOf(p) === -1; });
+    undo = function(){
+      keeper.body = before.body; keeper.photo_brief = before.photo_brief;
+      others.forEach(function(o, i){ state.posts.splice(Math.min(spots[i], state.posts.length), 0, o); });
+    };
+    commit = function(){
+      if (Object.keys(changes).length) {
+        const base = {};
+        Object.keys(changes).forEach(function(k){ base[k] = h32(before[k]); });
+        keeper.updated_at = new Date().toISOString();
+        queueSave(keeper.id, changes, false, base);
+      }
+      others.forEach(function(o){ queueDelete(o.id); });
+      pumpOutbox();
+    };
+    msg = 'Merged into "'+(keeper.title||"Untitled post")+'". '+plural(others.length, "other")+' in the Bin.';
+  } else return;
+  tidyPending = {undo:undo, commit:commit};
+  clearTimeout(tidyTimer); tidyTimer = setTimeout(tidyFlush, TIDY_UNDO_MS);
+  tidyToast(msg);
+  renderMain();
+}
+function tidyFlush() {
+  clearTimeout(tidyTimer);
+  const p = tidyPending; tidyPending = null;
+  tidyToastHide();
+  if (p) { try { p.commit(); } catch(e) { console.error("Arcturus: tidy save failed", e); } }
+}
+function tidyUndo() {
+  clearTimeout(tidyTimer);
+  const p = tidyPending; tidyPending = null;
+  tidyToastHide();
+  if (p) { p.undo(); renderMain(); }
+}
+function tidySaveState() {
+  const t = tidyData();
+  hubCall("saveTidy", {tidy:{kept:t.kept, pairs:t.pairs}}).catch(function(e){
+    if (!e.auth && !e.update) showToast("Could not save your Tidy choices. They will be asked again.", true);
+  });
+}
+function tidyToast(msg) {
+  let el = document.getElementById("tidy-undo");
+  if (!el) {
+    el = document.createElement("div"); el.id = "tidy-undo"; el.className = "tidy-undo"; el.setAttribute("role", "status");
+    el.innerHTML = '<span class="tidy-undo-txt"></span><button class="btn btn-ghost btn-sm" data-on-click="call" data-fn="tidyUndo">Undo</button>';
+    document.body.appendChild(el);
+  }
+  el.querySelector(".tidy-undo-txt").textContent = msg;
+  el.classList.add("show");
+}
+function tidyToastHide() { const el = document.getElementById("tidy-undo"); if (el) el.classList.remove("show"); }
+addEventListener("pagehide", tidyFlush);
+
+// ── REACH AND ENGAGEMENT (10.2.0) ──
+// The same sums the server uses for verdicts: this post against the median of the ten posts before it on the same
+// platform (at least three). Shown beside the verdict so it is clear why a post got it.
+function postScore(post) {
+  const m = getPostMetrics(post);
+  if (!m || !post.published_at) return null;
+  const t = new Date(post.published_at).getTime();
+  const prior = state.posts.filter(function(p){
+    return p !== post && p.status === "published" && p.platform === post.platform && p.published_at && new Date(p.published_at).getTime() < t && getPostMetrics(p);
+  }).sort(function(a, b){ return new Date(a.published_at) - new Date(b.published_at); }).slice(-10).map(getPostMetrics);
+  if (prior.length < 3) return null;
+  const med = function(a){ const s = a.slice().sort(function(x, y){ return x - y; }), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+  const mv = med(prior.map(function(x){ return x.views; })), me = med(prior.map(function(x){ return x.er; }));
+  return {reach: mv > 0 ? m.views / mv : null, eng: me > 0 ? m.er / me : null};
+}
+function fmtTimes(x) { return x === null ? "-" : (x >= 10 ? Math.round(x) : x.toFixed(1)) + "×"; }
+function scoreText(post) {
+  const s = postScore(post);
+  return s ? "Reach "+fmtTimes(s.reach)+" · Engagement "+fmtTimes(s.eng) : "";
 }
 
 // ── CALENDAR ─────────────────────────────────────────────────────
@@ -3855,7 +4168,8 @@ function renderPerformanceSection() {
     const n=fmtNum(stored[f]);
     html += '<div class="perf-stat"><div class="perf-stat-label">'+(f.charAt(0).toUpperCase()+f.slice(1))+'</div><div class="perf-stat-value">'+(n===null?"-":safe(n))+'</div></div>';
   });
-  html += '</div><div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3)">Verdict: '+verdictLine+'</div>';
+  const why=scoreText(Object.assign({},stored,{published_at:editorState.published_at||stored.published_at}));
+  html += '</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text3)">Verdict: '+verdictLine+(why?'<span class="verdict-why">'+(locked?"":"So far: ")+safe(why)+' against your usual '+safe(getPlatformDef(editorState.platform).label)+' post</span>':'')+'</div>';
   return html;
 }
 function renderEditor(post) {
@@ -5345,7 +5659,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){

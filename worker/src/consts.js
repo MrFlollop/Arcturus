@@ -1,5 +1,5 @@
 // Arcturus on Cloudflare: the rules that used to sit at the top of Code.gs (Hub v8.3.0), kept the same on purpose.
-export const SERVER_VERSION = '10.1.0';
+export const SERVER_VERSION = '10.2.0';
 export const MIN_CLIENT_VERSION = '10.0.0';   // an older page (the Apps Script one) is asked to reload
 export const SCHEMA_VERSION = 1;
 
@@ -9,7 +9,7 @@ export const SESSION_DAYS = 30;         // a sign-in lasts this long on a device
 export const FEEDBACK_PER_HOUR = 10;
 export const BACKUPS_KEPT = 30;         // nightly copies kept in the photo bucket, under backups/
 
-export const STATUS_IDS = ['draft', 'ready', 'published'];
+export const STATUS_IDS = ['draft', 'ready', 'published', 'parked'];   // parked: 10.2.0, set from Tidy
 export const PLATFORM_IDS = ['linkedin', 'instagram', 'tiktok'];
 export const DEFAULT_PLATFORMS = ['linkedin', 'instagram'];
 export const DEFAULT_PILLARS = [
