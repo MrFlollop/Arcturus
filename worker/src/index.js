@@ -8,6 +8,7 @@ import {
   PlainError, login, personFromSession, personFromTrackKey, signOutSession, profileFor, isAdmin, allowedDomain,
   saveProfile, savePlatforms, saveFeedback, adminList, adminSetActive, adminSignOut, adminRotateKey, adminFeedback
 } from './people.js';
+import { sheetBackup } from './sheetbackup.js';
 import { readAll, savePost, deletePost, trackDue, trackMetrics, trackGrowth, settleVerdicts } from './posts.js';
 import { importStatus, importPerson, goLive } from './importer.js';
 
@@ -155,6 +156,7 @@ export default {
       try {
         await ensureSchema(env);
         if (url.pathname === '/api/track' && request.method === 'GET') return json(await track(env, url));
+        if (url.pathname === '/api/backup' && request.method === 'GET') { const r = await sheetBackup(env, request); return json(r.out, r.status); }
         if (url.pathname === '/api' && request.method === 'GET') return json(await ping(env));
         if (url.pathname === '/api' && request.method === 'POST') {
           let body;
