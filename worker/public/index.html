@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcxcCL2mUttXwe2xYMW3BjlJhOPtZYAXLaOPW5HPuGU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tEN9eWzCTYHwyLGLoXGp9uIgROJV/9UDQ7ls1CyBcOM=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -1359,6 +1359,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .content.is-ov > .ov-greet{font-size:clamp(26px,3.6vw,32px)}
   .view-h1,.view-h1.big{margin-top:6px}
 }
+/* v10.2.1: unfolded foldable tidy (Oli, 17 Dec): the telemetry light sits on its icon so the rail stays centred,
+   the Last transmission card drops its empty divider, and short (sideways) screens get tighter spacing */
+@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:760px){
+  .sidebar .nav-item{position:relative}
+  .sidebar .nav-tdot{position:absolute;top:8px;left:calc(50% + 6px);margin:0}
+  .sb-panel .nav-item.tour{height:auto;margin-bottom:4px}
+  .content.is-ov > .lt{flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+  .content.is-ov > .stat4{align-self:start}
+  .content.is-ov > .ov-row{display:contents}
+  .content.is-ov > .ov-row > .ov-chart{grid-column:2;grid-row:2}
+  .content.is-ov > .ov-row > .ov-next{grid-column:2;grid-row:3;align-self:start}
+  .content.is-ov > .lt .lt-div{display:none}
+  .content.is-ov > .lt .lt-main{min-width:0;flex:1 1 100%}
+  .content.is-ov > .lt .lt-orb{width:44px;height:44px}
+  .content.is-ov > .lt .lt-orb .r2{inset:11px}
+  .content.is-ov > .lt .lt-orb .r3{inset:19px}
+  .content.is-ov > .lt .lt-post{flex:1 1 100%}
+}
+@media (min-width:601px) and (max-width:1100px) and (min-height:480px) and (max-height:640px) and (pointer:coarse), (min-width:861px) and (max-width:1100px) and (max-height:640px){
+  .sidebar-logo{padding:10px 0 2px}
+  .sidebar-new{padding:6px 12px}
+  .sidebar-new .btn{padding:9px 0}
+  .sidebar-nav{padding:0 8px}
+  .nav-item,.sb-panel .nav-item,.sb-panel .nav-item.tour{padding:9px 0!important}
+  .sb-panel{margin:6px 8px 8px;padding:4px 0;gap:0}
+  .user-block{margin-top:2px;padding:4px 0}
+  .user-avatar{width:30px;height:30px;font-size:11px}
+  .topbar{padding-top:calc(12px + env(safe-area-inset-top))!important;height:calc(var(--header-h) + 8px + env(safe-area-inset-top))!important}
+  .content.is-ov > .ov-greet{margin:0 0 2px;font-size:26px}
+  .content.is-ov{gap:10px 14px}
+  .content.is-ov > .lt{padding:12px 16px;gap:10px}
+  .content.is-ov > .lt .lt-big .lt-hl{font-size:24px}
+  .content.is-ov > .stat4 .stat-card{padding:10px 14px}
+  .content.is-ov > .stat4 .stat-value{font-size:22px}
+  .view-h1,.view-h1.big{font-size:26px;margin-top:2px}
+}
+
 /* narrow unfolded (about 640px upright): one column so nothing is squeezed */
 @media (min-width:601px) and (max-width:760px) and (min-height:480px) and (pointer:coarse){
   .content.is-ov{display:block}
@@ -1498,7 +1535,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.2.0";
+const APP_VERSION = "v10.2.1";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1844,6 +1881,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.2.1", date:"17 Dec 2026", signOut:false, items:[
+    {i:"layers", t:"Tidier on a folding phone.", d:"Opened out, the Overview fits better: the cards sit snugly with no empty gaps, the Telemetry light sits on its icon, and sideways you see more before scrolling."}
+  ]},
   {version:"v10.2.0", date:"17 Dec 2026", signOut:false, items:[
     {i:"chart", t:"Fairer verdicts.", d:"Each verdict now weighs reach as well as engagement, both against your usual post on that platform. A post seen by far more people than usual is no longer marked Weak. Hover a verdict in Results, or open the post, to see both numbers. Past verdicts have been worked out again."},
     {i:"library", t:"Tidy your drafts.", d:"The Library has a Tidy tab that sorts your drafts into possible duplicates, drafts untouched for two months, and thin LinkedIn drafts. Keep, Park, Merge or Bin each one, with Undo. Parked posts leave your lists and calendar but stay searchable under Parked."}
