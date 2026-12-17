@@ -1,4 +1,5 @@
 // People, sign-in and Settings. Google sign-in replaces usernames and passcodes: there is nothing to reset any more.
+import { hubAllows, REFUSED as HUB_REFUSED } from './hub.js';
 import { verifyGoogleToken } from './google.js';
 import { nowIso, randomId, sha256 } from './db.js';
 import { DEFAULT_PILLARS, DEFAULT_PLATFORMS, PLATFORM_IDS, SESSION_DAYS, FEEDBACK_PER_HOUR } from './consts.js';
@@ -57,6 +58,8 @@ export async function login(env, body) {
       .bind(me.id, me.email, me.username, me.display_name, me.pillars_json, me.platforms, me.feedback_email, me.track_key, me.active, me.role, me.created_at).run();
   }
   if (!isActive(me)) throw plain('Your Arcturus is switched off. Ask Oli to switch it back on.');
+  // 10.1.0: ST Hub has the final say on who may use Arcturus (only once HUB_URL and HUB_KEY are set).
+  if (!(await hubAllows(env, me.email, { force: true })).ok) throw plain(HUB_REFUSED);
   const token = randomId('s_', 32);
   const at = nowIso();
   await env.DB.batch([

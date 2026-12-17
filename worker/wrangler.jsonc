@@ -22,7 +22,10 @@
         // Admins (comma-separated). Admins see People and feedback in Settings.
         "SUPER_ADMINS": "oliver.clubb@sundaytreat.com",
         // The copy tool (/copy.html) reads from here: the Apps Script Hub's web app, the same address the old page uses.
-        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec"
+        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec",
+        // 10.1.0: ST Hub Playground decides who may use Arcturus Playground (app id arcpg). Does nothing until the secret
+        // HUB_KEY (made in Hub Playground Settings > Connected apps) is added to this Worker.
+        "HUB_URL": "https://hubplayground.sundaytreat.com"
       },
       // Made by hand in the dashboard with the location set to Western Europe.
       "d1_databases": [{ "binding": "DB", "database_name": "arcturus-playground", "database_id": "31be2925-90e8-4e9d-92d8-78ae2a30b734" }],
@@ -37,7 +40,10 @@
         "ALLOWED_DOMAIN": "sundaytreat.com",
         "GOOGLE_CLIENT_ID": "584538183992-lugrecsfirnhmcus1756vm059rnsmt2q.apps.googleusercontent.com",
         "SUPER_ADMINS": "oliver.clubb@sundaytreat.com",
-        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec"
+        "COPY_SOURCE": "https://script.google.com/macros/s/AKfycbwiBCSC8B__t1hA7K856AI032z5rB13itowZwks9KtWBft4IDgQlnH0RUa9YODsANDE8w/exec",
+        // 10.1.0: ST Hub decides who may use Arcturus (app id arcturus). Does nothing until the secret HUB_KEY
+        // (made in ST Hub Settings > Connected apps) is added to the Worker "arcturus".
+        "HUB_URL": "https://hub.sundaytreat.com"
       },
       // Made by hand in the dashboard on 16 Dec 2026 with the location set to Western Europe.
       "d1_databases": [{ "binding": "DB", "database_name": "arcturus-live", "database_id": "cb541797-ad26-4a9e-be1c-46945f22eaa1" }],
