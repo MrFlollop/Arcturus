@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eA8dsacC8DiK5o3vbEtcf+0kr4p9YAQctkWiC5Kd8QI=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Bq/dZw8Z1i7mpZxgM2RDILjCPuqOVKqWyAd2J0Z7r8w=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <title>Arcturus</title>
@@ -1021,6 +1022,19 @@ body.xh-on select,body.xh-on input[type=checkbox],body.xh-on input[type=color],b
   .stat4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* v10.2.1: on an opened-out folding phone or a tablet the page itself scrolls, like ST Hub. Safari only tucks its
+   own toolbars away when the page scrolls, and nothing stays pinned at the bottom: the signal line ends the page. */
+@media (min-width:601px) and (max-width:1100px) and (pointer:coarse){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:visible;overscroll-behavior:auto}
+  body{position:static;inset:auto}
+  .app{display:block;height:auto;min-height:100vh;overflow:visible;position:relative}
+  .app-space{position:fixed;left:0;top:0;bottom:0;right:0}
+  .main{display:block;overflow:visible;position:relative}
+  .view-enter,.editor-wrap{overflow:visible;min-height:0}
+  .content,.editor-form{position:static;inset:auto;overflow:visible;padding-bottom:12px!important}
+  .sheet-bar{position:static;height:auto!important;padding:6px 16px calc(100px + env(safe-area-inset-bottom))!important}
+  .speed-dial{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 /* v10: tracking states */
 .nav-tdot{margin-left:auto;width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .nav-tdot.ok{background:var(--green)}.nav-tdot.stale{background:var(--amber)}.nav-tdot.none{background:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,0.18)}
@@ -1871,7 +1885,7 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
   {version:"v10.2.1", date:"17 Dec 2026", signOut:false, items:[
-    {i:"layers", t:"Made for a folding phone.", d:"Opened out, a folding phone or a tablet now gets the same easy layout as on a phone, like ST Hub: a top bar, the round menu button, and one page that scrolls, with cards spread out where there is room."}
+    {i:"layers", t:"Made for a folding phone.", d:"Opened out, a folding phone or a tablet now gets the easy phone layout, like ST Hub: a top bar, the round menu button and one page that scrolls, so Safari tucks its buttons away. Arcturus also opens full screen from a Home Screen icon. If yours still shows Safari, remove the icon and add it again."}
   ]},
   {version:"v10.2.0", date:"17 Dec 2026", signOut:false, items:[
     {i:"chart", t:"Fairer verdicts.", d:"Each verdict now weighs reach as well as engagement, both against your usual post on that platform. A post seen by far more people than usual is no longer marked Weak. Hover a verdict in Results, or open the post, to see both numbers. Past verdicts have been worked out again."},
@@ -4500,7 +4514,8 @@ function currentViewKey() {
 }
 function grabScroll() {
   const el=document.querySelector("#main-area .content, #main-area .editor-form");
-  return el?{key:lastViewKey,top:el.scrollTop}:null;
+  const se=document.scrollingElement;
+  return el?{key:lastViewKey,top:el.scrollTop,win:se?se.scrollTop:0}:null;
 }
 function renderMainInner() {
   const main=document.getElementById("main-area");if(!main)return;
@@ -4537,6 +4552,8 @@ function renderMainInner() {
     const el=main.querySelector(".content, .editor-form");
     if(el) el.scrollTop=snap.top;
   }
+  if(!arrived&&snap&&snap.key===key&&snap.win>0) window.scrollTo(0,snap.win);
+  else if(arrived&&document.scrollingElement&&document.scrollingElement.scrollTop>0) window.scrollTo(0,0);
 }
 function showCrash(err) {
   hideSplash();
