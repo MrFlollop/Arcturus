@@ -1471,7 +1471,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.0.2";
+const APP_VERSION = "v10.1.0";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1817,6 +1817,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.1.0", date:"17 Dec 2026", signOut:false, items:[
+    {i:"lock", t:"ST Hub looks after access.", d:"Who can use Arcturus is now set in ST Hub, under People and access, the same as BOARD. Nothing changes for you if you already use Arcturus."}
+  ]},
   {version:"v10.0.2", date:"17 Dec 2026", signOut:false, items:[
     {i:"calendar", t:"Clearer calendar moves.", d:"When you drag a post on the calendar, its title follows your pointer, the day underneath lights up with Move here, and a note confirms the new date."}
   ]},

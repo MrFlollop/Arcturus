@@ -1,5 +1,5 @@
 // Arcturus on Cloudflare: the rules that used to sit at the top of Code.gs (Hub v8.3.0), kept the same on purpose.
-export const SERVER_VERSION = '10.0.2';
+export const SERVER_VERSION = '10.1.0';
 export const MIN_CLIENT_VERSION = '10.0.0';   // an older page (the Apps Script one) is asked to reload
 export const SCHEMA_VERSION = 1;
 

@@ -3,6 +3,7 @@
 import { seedDemo } from './demo.js';
 import { SERVER_VERSION, MIN_CLIENT_VERSION, SCHEMA_VERSION, BIN_DAYS, BACKUPS_KEPT, GENERIC_ERROR } from './consts.js';
 import { ensureSchema } from './db.js';
+import { hubAllows, endSessions, REFUSED as HUB_REFUSED } from './hub.js';
 import {
   PlainError, login, personFromSession, personFromTrackKey, signOutSession, profileFor, isAdmin, allowedDomain,
   saveProfile, savePlatforms, saveFeedback, adminList, adminSetActive, adminSignOut, adminRotateKey, adminFeedback
@@ -54,6 +55,8 @@ async function api(env, body) {
 
   const me = await personFromSession(env, body.session);
   if (!me) return { ok: false, error: 'Please sign in again.', code: 'auth' };
+  // 10.1.0: ask ST Hub again every few minutes; switched off there = signed out of Arcturus everywhere.
+  if (!(await hubAllows(env, me.email)).ok) { await endSessions(env, me.id); return { ok: false, error: HUB_REFUSED, code: 'auth' }; }
   // An old copy of the page is told to reload instead of being let in.
   if (vless(body.cv, MIN_CLIENT_VERSION)) return { ok: false, error: 'Arcturus has been updated. Please reload the page.', code: 'update', min: MIN_CLIENT_VERSION };
 
@@ -104,6 +107,7 @@ async function track(env, url) {
   try {
     me = await personFromTrackKey(env, p.token);
     if (!me) return { ok: false, error: 'Invalid token', code: 'auth' };
+    if (!(await hubAllows(env, me.email)).ok) return { ok: false, error: HUB_REFUSED, code: 'auth' };
     const act = String(p.do || '');
     if (['due', 'metrics', 'growth'].includes(act)) {
       await env.DB.prepare(`INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = ?2`).bind('tracked:' + me.id, new Date().toISOString()).run();
