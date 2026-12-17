@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EXnDZqKLXm6OPio/AhjgtM11EqFbGSci/muI8/Lp/UA=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9aNkkwrd0OgWNwIKna+jEqhtO3cqpmoIoWAt2D4Qoao=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -1471,7 +1471,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.0.2";
+const APP_VERSION = "v10.0.3";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1817,6 +1817,9 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.0.3", date:"17 Dec 2026", signOut:false, items:[
+    {i:"spark", t:"Quicker saving.", d:"Your writing is sent a second after you stop typing, and picks like a pillar, platform, date or link are sent the moment you make them."}
+  ]},
   {version:"v10.0.2", date:"17 Dec 2026", signOut:false, items:[
     {i:"calendar", t:"Clearer calendar moves.", d:"When you drag a post on the calendar, its title follows your pointer, the day underneath lights up with Move here, and a note confirms the new date."}
   ]},
@@ -2980,11 +2983,12 @@ async function sendFeedback() {
     renderOverlays();
   }
 }
-function scheduleAutosave(postId) {
+// v10.0.3: typing is sent 1 second after it pauses (was 2.5). A pick, a date or a link is sent straight away.
+function scheduleAutosave(postId, wait) {
   commitEditor(postId);          // kept on this device straight away
   clearTimeout(autosaveTimer);
   autosavePending=true;
-  autosaveTimer=setTimeout(function(){ autosavePending=false; pumpOutbox(); },2500);   // sent to the hub once typing pauses
+  autosaveTimer=setTimeout(function(){ autosavePending=false; pumpOutbox(); }, wait==null ? 1000 : wait);
 }
 function doSaveNow(postId) {
   clearTimeout(autosaveTimer);
@@ -3708,7 +3712,7 @@ function saveUrlFromModal() {
   editorState.post_url=val;
   state.showUrlModal=false;
   render();
-  scheduleAutosave(editorState._postId);
+  scheduleAutosave(editorState._postId, 0);
 }
 function renderUrlModal() {
   const platLabel=getPlatformDef(editorState.platform).label;
@@ -3762,12 +3766,12 @@ function handleStatusChip(val) {
 }
 function handlePlatformChange(val) {
   editorState.platform=val;
-  scheduleAutosave(editorState._postId);
+  scheduleAutosave(editorState._postId, 0);
   render();
 }
 function handleSuggestedDateChange(postId,dateStr) {
   editorState.suggested_date = dateStr ? new Date(dateStr+"T09:00:00").toISOString() : "";
-  scheduleAutosave(postId);
+  scheduleAutosave(postId, 0);
 }
 function renderStatusChips() {
   return STATUSES.map(function(s){
@@ -3822,7 +3826,7 @@ function savePublishedDate() {
   editorState.published_at=new Date(val).toISOString();
   editorState.editingPublishedDate=false;
   document.getElementById("pub-date-block").innerHTML=renderPublishedDateBlock();
-  scheduleAutosave(editorState._postId);
+  scheduleAutosave(editorState._postId, 0);
 }
 function renderPostUrlSection() {
   if(editorState.status!=="published")return"";
@@ -5371,7 +5375,7 @@ const ACTIONS = {
   urlModalClose: function(){ state.showUrlModal = false; render(); },
   pubDateCancel: function(){ editorState.editingPublishedDate = false; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
   pubDateEdit: function(){ editorState.editingPublishedDate = true; $("pub-date-block").innerHTML = renderPublishedDateBlock(); },
-  editorPillar: function(el, ev, d){ editorState.pillar = el.value; scheduleAutosave(d.a); },
+  editorPillar: function(el, ev, d){ editorState.pillar = el.value; scheduleAutosave(d.a, 0); },
   platformChange: function(el){ handlePlatformChange(el.value); },
   suggestedDateChange: function(el, ev, d){ handleSuggestedDateChange(d.a, el.value); },
   editorPhotoBrief: function(el, ev, d){ editorState.photo_brief = el.value; scheduleAutosave(d.a); },
