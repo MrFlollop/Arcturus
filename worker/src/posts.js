@@ -27,8 +27,16 @@ function serverFields(r) {
 }
 
 /* ------------------------------------------------------------------ verdicts */
-// Strong, Average or Weak, worked out once when a post passes LOCK_DAYS. Each platform is judged against its own
-// recent posts only (the five scored posts before it, if there are at least three). A verdict is never changed.
+// Strong, Average or Weak, worked out once when a post passes LOCK_DAYS. 10.2.0: two measures, each against the
+// median of that platform's own earlier posts (the ten before it, once there are at least three):
+//   reach      = views against the usual views
+//   engagement = (likes + comments + shares) / views against the usual rate
+// Strong if either is 1.5x or more and the other is at least 0.7x (or both 1.2x or more); Weak only if both are
+// under 0.7x; Average otherwise. With fewer than three earlier posts, fixed engagement bars as before.
+// A verdict is never changed after it is given, except once by VERDICT_RULES (every locked post re-scored).
+export const VERDICT_RULES = 'v2';
+export const BASELINE_POSTS = 10;
+export const BASELINE_MIN = 3;
 export function ageDays(value, now = Date.now()) {
   if (isBlank(value)) return null;
   const t = new Date(value).getTime();
@@ -38,47 +46,62 @@ export function ageDays(value, now = Date.now()) {
 function metricsOf(r) {
   const views = Number(r.views);
   if (isBlank(r.views) || isNaN(views) || views <= 0) return null;
-  return { er: ((Number(r.likes) || 0) + (Number(r.comments) || 0) + (Number(r.shares) || 0)) / views };
+  return { views, er: ((Number(r.likes) || 0) + (Number(r.comments) || 0) + (Number(r.shares) || 0)) / views };
 }
-function verdictLabel(er, baseline) {
-  if (baseline !== null && baseline > 0) {
-    const ratio = er / baseline;
-    if (ratio >= 1.3) return 'Strong';
-    if (ratio <= 0.7) return 'Weak';
+export function median(a) {
+  if (!a.length) return null;
+  const s = a.slice().sort((x, y) => x - y), n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+}
+// prior: the metrics of earlier posts on the same platform, oldest first. Returns {reach, eng} (either may be null).
+export function scoreAgainst(m, prior) {
+  const last = prior.slice(-BASELINE_POSTS);
+  if (last.length < BASELINE_MIN) return null;
+  const mv = median(last.map(x => x.views)), me = median(last.map(x => x.er));
+  return { reach: mv > 0 ? m.views / mv : null, eng: me > 0 ? m.er / me : null };
+}
+export function verdictFrom(m, score) {
+  if (score && score.reach !== null && score.eng !== null) {
+    const r = score.reach, e = score.eng;
+    if ((r >= 1.5 && e >= 0.7) || (e >= 1.5 && r >= 0.7) || (r >= 1.2 && e >= 1.2)) return 'Strong';
+    if (r < 0.7 && e < 0.7) return 'Weak';
     return 'Average';
   }
-  if (er >= 0.04) return 'Strong';
-  if (er >= 0.02) return 'Average';
+  if (m.er >= 0.04) return 'Strong';
+  if (m.er >= 0.02) return 'Average';
   return 'Weak';
 }
 const platformOf = r => String(r.platform || '').trim().toLowerCase() || 'instagram';
 // Fills in verdict on every row that has earned one, and returns [{id, verdict}] for the ones it filled in.
-export function pendingVerdicts(rows, now = Date.now()) {
+// rescore: also work out again the ones that already have a verdict (returned only where it changes).
+export function pendingVerdicts(rows, now = Date.now(), rescore = false) {
   const out = [];
   PLATFORM_IDS.forEach(pid => {
     const list = rows.filter(r => r.status === 'published' && platformOf(r) === pid && ageDays(r.published_at, now) !== null)
       .sort((a, b) => new Date(a.published_at).getTime() - new Date(b.published_at).getTime());
-    list.forEach((post, idx) => {
-      if (String(post.verdict || '').trim()) return;
-      if (ageDays(post.published_at, now) < LOCK_DAYS) return;
+    const prior = [];
+    list.forEach(post => {
       const m = metricsOf(post);
-      if (!m) return;
-      const prior = [];
-      for (let i = 0; i < idx; i++) { const pm = metricsOf(list[i]); if (pm) prior.push(pm.er); }
-      const last5 = prior.slice(-5);
-      const baseline = last5.length >= 3 ? last5.reduce((s, x) => s + x, 0) / last5.length : null;
-      post.verdict = verdictLabel(m.er, baseline);
-      out.push({ id: post.id, verdict: post.verdict });
+      const had = String(post.verdict || '').trim();
+      if ((rescore || !had) && ageDays(post.published_at, now) >= LOCK_DAYS && m) {
+        const v = verdictFrom(m, scoreAgainst(m, prior));
+        if (v !== had) { post.verdict = v; out.push({ id: post.id, verdict: v }); }
+      }
+      if (m) prior.push(m);
     });
   });
   return out;
 }
-// Writes any verdicts that are due for one person. Returns that person's rows, verdicts included.
+// Writes any verdicts that are due for one person, and the one-off re-score under new rules. Returns the rows.
 export async function settleVerdicts(env, personId, rows) {
-  const todo = pendingVerdicts(rows);
-  if (todo.length) {
-    await env.DB.batch(todo.map(t => env.DB.prepare(`UPDATE posts SET verdict = ?3 WHERE person = ?1 AND id = ?2 AND verdict = ''`).bind(personId, t.id, t.verdict)));
-  }
+  const key = 'verdicts:' + VERDICT_RULES + ':' + personId;
+  const done = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?1`).bind(key).first();
+  const todo = pendingVerdicts(rows, Date.now(), !done);
+  const stmts = todo.map(t => env.DB.prepare(done
+    ? `UPDATE posts SET verdict = ?3 WHERE person = ?1 AND id = ?2 AND verdict = ''`
+    : `UPDATE posts SET verdict = ?3 WHERE person = ?1 AND id = ?2`).bind(personId, t.id, t.verdict));
+  if (!done) stmts.push(env.DB.prepare(`INSERT INTO meta (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = ?2`).bind(key, nowIso()));
+  if (stmts.length) await env.DB.batch(stmts);
   return rows;
 }
 

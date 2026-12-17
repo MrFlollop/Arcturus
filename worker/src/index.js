@@ -1,5 +1,6 @@
 // Arcturus on Cloudflare. The page talks to this exactly as it talked to the Apps Script Hub: it POSTs
 // { action, session, cv, ... } to /api and reads { ok, ... }. The answers now come from a database next door.
+import { readTidy, saveTidy } from './tidy.js';
 import { seedDemo } from './demo.js';
 import { SERVER_VERSION, MIN_CLIENT_VERSION, SCHEMA_VERSION, BIN_DAYS, BACKUPS_KEPT, GENERIC_ERROR } from './consts.js';
 import { ensureSchema } from './db.js';
@@ -67,13 +68,14 @@ async function api(env, body) {
         const data = await readAll(env, me);
         const t = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?1`).bind('tracked:' + me.id).first();
         // tracked_at: when the person's tracking task last checked in, so the page can tell "never set up" from "stopped"
-        return { ok: true, posts: data.posts, growth: data.growth, warnings: [], profile: profileFor(env, me), server: SERVER_VERSION, tracked_at: t ? t.value : '' };
+        return { ok: true, posts: data.posts, growth: data.growth, warnings: [], profile: profileFor(env, me), server: SERVER_VERSION, tracked_at: t ? t.value : '', tidy: await readTidy(env, me) };
       }
       case 'write': return await savePost(env, me, body.post, !!body.create, body.base);
       case 'delete': return await deletePost(env, me, body.id);
       case 'saveProfile': return await saveProfile(env, me, body.pillars);
       case 'savePlatforms': return await savePlatforms(env, me, body.platforms);
       case 'feedback': return await saveFeedback(env, me, body);
+      case 'saveTidy': return await saveTidy(env, me, body.tidy);
       case 'signOut': return await signOutSession(env, body.session);
       default: break;
     }
