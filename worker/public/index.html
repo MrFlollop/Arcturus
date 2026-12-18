@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-tt6StvzOfQ7pxKCwABxuqz/w9bzeVCIS+Oq6iYaucaU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-XeBXflMn/9xJvJXw4JLJXX4mzCvfAIEG59As3k6l2R8=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -449,6 +449,15 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .flick-btn{min-width:30px;justify-content:center;font-size:16px;line-height:1;padding:4px 8px}
 .flick-btn:disabled{opacity:.3;cursor:default}
 .flick-n{font-family:var(--font-mono);font-size:11px;color:var(--text3);min-width:44px;text-align:center}
+.cal-cell{position:relative}
+.cal-more{align-self:flex-start;font-size:9px;color:var(--text2);font-family:var(--font-mono);padding:1px 6px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.05);cursor:pointer}
+.cal-more:hover{color:var(--text);border-color:var(--accent)}
+.cal-pop{position:absolute;top:-1px;left:-1px;min-width:calc(100% + 2px);width:max-content;max-width:260px;z-index:20;display:flex;flex-direction:column;gap:3px;padding:6px;border-radius:6px;background:#1E1510;border:1px solid rgba(255,138,61,0.55);box-shadow:0 12px 30px rgba(0,0,0,0.55)}
+.cal-pop .cal-card{max-width:100%}
+.cal-cell.pop-open{overflow:visible;z-index:20;min-width:0}
+.cal-cell.pop-left .cal-pop{left:auto;right:-1px}
+.cal-pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.cal-pop-x{border:0;background:none;color:var(--text2);font-size:15px;line-height:1;cursor:pointer;padding:0 2px}
 .lockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
 .lockbar.open{border-color:#C25B3F66;background:#C25B3F0D}
 .lockbar b .nav-icon{width:13px;height:13px;vertical-align:-2px;margin-right:6px;opacity:.8}
@@ -1900,6 +1909,7 @@ const CHANGELOG = [
   {version:"v10.2.2", date:"18 Dec 2026", signOut:false, items:[
     {i:"lock", t:"Sent posts are locked.", d:"Once a post is published it opens locked, so nothing changes by accident. You can still copy the text. Press Edit anyway to make a change; it locks again when you leave the post."},
     {i:"copy", t:"Duplicates keep their plans.", d:"Duplicating a post for another platform now keeps its status, scheduled date and embargo, so the copy sits on the same day. A copy of a published post comes in as Ready, never Published."},
+    {i:"calendar", t:"See every post on a busy day.", d:"When a Calendar day has more posts than fit, press +1 more to see them all, then open or drag any of them."},
     {i:"repeat", t:"Flick through posts.", d:"In a post, press the left and right arrow keys, or use the ‹ › buttons at the top on a computer, to move through the Library list you came from, with its tab, filters and search."},
     {i:"library", t:"Clear search in one tap.", d:"The Library search box has a small × to clear what you typed."},
     {i:"signal", t:"Sounds are back.", d:"The publish and feedback sounds now play reliably, including in the Mac Dock web app after it has been in the background."}
@@ -2464,6 +2474,7 @@ function navigate(view,id) {
   }
   if(view==="editor" && state.view!=="editor"){ state.editorReturn=state.view; state.flickIds=libraryOrder(); }
   if(view==="settings" && state.view!=="settings"){ initSettings(); if(isAdminUser()) loadAdminUsers(); }
+  if(view!=="calendar") state.calOpenDay="";
   state.view=view;if(id)state.editingId=id;
   state.speedDialOpen=false;
   render();
@@ -4037,14 +4048,22 @@ function renderCalendarDesktop() {
     const postsOnDay=scheduled.filter(function(p){ return calPostDateKey(p)===dateStr; });
     const showMonth = d.getDate()===1 || i===0;
     const dayLabel = showMonth ? d.getDate()+' '+d.toLocaleDateString("en-GB",{month:"short"}) : String(d.getDate());
-    html += '<div class="cal-cell'+(isToday?" today":"")+'" '
+    const popOpen=state.calOpenDay===dateStr&&postsOnDay.length>2;
+    html += '<div class="cal-cell'+(isToday?" today":"")+(popOpen?" pop-open":"")+(popOpen&&i%7>=4?" pop-left":"")+'" '
       + 'data-on-dragover="cellOver" '
       + 'data-on-dragleave="cellLeave" '
       + 'data-on-drop="calDrop" data-a="'+dateStr+'">'
       + '<span class="cal-cell-date">'+dayLabel+'</span>';
     postsOnDay.slice(0,2).forEach(function(p){ html += calCardHTML(p); });
     if(postsOnDay.length>2){
-      html += '<span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);padding-left:2px">+'+(postsOnDay.length-2)+' more</span>';
+      // v10.2.2 (Oli, 18 Dec): the cell stays its usual size; "+N more" opens a small panel over it with every post.
+      html += '<button type="button" class="cal-more" data-on-click="call" data-fn="calOpenDay" data-a="'+dateStr+'">+'+(postsOnDay.length-2)+' more</button>';
+      if(state.calOpenDay===dateStr){
+        html += '<div class="cal-pop" role="dialog" aria-label="Posts on '+safe(dayLabel)+'"><div class="cal-pop-h"><span class="cal-cell-date">'+safe(d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))+' · '+postsOnDay.length+' posts</span>'
+          + '<button type="button" class="cal-pop-x" aria-label="Close" data-on-click="call" data-fn="calOpenDay" data-a="">×</button></div>';
+        postsOnDay.forEach(function(p){ html += calCardHTML(p); });
+        html += '</div>';
+      }
     }
     html += '</div>';
   });
@@ -4054,6 +4073,10 @@ function renderCalendarDesktop() {
 }
 // v9.2.6: the cell is passed in. Since v9.2.0 events are caught on the document, so evt.currentTarget is the
 // document itself, and reading it here threw an error before the date was ever saved.
+function calOpenDay(dateStr) {
+  state.calOpenDay=dateStr||"";
+  renderMain();
+}
 function handleCalDrop(evt,dateStr,cell) {
   evt.preventDefault();
   if(cell) cell.classList.remove("drag-over");
@@ -5333,6 +5356,14 @@ document.addEventListener("click", function(e) {
   try { t.showPicker(); } catch (err) {}
 }, true);
 
+// v10.2.2: a click anywhere outside the Calendar's "+N more" panel closes it.
+document.addEventListener("click", function(e) {
+  if (!state.calOpenDay) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest(".cal-pop") || t.closest(".cal-more"))) return;
+  state.calOpenDay = "";
+  if (state.view === "calendar") renderMain();
+});
 // ── KEYBOARD SHORTCUTS ──────────────────────────────────────────────
 // 1/2/3/4 jump to Overview/Library/Calendar/Settings, N starts a new post. Ignored while typing in any field, or while
 // a modal is open, so it never fires mid-sentence.
@@ -5347,6 +5378,7 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "Escape" && auth.session) {
     if (state.showUrlModal) { state.showUrlModal = false; render(); return; }
     if (state.speedDialOpen) { setSpeedDial(false); return; }
+    if (state.calOpenDay) { calOpenDay(""); return; }
     if (state.updateAvailable) return;
     if (state.view === "editor" && editorState._postId) {
       const t = e.target, tg = (t.tagName || "").toLowerCase();
@@ -5811,7 +5843,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,flickPost:flickPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,calOpenDay:calOpenDay,flickPost:flickPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
