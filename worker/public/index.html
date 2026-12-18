@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-i92lc8Rbs8rd9gGyfz7sPrvdWhwBH77WByHs0F3f+Vs=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-tt6StvzOfQ7pxKCwABxuqz/w9bzeVCIS+Oq6iYaucaU=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -445,6 +445,10 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .lib-search{position:relative;display:inline-flex;align-items:center}
 .lib-search-x{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:0;background:rgba(255,255,255,0.1);color:var(--text2);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .lib-search-x:hover{background:rgba(255,255,255,0.2);color:var(--text)}
+.flick{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.flick-btn{min-width:30px;justify-content:center;font-size:16px;line-height:1;padding:4px 8px}
+.flick-btn:disabled{opacity:.3;cursor:default}
+.flick-n{font-family:var(--font-mono);font-size:11px;color:var(--text3);min-width:44px;text-align:center}
 .lockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
 .lockbar.open{border-color:#C25B3F66;background:#C25B3F0D}
 .lockbar b .nav-icon{width:13px;height:13px;vertical-align:-2px;margin-right:6px;opacity:.8}
@@ -1896,6 +1900,7 @@ const CHANGELOG = [
   {version:"v10.2.2", date:"18 Dec 2026", signOut:false, items:[
     {i:"lock", t:"Sent posts are locked.", d:"Once a post is published it opens locked, so nothing changes by accident. You can still copy the text. Press Edit anyway to make a change; it locks again when you leave the post."},
     {i:"copy", t:"Duplicates keep their plans.", d:"Duplicating a post for another platform now keeps its status, scheduled date and embargo, so the copy sits on the same day. A copy of a published post comes in as Ready, never Published."},
+    {i:"repeat", t:"Flick through posts.", d:"In a post, press the left and right arrow keys, or use the ‹ › buttons at the top on a computer, to move through the Library list you came from, with its tab, filters and search."},
     {i:"library", t:"Clear search in one tap.", d:"The Library search box has a small × to clear what you typed."},
     {i:"signal", t:"Sounds are back.", d:"The publish and feedback sounds now play reliably, including in the Mac Dock web app after it has been in the background."}
   ]},
@@ -2457,7 +2462,7 @@ function navigate(view,id) {
     autosavePending=false;
     editorState={};
   }
-  if(view==="editor" && state.view!=="editor") state.editorReturn=state.view;
+  if(view==="editor" && state.view!=="editor"){ state.editorReturn=state.view; state.flickIds=libraryOrder(); }
   if(view==="settings" && state.view!=="settings"){ initSettings(); if(isAdminUser()) loadAdminUsers(); }
   state.view=view;if(id)state.editingId=id;
   state.speedDialOpen=false;
@@ -3101,6 +3106,29 @@ function flushForBackground() {
   if(editorState._postId) doSaveNow(editorState._postId);
   else pumpOutbox();
 }
+// v10.2.2 (Oli, 18 Dec): flick through posts in the editor with the left and right arrow keys (or the ‹ › buttons),
+// in the Library's order with its current tab, filters and search, as it was when the post was opened.
+function flickPos() {
+  const ids=(state.flickIds||[]).filter(function(id){ return state.posts.some(function(p){ return p.id===id; }); });
+  return {ids:ids, i:ids.indexOf(editorState._postId)};
+}
+function flickPost(dir) {
+  dir=Number(dir);
+  const f=flickPos();
+  if(f.i<0) return;
+  const next=f.ids[f.i+dir];
+  if(!next) return;
+  clearTimeout(autosaveTimer);
+  navigate("editor",next);
+  const ef=document.querySelector(".editor-form"); if(ef) ef.scrollTop=0;
+}
+function flickHTML() {
+  const f=flickPos();
+  // Not on the phone layout: its top bar has no room, and there are no arrow keys to go with them.
+  if(f.i<0||f.ids.length<2||isMobileViewport()) return "";
+  const b=function(dir,label,ch,off){ return '<button type="button" class="btn btn-ghost btn-sm flick-btn" aria-label="'+label+'" title="'+label+' (←/→)"'+(off?' disabled':'')+' data-on-click="call" data-fn="flickPost" data-a="'+dir+'">'+ch+'</button>'; };
+  return '<div class="flick">'+b(-1,"Previous post","‹",f.i===0)+'<span class="flick-n">'+(f.i+1)+' / '+f.ids.length+'</span>'+b(1,"Next post","›",f.i===f.ids.length-1)+'</div>';
+}
 function goBackFromEditor(postId) {
   clearTimeout(autosaveTimer);
   doSaveNow(postId);
@@ -3481,9 +3509,9 @@ function statusFilterMatches(p) {
   if(f==="unposted") return p.status!=="published"&&p.status!=="parked";
   return p.status===f;
 }
-function renderLibrary() {
-  if(state.libMode==="tidy") return renderTidy();
-  let filtered=state.posts.filter(function(p){
+// v10.2.2: the Library's current list (filters, status tab, search, sort), shared with the editor's left/right flick.
+function libraryFiltered() {
+  const filtered=state.posts.filter(function(p){
     if(isSystemRow(p)) return false;
     if(state.filterPillar&&p.pillar!==state.filterPillar)return false;
     if(state.filterPlatform&&p.platform!==state.filterPlatform)return false;
@@ -3494,7 +3522,17 @@ function renderLibrary() {
     }
     return true;
   });
-  filtered=sortPosts(filtered);
+  return sortPosts(filtered);
+}
+// The posts in the order the Library shows them: embargoed drafts and Ready posts sit at the bottom.
+function libraryOrder() {
+  const f=libraryFiltered();
+  const emb=function(p){ return p.status!=="published"&&parseBool(p.embargoed); };
+  return f.filter(function(p){ return !emb(p); }).concat(f.filter(emb)).map(function(p){ return p.id; });
+}
+function renderLibrary() {
+  if(state.libMode==="tidy") return renderTidy();
+  const filtered=libraryFiltered();
   // Embargoed posts that have not gone out yet (drafts and Ready, v9.2.6) sink to their own group at the bottom
   // of the grid, regardless of sort order.
   const inEmbargoGroup=function(p){ return p.status!=="published"&&parseBool(p.embargoed); };
@@ -4269,6 +4307,7 @@ function renderEditor(post) {
     + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+lift(pl.color)+';flex-shrink:0"></div>':"")
     + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
+    + flickHTML()
     + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" data-on-click="call" data-fn="deletePost" data-a="'+post.id+'">Delete</button></div>'
     + '<div class="editor-wrap"><div class="editor-form'+(locked?' is-locked':'')+'">'
     + lockBarHTML(locked)
@@ -5322,6 +5361,12 @@ document.addEventListener("keydown", function(e) {
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
   if (state.showUrlModal || state.speedDialOpen) return;
+  // v10.2.2: left/right flick between posts in the editor (never while typing: fields return above)
+  if (state.view === "editor" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    e.preventDefault();
+    flickPost(e.key === "ArrowLeft" ? -1 : 1);
+    return;
+  }
   if (e.key === "1") { navigate("overview"); }
   else if (e.key === "2") { navigate("library"); }
   else if (e.key === "3") { navigate("calendar"); }
@@ -5766,7 +5811,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,flickPost:flickPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
