@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Bq/dZw8Z1i7mpZxgM2RDILjCPuqOVKqWyAd2J0Z7r8w=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-sNXWjN32lG31pdSpJJX7k17EwVl2TViVGpM8/PBZj/s=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -442,6 +442,31 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .postnow-text{flex:1 1 220px;min-width:0;font-size:12px;color:var(--text2);line-height:1.5}
 .postnow-text b{display:block;color:var(--text);font-size:13px}
 .postnow-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lib-search{position:relative;display:inline-flex;align-items:center}
+.lib-search-x{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:0;background:rgba(255,255,255,0.1);color:var(--text2);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lib-search-x:hover{background:rgba(255,255,255,0.2);color:var(--text)}
+.flick{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.flick-btn{min-width:30px;justify-content:center;font-size:16px;line-height:1;padding:4px 8px}
+.flick-btn:disabled{opacity:.3;cursor:default}
+.flick-n{font-family:var(--font-mono);font-size:11px;color:var(--text3);min-width:44px;text-align:center}
+.cal-cell{position:relative}
+.cal-more{align-self:flex-start;font-size:9px;color:var(--text2);font-family:var(--font-mono);padding:1px 6px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.05);cursor:pointer}
+.cal-more:hover{color:var(--text);border-color:var(--accent)}
+.cal-pop{position:absolute;top:-1px;left:-1px;min-width:calc(100% + 2px);width:max-content;max-width:260px;z-index:20;display:flex;flex-direction:column;gap:3px;padding:6px;border-radius:6px;background:#1E1510;border:1px solid rgba(255,138,61,0.55);box-shadow:0 12px 30px rgba(0,0,0,0.55)}
+.cal-pop .cal-card{max-width:100%}
+.cal-cell.pop-open{overflow:visible;z-index:20;min-width:0}
+.cal-cell.pop-left .cal-pop{left:auto;right:-1px}
+.cal-pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.cal-pop-x{border:0;background:none;color:var(--text2);font-size:15px;line-height:1;cursor:pointer;padding:0 2px}
+.pn-url{display:flex;gap:8px;align-items:center}
+.pn-url .form-input{flex:1;min-width:0}
+.pn-url .btn{flex:none}
+.form-input.pn-filled{border-color:#8FD0A5}
+.lockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
+.lockbar.open{border-color:#C25B3F66;background:#C25B3F0D}
+.lockbar b .nav-icon{width:13px;height:13px;vertical-align:-2px;margin-right:6px;opacity:.8}
+.editor-form.is-locked .form-input[readonly],.editor-form.is-locked .form-input:disabled,.editor-form.is-locked [inert]{opacity:.62}
+.editor-form.is-locked .form-input:disabled{cursor:default}
 .postnow-hint{font-size:11px;color:var(--text3);font-family:var(--font-mono);line-height:1.5;margin:-8px 0 14px}
 
 /* ============ v9: SPACE SCENE, shared by the loading screen and the sign-in ============ */
@@ -1265,7 +1290,8 @@ body.is-rehearsal::before{content:"REHEARSAL  ·  COPY OF YOUR REAL POSTS  ·  C
   .lib-fbtn{display:inline-flex;align-items:center;gap:6px;order:1;flex:none;padding:8px 14px;border-radius:20px;font-size:13px;font-family:var(--font-body);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2)}
   .lib-fbtn.on{border-color:var(--accent);color:var(--accent)}
   .lib-fbtn b{background:var(--accent);color:#140E0A;border-radius:10px;padding:0 6px;font-size:11px}
-  .filters #lib-search-input{order:0;width:auto!important;flex:1 1 0;min-width:0}
+  .filters .lib-search{order:0;flex:1 1 0;min-width:0}
+  .filters #lib-search-input{width:100%!important;min-width:0}
   .lib-count{order:2;margin-left:0!important}
   .lib-fpanel{display:none;order:3;flex:1 1 100%;flex-wrap:wrap;gap:8px;align-items:center}
   .lib-fpanel.open{display:flex}
@@ -1538,7 +1564,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.2.1";
+const APP_VERSION = "v10.2.2";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1884,6 +1910,15 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.2.2", date:"18 Dec 2026", signOut:false, items:[
+    {i:"lock", t:"Sent posts are locked.", d:"Once a post is published it opens locked, so nothing changes by accident. You can still copy the text. Press Edit anyway to make a change; it locks again when you leave the post."},
+    {i:"copy", t:"Duplicates keep their plans.", d:"Duplicating a post for another platform now keeps its status, scheduled date and embargo, so the copy sits on the same day. A copy of a published post comes in as Ready, never Published."},
+    {i:"calendar", t:"See every post on a busy day.", d:"When a Calendar day has more posts than fit, press +1 more to see them all, then open or drag any of them."},
+    {i:"check", t:"Tidier post links.", d:"Links are saved without the tracking bits LinkedIn, Instagram and TikTok add when you copy them. After Post now, Did it go out? fills in the link from your clipboard where your browser allows it, or press Paste link."},
+    {i:"repeat", t:"Flick through posts.", d:"In a post, press the left and right arrow keys, or use the ‹ › buttons at the top on a computer, to move through the Library list you came from, with its tab, filters and search."},
+    {i:"library", t:"Clear search in one tap.", d:"The Library search box has a small × to clear what you typed."},
+    {i:"signal", t:"Sounds are back.", d:"The publish and feedback sounds now play reliably, including in the Mac Dock web app after it has been in the background."}
+  ]},
   {version:"v10.2.1", date:"17 Dec 2026", signOut:false, items:[
     {i:"layers", t:"Made for a folding phone.", d:"Opened out, a folding phone or a tablet now gets the easy phone layout, like ST Hub: a top bar, the round menu button and one page that scrolls, so Safari tucks its buttons away. Arcturus also opens full screen from a Home Screen icon. If yours still shows Safari, remove the icon and add it again."}
   ]},
@@ -2442,8 +2477,9 @@ function navigate(view,id) {
     autosavePending=false;
     editorState={};
   }
-  if(view==="editor" && state.view!=="editor") state.editorReturn=state.view;
+  if(view==="editor" && state.view!=="editor"){ state.editorReturn=state.view; state.flickIds=libraryOrder(); }
   if(view==="settings" && state.view!=="settings"){ initSettings(); if(isAdminUser()) loadAdminUsers(); }
+  if(view!=="calendar") state.calOpenDay="";
   state.view=view;if(id)state.editingId=id;
   state.speedDialOpen=false;
   render();
@@ -2997,7 +3033,11 @@ function duplicatePost(postId,targetPlatform) {
   const newPost=blankPost({
     title:(orig.title||"Untitled")+" for "+platformLabel(newPlatform),
     pillar:orig.pillar,
-    status:"draft",
+    // v10.2.2 (Oli, 18 Dec): a duplicate carries the original's status, scheduled date and embargo, so it goes out
+    // alongside it. It is never Published: a copy of a sent post comes in as Ready, dated the day the original went out.
+    status:orig.status==="published"?"ready":(orig.status||"draft"),
+    suggested_date:orig.suggested_date||(orig.status==="published"?(orig.published_at||""):""),
+    embargoed:parseBool(orig.embargoed),
     platform:newPlatform,
     body:orig.body||"",
     photo_brief:orig.photo_brief||"",
@@ -3081,6 +3121,29 @@ function flushForBackground() {
   if(!auth.session) return;
   if(editorState._postId) doSaveNow(editorState._postId);
   else pumpOutbox();
+}
+// v10.2.2 (Oli, 18 Dec): flick through posts in the editor with the left and right arrow keys (or the ‹ › buttons),
+// in the Library's order with its current tab, filters and search, as it was when the post was opened.
+function flickPos() {
+  const ids=(state.flickIds||[]).filter(function(id){ return state.posts.some(function(p){ return p.id===id; }); });
+  return {ids:ids, i:ids.indexOf(editorState._postId)};
+}
+function flickPost(dir) {
+  dir=Number(dir);
+  const f=flickPos();
+  if(f.i<0) return;
+  const next=f.ids[f.i+dir];
+  if(!next) return;
+  clearTimeout(autosaveTimer);
+  navigate("editor",next);
+  const ef=document.querySelector(".editor-form"); if(ef) ef.scrollTop=0;
+}
+function flickHTML() {
+  const f=flickPos();
+  // Not on the phone layout: its top bar has no room, and there are no arrow keys to go with them.
+  if(f.i<0||f.ids.length<2||isMobileViewport()) return "";
+  const b=function(dir,label,ch,off){ return '<button type="button" class="btn btn-ghost btn-sm flick-btn" aria-label="'+label+'" title="'+label+' (←/→)"'+(off?' disabled':'')+' data-on-click="call" data-fn="flickPost" data-a="'+dir+'">'+ch+'</button>'; };
+  return '<div class="flick">'+b(-1,"Previous post","‹",f.i===0)+'<span class="flick-n">'+(f.i+1)+' / '+f.ids.length+'</span>'+b(1,"Next post","›",f.i===f.ids.length-1)+'</div>';
 }
 function goBackFromEditor(postId) {
   clearTimeout(autosaveTimer);
@@ -3462,9 +3525,9 @@ function statusFilterMatches(p) {
   if(f==="unposted") return p.status!=="published"&&p.status!=="parked";
   return p.status===f;
 }
-function renderLibrary() {
-  if(state.libMode==="tidy") return renderTidy();
-  let filtered=state.posts.filter(function(p){
+// v10.2.2: the Library's current list (filters, status tab, search, sort), shared with the editor's left/right flick.
+function libraryFiltered() {
+  const filtered=state.posts.filter(function(p){
     if(isSystemRow(p)) return false;
     if(state.filterPillar&&p.pillar!==state.filterPillar)return false;
     if(state.filterPlatform&&p.platform!==state.filterPlatform)return false;
@@ -3475,7 +3538,17 @@ function renderLibrary() {
     }
     return true;
   });
-  filtered=sortPosts(filtered);
+  return sortPosts(filtered);
+}
+// The posts in the order the Library shows them: embargoed drafts and Ready posts sit at the bottom.
+function libraryOrder() {
+  const f=libraryFiltered();
+  const emb=function(p){ return p.status!=="published"&&parseBool(p.embargoed); };
+  return f.filter(function(p){ return !emb(p); }).concat(f.filter(emb)).map(function(p){ return p.id; });
+}
+function renderLibrary() {
+  if(state.libMode==="tidy") return renderTidy();
+  const filtered=libraryFiltered();
   // Embargoed posts that have not gone out yet (drafts and Ready, v9.2.6) sink to their own group at the bottom
   // of the grid, regardless of sort order.
   const inEmbargoGroup=function(p){ return p.status!=="published"&&parseBool(p.embargoed); };
@@ -3484,7 +3557,8 @@ function renderLibrary() {
   const realPostCount=state.posts.filter(function(p){return !isSystemRow(p);}).length;
   let html = '<div class="content">' + libModeHTML(tidyCount())
     + '<div class="filters">'
-    + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">';
+    + '<span class="lib-search"><input class="form-input" id="lib-search-input" style="width:200px;padding:6px 30px 6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">'
+    + (state.search?'<button type="button" class="lib-search-x" aria-label="Clear search" title="Clear search" data-on-click="libSearchClear">×</button>':'')+'</span>';
   const activeFilters=(state.filterPillar?1:0)+(state.filterPlatform?1:0);
   html += '<button type="button" class="lib-fbtn'+((state.filtersOpen||activeFilters)?" on":"")+'" aria-expanded="'+(!!state.filtersOpen)+'" data-on-click="call" data-fn="toggleFilters">Filters'+(activeFilters?' <b>'+activeFilters+'</b>':'')+'</button>'
     + '<div class="lib-fpanel'+(state.filtersOpen?" open":"")+'">';
@@ -3979,14 +4053,22 @@ function renderCalendarDesktop() {
     const postsOnDay=scheduled.filter(function(p){ return calPostDateKey(p)===dateStr; });
     const showMonth = d.getDate()===1 || i===0;
     const dayLabel = showMonth ? d.getDate()+' '+d.toLocaleDateString("en-GB",{month:"short"}) : String(d.getDate());
-    html += '<div class="cal-cell'+(isToday?" today":"")+'" '
+    const popOpen=state.calOpenDay===dateStr&&postsOnDay.length>2;
+    html += '<div class="cal-cell'+(isToday?" today":"")+(popOpen?" pop-open":"")+(popOpen&&i%7>=4?" pop-left":"")+'" '
       + 'data-on-dragover="cellOver" '
       + 'data-on-dragleave="cellLeave" '
       + 'data-on-drop="calDrop" data-a="'+dateStr+'">'
       + '<span class="cal-cell-date">'+dayLabel+'</span>';
     postsOnDay.slice(0,2).forEach(function(p){ html += calCardHTML(p); });
     if(postsOnDay.length>2){
-      html += '<span style="font-size:9px;color:var(--text3);font-family:var(--font-mono);padding-left:2px">+'+(postsOnDay.length-2)+' more</span>';
+      // v10.2.2 (Oli, 18 Dec): the cell stays its usual size; "+N more" opens a small panel over it with every post.
+      html += '<button type="button" class="cal-more" data-on-click="call" data-fn="calOpenDay" data-a="'+dateStr+'">+'+(postsOnDay.length-2)+' more</button>';
+      if(state.calOpenDay===dateStr){
+        html += '<div class="cal-pop" role="dialog" aria-label="Posts on '+safe(dayLabel)+'"><div class="cal-pop-h"><span class="cal-cell-date">'+safe(d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))+' · '+postsOnDay.length+' posts</span>'
+          + '<button type="button" class="cal-pop-x" aria-label="Close" data-on-click="call" data-fn="calOpenDay" data-a="">×</button></div>';
+        postsOnDay.forEach(function(p){ html += calCardHTML(p); });
+        html += '</div>';
+      }
     }
     html += '</div>';
   });
@@ -3996,6 +4078,10 @@ function renderCalendarDesktop() {
 }
 // v9.2.6: the cell is passed in. Since v9.2.0 events are caught on the document, so evt.currentTarget is the
 // document itself, and reading it here threw an error before the date was ever saved.
+function calOpenDay(dateStr) {
+  state.calOpenDay=dateStr||"";
+  renderMain();
+}
 function handleCalDrop(evt,dateStr,cell) {
   evt.preventDefault();
   if(cell) cell.classList.remove("drag-over");
@@ -4059,6 +4145,8 @@ function initEditor(post) {
     published_at:post.published_at||"",post_url:post.post_url||"",
     photo_brief:post.photo_brief||"",suggested_date:post.suggested_date||"",embargoed:parseBool(post.embargoed),
     editingPublishedDate:false,
+    // v10.2.2: a published post opens locked; "Edit anyway" unlocks it until you leave the post
+    unlocked:false,
   };
 }
 function openUrlPrompt() {
@@ -4067,7 +4155,7 @@ function openUrlPrompt() {
 }
 function saveUrlFromModal() {
   const input=document.getElementById("url-modal-input");
-  const val=input?input.value.trim():"";
+  const val=cleanPostUrl(input?input.value:"");
   editorState.post_url=val;
   state.showUrlModal=false;
   render();
@@ -4101,7 +4189,7 @@ function handleStatusChip(val) {
   editorState.status=val;
   if(val==="published"){
     if(!editorState.published_at) editorState.published_at=new Date().toISOString();
-    if(!wasPublished) celebrate(editorState);
+    if(!wasPublished){ editorState.unlocked=true; celebrate(editorState); }
     if(state.postNow&&state.postNow.id===editorState._postId) clearPostNow();
   }
   const db=document.getElementById("pub-date-block");
@@ -4215,10 +4303,30 @@ function renderPerformanceSection() {
   html += '</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text3)">Verdict: '+verdictLine+(why?'<span class="verdict-why">'+(locked?"":"So far: ")+safe(why)+' against your usual '+safe(getPlatformDef(editorState.platform).label)+' post</span>':'')+'</div>';
   return html;
 }
+// v10.2.2 (Oli, 18 Dec): published posts are locked so nothing changes by accident.
+function isEditorLocked() { return editorState.status==="published" && !editorState.unlocked; }
+function lockBarHTML(locked) {
+  if(editorState.status!=="published") return "";
+  if(!locked) return '<div class="lockbar open"><div class="postnow-text"><b>Editing a sent post</b>Changes save as usual. It locks again when you leave this post.</div></div>';
+  const when=editorState.published_at?" on "+formatDate(editorState.published_at):"";
+  return '<div class="lockbar"><div class="postnow-text"><b>'+navIcon("lock")+'This post has been sent'+safe(when)+'</b>It\'s locked so nothing changes by accident. You can still copy the text.</div>'
+    + '<div class="postnow-actions"><button type="button" class="btn btn-ghost btn-sm" data-on-click="call" data-fn="unlockPost">Edit anyway</button></div></div>';
+}
+function unlockPost() {
+  if(editorState.status!=="published") return;
+  editorState.unlocked=true;
+  const scroller=document.querySelector(".editor-form"), top=scroller?scroller.scrollTop:0;
+  render();
+  const f=document.querySelector(".editor-form"); if(f) f.scrollTop=top;
+}
 function renderEditor(post) {
   const e=editorState;
   const pl=getPillar(e.pillar);
   const otherPlatforms=enabledPlatforms().filter(function(p){return p.id!==e.platform;});
+  // v10.2.2: once a post has gone out it is locked against accidental changes. Copy text, Duplicate, View post and
+  // the results still work. A link can still be added if it is missing, since that is the usual next step.
+  const locked=isEditorLocked();
+  const RO=locked?" readonly":"", DIS=locked?" disabled":"", IN=locked?" inert":"";
   // On mobile the topbar shows the wordmark and save indicator top left, with Back and Delete top right.
   let html = '<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0"><div class="topbar editor-topbar">'
     + brandHTML("eb-brand")+indicatorHTML("ai-mobile")
@@ -4227,35 +4335,37 @@ function renderEditor(post) {
     + (pl?'<div style="width:10px;height:10px;border-radius:2px;background:'+lift(pl.color)+';flex-shrink:0"></div>':"")
     + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
+    + flickHTML()
     + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" data-on-click="call" data-fn="deletePost" data-a="'+post.id+'">Delete</button></div>'
-    + '<div class="editor-wrap"><div class="editor-form">'
-    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300" value="'+safe(e.title)+'" '+(e.title?"":"autofocus ")+'data-on-input="editorTitle" data-a="'+post.id+'" placeholder="What\'s the core idea in a line?"></div>'
+    + '<div class="editor-wrap"><div class="editor-form'+(locked?' is-locked':'')+'">'
+    + lockBarHTML(locked)
+    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300"'+RO+' value="'+safe(e.title)+'" '+(e.title||locked?"":"autofocus ")+'data-on-input="editorTitle" data-a="'+post.id+'" placeholder="What\'s the core idea in a line?"></div>'
     + '<div class="form-row">'
-    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select" data-on-change="editorPillar" data-a="'+post.id+'">';
+    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select"'+DIS+' data-on-change="editorPillar" data-a="'+post.id+'">';
   const pillarOpts=PILLARS.slice();
   if(pl&&pillarOpts.indexOf(pl)===-1) pillarOpts.push(pl);
   pillarOpts.forEach(function(p){ html += '<option value="'+p.id+'" '+(e.pillar===p.id?"selected":"")+'>'+safe(p.label||p.short)+(p.hidden?" (hidden)":"")+'</option>'; });
   html += '</select></div>'
-    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select" data-on-change="platformChange">';
+    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select"'+DIS+' data-on-change="platformChange">';
   // The platforms switched on in Settings, plus this post's own platform if that one has since been switched off
   const platOpts=enabledPlatforms().slice();
   if(!platOpts.some(function(p){return p.id===e.platform;})) platOpts.push(getPlatformDef(e.platform));
   platOpts.forEach(function(p){ html += '<option value="'+p.id+'" '+(e.platform===p.id?"selected":"")+'>'+p.label+'</option>'; });
   html += '</select></div></div>'
-    + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips">'+renderStatusChips()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check">'+renderEmbargoCheck()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" data-on-change="suggestedDateChange" data-a="'+post.id+'"></div>'
-    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
+    + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips"'+IN+'>'+renderStatusChips()+'</div></div>'
+    + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check"'+IN+'>'+renderEmbargoCheck()+'</div></div>'
+    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input"'+DIS+' value="'+localDateKey(e.suggested_date)+'" data-on-change="suggestedDateChange" data-a="'+post.id+'"></div>'
+    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000"'+RO+' data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
     + '<div class="form-group"><label class="form-label">Body Text</label>'
     + '<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px">'
     + '<button class="btn btn-copy" data-on-click="copyBody">'+navIcon("copy")+'Copy text</button>'
     + '</div>'
-    + '<textarea class="form-input form-textarea tall" maxlength="49000" data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
+    + '<textarea class="form-input form-textarea tall" maxlength="49000"'+RO+' data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
     + '<div class="word-count-row"><span class="word-count-text" id="word-count-display">'+wordCountHTML()+'</span></div>'
     + '</div>'
     + '<div id="postnow-wrap">'+postNowHTML()+'</div>'
-    + '<div class="form-group"><label class="form-label">Published Date</label><div id="pub-date-block">'+renderPublishedDateBlock()+'</div></div>'
-    + '<div id="post-url-wrap">'+renderPostUrlSection()+'</div>'
+    + '<div class="form-group"><label class="form-label">Published Date</label><div id="pub-date-block"'+IN+'>'+renderPublishedDateBlock()+'</div></div>'
+    + '<div id="post-url-wrap"'+(locked&&e.post_url?' inert':'')+'>'+renderPostUrlSection()+'</div>'
     + '<div id="performance-section">'+renderPerformanceSection()+'</div>';
   if(otherPlatforms.length){
     html += '<hr class="section-divider"><div class="section-heading">Duplicate</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">';
@@ -4304,6 +4414,46 @@ function postNowHTML() {
     + '<button type="button" class="btn '+(waiting?"btn-ghost":"btn-primary")+'" data-on-click="call" data-fn="postNow">'+platformBadge(def.id,16)+(waiting?"Open "+safe(def.label)+" again":"Post now")+'</button>'
     + '</div></div>';
 }
+// v10.2.2 (Oli, 18 Dec): links are saved clean. Share links carry tracking (LinkedIn's ?utm_source=share&rcm=…,
+// Instagram's ?igsh=…, TikTok's ?_r=1&_t=…); none of it is needed to open the post, so it is dropped.
+const LINK_TRACKING = /^(utm_\w+|igsh|igshid|rcm|trk|trackingId|lipi|si|fbclid|gclid|mc_cid|mc_eid|_r|_t|is_from_webapp|sender_device|sender_web_id|share_app_id|share_link_id)$/i;
+function cleanPostUrl(raw) {
+  const v = String(raw || "").trim();
+  if (!/^https?:\/\//i.test(v)) return v;
+  try {
+    const u = new URL(v);
+    const host = u.hostname.toLowerCase();
+    if (/(^|\.)(linkedin\.com|instagram\.com|tiktok\.com)$/.test(host)) u.search = "";
+    else Array.from(u.searchParams.keys()).forEach(function(k){ if (LINK_TRACKING.test(k)) u.searchParams.delete(k); });
+    u.hash = "";
+    u.protocol = "https:";
+    return u.toString();
+  } catch (e) { return v; }
+}
+// A link to a single post (not a profile or feed) on one of the platforms. Used to pick a link off the clipboard.
+function postLinkPlatform(raw) {
+  try {
+    const u = new URL(String(raw || "").trim()), h = u.hostname.toLowerCase(), p = u.pathname;
+    if (/(^|\.)linkedin\.com$/.test(h) && /^\/(posts\/|feed\/update\/)/.test(p)) return "linkedin";
+    if (/(^|\.)instagram\.com$/.test(h) && /^\/(p|reel|reels|tv)\/[\w-]+/.test(p)) return "instagram";
+    if ((/(^|\.)tiktok\.com$/.test(h) && /\/video\/\d+/.test(p)) || /^(vm|vt)\.tiktok\.com$/.test(h)) return "tiktok";
+  } catch (e) {}
+  return "";
+}
+// Fills the link box from the clipboard if it holds this platform's post link. Silent: browsers that need a tap
+// to read the clipboard (Safari) just say no, and the Paste link button does it with that tap instead.
+function postNowFromClipboard(byTap) {
+  const pn = state.postNow;
+  if (!pn || !navigator.clipboard || !navigator.clipboard.readText) { if (byTap) showToast("Paste the link into the box", true); return; }
+  navigator.clipboard.readText().then(function(t) {
+    const el = document.getElementById("postnow-url");
+    if (!el || (el.value.trim() && !byTap)) return;
+    const plat = postLinkPlatform(t);
+    if (plat && (plat === pn.platform || byTap)) { el.value = cleanPostUrl(t); el.classList.add("pn-filled"); state.postNowError = ""; }
+    else if (byTap) { showToast("No post link on your clipboard yet", true); }
+  }).catch(function() { if (byTap) showToast("Paste the link into the box", true); });
+}
+function postNowPaste() { postNowFromClipboard(true); }
 function postNow() {
   const id=editorState._postId;
   if(!id||editorState.embargoed||editorState.status==="published") return;
@@ -4363,7 +4513,7 @@ function confirmPostNow() {
   if(!state.postNow) return;
   const id=state.postNow.id;
   const input=document.getElementById("postnow-url");
-  const url=input?input.value.trim():"";
+  const url=cleanPostUrl(input?input.value:"");
   if(url&&!/^https?:\/\/\S+$/i.test(url)){
     state.postNowError="That does not look like a link. It should start with https://";
     renderOverlays();
@@ -4399,7 +4549,8 @@ function postNowModalHTML() {
   return '<div class="modal-overlay" style="z-index:290" data-on-click="backdropPostNow"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pn-h" style="width:440px">'
     + '<div class="modal-title" id="pn-h">Did it go out?</div>'
     + '<div class="modal-sub">If <b>'+(safe(post.title)||"your post")+'</b> is now live on '+safe(def.label)+', paste its link here so its telemetry can come in. You can also add the link later.</div>'
-    + '<div class="form-group"><input class="form-input" id="postnow-url" maxlength="2000" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..." data-on-keydown="postNowKey"></div>'
+    + '<div class="form-group pn-url"><input class="form-input" id="postnow-url" maxlength="2000" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..." data-on-keydown="postNowKey">'
+    + '<button type="button" class="btn btn-ghost btn-sm" data-on-click="call" data-fn="postNowPaste">'+navIcon("copy")+'Paste link</button></div>'
     + '<div class="postnow-hint">'+safe(POST_NOW_LINK_HELP[def.id]||"")+'</div>'
     + '<div class="login-msg'+(state.postNowError?' error':'')+'" role="status">'+safe(state.postNowError)+'</div>'
     + '<div style="display:flex;gap:8px;justify-content:flex-end">'
@@ -4835,6 +4986,7 @@ function renderOverlays() {
   } else if(showPn && !showWn && !state.updateAvailable && !isMobileViewport()){
     setTimeout(function(){ const el=document.getElementById("postnow-url"); if(el) el.focus(); },30);
   }
+  if(showPn) setTimeout(function(){ postNowFromClipboard(false); },60);
 }
 // Open tabs and home-screen copies never see a new deploy on their own, so this re-fetches the page itself, reads
 // its APP_VERSION and, if that is newer than the running one, asks for a reload. It does nothing wherever the
@@ -5251,6 +5403,14 @@ document.addEventListener("click", function(e) {
   try { t.showPicker(); } catch (err) {}
 }, true);
 
+// v10.2.2: a click anywhere outside the Calendar's "+N more" panel closes it.
+document.addEventListener("click", function(e) {
+  if (!state.calOpenDay) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest(".cal-pop") || t.closest(".cal-more"))) return;
+  state.calOpenDay = "";
+  if (state.view === "calendar") renderMain();
+});
 // ── KEYBOARD SHORTCUTS ──────────────────────────────────────────────
 // 1/2/3/4 jump to Overview/Library/Calendar/Settings, N starts a new post. Ignored while typing in any field, or while
 // a modal is open, so it never fires mid-sentence.
@@ -5265,6 +5425,7 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "Escape" && auth.session) {
     if (state.showUrlModal) { state.showUrlModal = false; render(); return; }
     if (state.speedDialOpen) { setSpeedDial(false); return; }
+    if (state.calOpenDay) { calOpenDay(""); return; }
     if (state.updateAvailable) return;
     if (state.view === "editor" && editorState._postId) {
       const t = e.target, tg = (t.tagName || "").toLowerCase();
@@ -5279,6 +5440,12 @@ document.addEventListener("keydown", function(e) {
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
   if (state.showUrlModal || state.speedDialOpen) return;
+  // v10.2.2: left/right flick between posts in the editor (never while typing: fields return above)
+  if (state.view === "editor" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    e.preventDefault();
+    flickPost(e.key === "ArrowLeft" ? -1 : 1);
+    return;
+  }
   if (e.key === "1") { navigate("overview"); }
   else if (e.key === "2") { navigate("library"); }
   else if (e.key === "3") { navigate("calendar"); }
@@ -5304,22 +5471,42 @@ window.addEventListener("resize", function(){
 // Seen-the-opening flag, one per person on this device. New for the Cloudflare build, so everyone sees it once more.
 const INTRO_KEY_PREFIX = "arcturus_intro_10_";
 let arcAudio = null;
-// Browsers only let sound play after a tap or click, so this is also called when someone presses Sign in.
+// Browsers only let sound play after a tap, click or key press. v10.2.2: this now runs on EVERY tap, click and key
+// press, not just the first, because Safari (and the Mac Dock web app above all) parks the sound engine as
+// "suspended" or "interrupted" whenever the window goes to the background, and nothing woke it again, so the
+// publish and feedback sounds stayed silent. A closed engine is replaced, and a silent blip on first use fully
+// unlocks older Safari.
 function unlockAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    if (!arcAudio) arcAudio = new AC();
-    if (arcAudio.state === "suspended") arcAudio.resume();
+    if (arcAudio && arcAudio.state === "closed") arcAudio = null;
+    if (!arcAudio) {
+      arcAudio = new AC();
+      const b = arcAudio.createBuffer(1, 1, 22050), s = arcAudio.createBufferSource();
+      s.buffer = b; s.connect(arcAudio.destination); s.start(0);
+    }
+    if (arcAudio.state !== "running") { const r = arcAudio.resume(); if (r && r.catch) r.catch(function(){}); }
   } catch (e) {}
 }
-document.addEventListener("pointerdown", unlockAudio, {once:true, passive:true});
+// Runs play(ctx) once the sound engine is actually running. If it is still waking, it waits for it (up to 1.5s)
+// instead of scheduling notes on a stopped clock, which is what made the sounds go missing.
+function withAudio(play) {
+  unlockAudio();
+  const c = arcAudio; if (!c) return;
+  if (c.state === "running") { try { play(c); } catch (e) {} return; }
+  let done = false;
+  const go = function(){ if (done || c.state !== "running") return; done = true; try { play(c); } catch (e) {} };
+  try { const r = c.resume(); if (r && r.then) r.then(go, function(){}); } catch (e) {}
+  c.addEventListener && c.addEventListener("statechange", go);
+  setTimeout(function(){ done = true; c.removeEventListener && c.removeEventListener("statechange", go); }, 1500);
+}
+["pointerdown", "touchend", "click", "keydown"].forEach(function(t){ document.addEventListener(t, unlockAudio, {capture:true, passive:true}); });
 // The signal sound (chosen 14 Dec, "Pips + bright chord"): two radio pips, a bright chime, and a warm two-note space
 // chord blooming under it with a long reverb. Plays when a post is published and when feedback lands.
-function signalSound() {
-  try {
-    unlockAudio();
-    const c = arcAudio; if (!c) return;
+function signalSound() { withAudio(signalSoundPlay); }
+function signalSoundPlay(c) {
+  {
     const out = c.createGain(); out.gain.value = 0.9; out.connect(c.destination);
     const t = c.currentTime + 0.05;
     // light echo and reverb, like a signal coming back from far away
@@ -5356,14 +5543,12 @@ function signalSound() {
     pip(t); pip(t + 0.14);
     chime(t + 0.29, 1800, 0.24, 0.9); chime(t + 0.36, 2400, 0.12, 0.7);
     swell(t + 0.3, 110, 0.44, 2.2, [1, 1.5]);
-  } catch (e) {}
+  }
 }
 // One long score: strings swell in from nothing, crest on the ARCTURUS flash, then open out and ring away.
-function sting() {
+function sting() { withAudio(stingPlay); }
+function stingPlay(ctx) {
   try {
-    unlockAudio();
-    const ctx = arcAudio;
-    if (!ctx) return;
     const t0 = ctx.currentTime + 0.1;
     const out = ctx.createGain(); out.gain.value = 0.8;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
@@ -5705,7 +5890,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,postNowPaste:postNowPaste,calOpenDay:calOpenDay,flickPost:flickPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
@@ -5720,6 +5905,7 @@ const ACTIONS = {
     const p = el.selectionStart; state.search = el.value; renderMain();
     const e = $("lib-search-input"); if (e) { e.focus(); e.setSelectionRange(p, p); }
   },
+  libSearchClear: function(){ state.search = ""; renderMain(); const e = $("lib-search-input"); if (e) e.focus(); },
   filterPillar: function(el, ev, d){ state.filterPillar = state.filterPillar === d.a ? null : d.a; renderMain(); },
   filterPlatform: function(el, ev, d){ state.filterPlatform = state.filterPlatform === d.a ? null : d.a; renderMain(); },
   suggestedDateSet: function(el, ev, d){ updateSuggestedDate(d.a, el.value); },
