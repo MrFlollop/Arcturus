@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- v9.2 CSP: the script-src hash is the SHA-256 of the single inline script block near the end of this file. It MUST be recomputed after ANY edit to that block, or the app will not start. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Bq/dZw8Z1i7mpZxgM2RDILjCPuqOVKqWyAd2J0Z7r8w=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-i92lc8Rbs8rd9gGyfz7sPrvdWhwBH77WByHs0F3f+Vs=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arcturus">
@@ -442,6 +442,14 @@ button,.status-chip,.post-card,.nav-item,.cal-agenda-row{touch-action:manipulati
 .postnow-text{flex:1 1 220px;min-width:0;font-size:12px;color:var(--text2);line-height:1.5}
 .postnow-text b{display:block;color:var(--text);font-size:13px}
 .postnow-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lib-search{position:relative;display:inline-flex;align-items:center}
+.lib-search-x{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:0;background:rgba(255,255,255,0.1);color:var(--text2);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lib-search-x:hover{background:rgba(255,255,255,0.2);color:var(--text)}
+.lockbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
+.lockbar.open{border-color:#C25B3F66;background:#C25B3F0D}
+.lockbar b .nav-icon{width:13px;height:13px;vertical-align:-2px;margin-right:6px;opacity:.8}
+.editor-form.is-locked .form-input[readonly],.editor-form.is-locked .form-input:disabled,.editor-form.is-locked [inert]{opacity:.62}
+.editor-form.is-locked .form-input:disabled{cursor:default}
 .postnow-hint{font-size:11px;color:var(--text3);font-family:var(--font-mono);line-height:1.5;margin:-8px 0 14px}
 
 /* ============ v9: SPACE SCENE, shared by the loading screen and the sign-in ============ */
@@ -1265,7 +1273,8 @@ body.is-rehearsal::before{content:"REHEARSAL  ·  COPY OF YOUR REAL POSTS  ·  C
   .lib-fbtn{display:inline-flex;align-items:center;gap:6px;order:1;flex:none;padding:8px 14px;border-radius:20px;font-size:13px;font-family:var(--font-body);cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2)}
   .lib-fbtn.on{border-color:var(--accent);color:var(--accent)}
   .lib-fbtn b{background:var(--accent);color:#140E0A;border-radius:10px;padding:0 6px;font-size:11px}
-  .filters #lib-search-input{order:0;width:auto!important;flex:1 1 0;min-width:0}
+  .filters .lib-search{order:0;flex:1 1 0;min-width:0}
+  .filters #lib-search-input{width:100%!important;min-width:0}
   .lib-count{order:2;margin-left:0!important}
   .lib-fpanel{display:none;order:3;flex:1 1 100%;flex-wrap:wrap;gap:8px;align-items:center}
   .lib-fpanel.open{display:flex}
@@ -1538,7 +1547,7 @@ body.is-playground::before{content:"PLAYGROUND  ·  MADE-UP TEST DATA  ·  NOT T
 <div id="overlay-root"></div>
 <div id="toast" class="toast"></div>
 <script>
-const APP_VERSION = "v10.2.1";
+const APP_VERSION = "v10.2.2";
 // ── v9.1: SPACE HUD, GLASS HELPERS AND SIGNAL STATUS ──────────────
 // Dark colours (a navy platform, a deep purple pillar) would vanish on the night sky, so text colours are lifted
 // towards white at the moment they are drawn. The stored colours are never changed.
@@ -1884,6 +1893,12 @@ const LAST_SEEN_KEY = "arcturus_last_seen_version";
 // Newest first, customer-facing only, short. Each item has an icon name (see NAV_ICONS), a bold lead-in and a plain sentence.
 // Add an entry for every release. Add signOut:false to an entry for a tiny fix that should not sign everyone out.
 const CHANGELOG = [
+  {version:"v10.2.2", date:"18 Dec 2026", signOut:false, items:[
+    {i:"lock", t:"Sent posts are locked.", d:"Once a post is published it opens locked, so nothing changes by accident. You can still copy the text. Press Edit anyway to make a change; it locks again when you leave the post."},
+    {i:"copy", t:"Duplicates keep their plans.", d:"Duplicating a post for another platform now keeps its status, scheduled date and embargo, so the copy sits on the same day. A copy of a published post comes in as Ready, never Published."},
+    {i:"library", t:"Clear search in one tap.", d:"The Library search box has a small × to clear what you typed."},
+    {i:"signal", t:"Sounds are back.", d:"The publish and feedback sounds now play reliably, including in the Mac Dock web app after it has been in the background."}
+  ]},
   {version:"v10.2.1", date:"17 Dec 2026", signOut:false, items:[
     {i:"layers", t:"Made for a folding phone.", d:"Opened out, a folding phone or a tablet now gets the easy phone layout, like ST Hub: a top bar, the round menu button and one page that scrolls, so Safari tucks its buttons away. Arcturus also opens full screen from a Home Screen icon. If yours still shows Safari, remove the icon and add it again."}
   ]},
@@ -2997,7 +3012,11 @@ function duplicatePost(postId,targetPlatform) {
   const newPost=blankPost({
     title:(orig.title||"Untitled")+" for "+platformLabel(newPlatform),
     pillar:orig.pillar,
-    status:"draft",
+    // v10.2.2 (Oli, 18 Dec): a duplicate carries the original's status, scheduled date and embargo, so it goes out
+    // alongside it. It is never Published: a copy of a sent post comes in as Ready, dated the day the original went out.
+    status:orig.status==="published"?"ready":(orig.status||"draft"),
+    suggested_date:orig.suggested_date||(orig.status==="published"?(orig.published_at||""):""),
+    embargoed:parseBool(orig.embargoed),
     platform:newPlatform,
     body:orig.body||"",
     photo_brief:orig.photo_brief||"",
@@ -3484,7 +3503,8 @@ function renderLibrary() {
   const realPostCount=state.posts.filter(function(p){return !isSystemRow(p);}).length;
   let html = '<div class="content">' + libModeHTML(tidyCount())
     + '<div class="filters">'
-    + '<input class="form-input" id="lib-search-input" style="width:200px;padding:6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">';
+    + '<span class="lib-search"><input class="form-input" id="lib-search-input" style="width:200px;padding:6px 30px 6px 12px;font-size:12px;border-radius:20px" placeholder="Search posts…" value="'+safe(state.search)+'" data-on-input="libSearch">'
+    + (state.search?'<button type="button" class="lib-search-x" aria-label="Clear search" title="Clear search" data-on-click="libSearchClear">×</button>':'')+'</span>';
   const activeFilters=(state.filterPillar?1:0)+(state.filterPlatform?1:0);
   html += '<button type="button" class="lib-fbtn'+((state.filtersOpen||activeFilters)?" on":"")+'" aria-expanded="'+(!!state.filtersOpen)+'" data-on-click="call" data-fn="toggleFilters">Filters'+(activeFilters?' <b>'+activeFilters+'</b>':'')+'</button>'
     + '<div class="lib-fpanel'+(state.filtersOpen?" open":"")+'">';
@@ -4059,6 +4079,8 @@ function initEditor(post) {
     published_at:post.published_at||"",post_url:post.post_url||"",
     photo_brief:post.photo_brief||"",suggested_date:post.suggested_date||"",embargoed:parseBool(post.embargoed),
     editingPublishedDate:false,
+    // v10.2.2: a published post opens locked; "Edit anyway" unlocks it until you leave the post
+    unlocked:false,
   };
 }
 function openUrlPrompt() {
@@ -4101,7 +4123,7 @@ function handleStatusChip(val) {
   editorState.status=val;
   if(val==="published"){
     if(!editorState.published_at) editorState.published_at=new Date().toISOString();
-    if(!wasPublished) celebrate(editorState);
+    if(!wasPublished){ editorState.unlocked=true; celebrate(editorState); }
     if(state.postNow&&state.postNow.id===editorState._postId) clearPostNow();
   }
   const db=document.getElementById("pub-date-block");
@@ -4215,10 +4237,30 @@ function renderPerformanceSection() {
   html += '</div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text3)">Verdict: '+verdictLine+(why?'<span class="verdict-why">'+(locked?"":"So far: ")+safe(why)+' against your usual '+safe(getPlatformDef(editorState.platform).label)+' post</span>':'')+'</div>';
   return html;
 }
+// v10.2.2 (Oli, 18 Dec): published posts are locked so nothing changes by accident.
+function isEditorLocked() { return editorState.status==="published" && !editorState.unlocked; }
+function lockBarHTML(locked) {
+  if(editorState.status!=="published") return "";
+  if(!locked) return '<div class="lockbar open"><div class="postnow-text"><b>Editing a sent post</b>Changes save as usual. It locks again when you leave this post.</div></div>';
+  const when=editorState.published_at?" on "+formatDate(editorState.published_at):"";
+  return '<div class="lockbar"><div class="postnow-text"><b>'+navIcon("lock")+'This post has been sent'+safe(when)+'</b>It\'s locked so nothing changes by accident. You can still copy the text.</div>'
+    + '<div class="postnow-actions"><button type="button" class="btn btn-ghost btn-sm" data-on-click="call" data-fn="unlockPost">Edit anyway</button></div></div>';
+}
+function unlockPost() {
+  if(editorState.status!=="published") return;
+  editorState.unlocked=true;
+  const scroller=document.querySelector(".editor-form"), top=scroller?scroller.scrollTop:0;
+  render();
+  const f=document.querySelector(".editor-form"); if(f) f.scrollTop=top;
+}
 function renderEditor(post) {
   const e=editorState;
   const pl=getPillar(e.pillar);
   const otherPlatforms=enabledPlatforms().filter(function(p){return p.id!==e.platform;});
+  // v10.2.2: once a post has gone out it is locked against accidental changes. Copy text, Duplicate, View post and
+  // the results still work. A link can still be added if it is missing, since that is the usual next step.
+  const locked=isEditorLocked();
+  const RO=locked?" readonly":"", DIS=locked?" disabled":"", IN=locked?" inert":"";
   // On mobile the topbar shows the wordmark and save indicator top left, with Back and Delete top right.
   let html = '<div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0"><div class="topbar editor-topbar">'
     + brandHTML("eb-brand")+indicatorHTML("ai-mobile")
@@ -4228,34 +4270,35 @@ function renderEditor(post) {
     + '<span id="editor-title-display" style="font-family:var(--font-display);font-size:21px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(safe(e.title)||'<em style="color:var(--text3);font-style:italic">Untitled post</em>')+'</span>'
     + indicatorHTML("ai-desktop")+'</div>'
     + hudHTML(VIEW_HUD.editor)+'<button class="btn btn-danger btn-sm eb-delete" data-on-click="call" data-fn="deletePost" data-a="'+post.id+'">Delete</button></div>'
-    + '<div class="editor-wrap"><div class="editor-form">'
-    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300" value="'+safe(e.title)+'" '+(e.title?"":"autofocus ")+'data-on-input="editorTitle" data-a="'+post.id+'" placeholder="What\'s the core idea in a line?"></div>'
+    + '<div class="editor-wrap"><div class="editor-form'+(locked?' is-locked':'')+'">'
+    + lockBarHTML(locked)
+    + '<div class="form-group"><label class="form-label">Title</label><input class="form-input" maxlength="300"'+RO+' value="'+safe(e.title)+'" '+(e.title||locked?"":"autofocus ")+'data-on-input="editorTitle" data-a="'+post.id+'" placeholder="What\'s the core idea in a line?"></div>'
     + '<div class="form-row">'
-    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select" data-on-change="editorPillar" data-a="'+post.id+'">';
+    + '<div class="form-group"><label class="form-label">Pillar</label><select class="form-input form-select"'+DIS+' data-on-change="editorPillar" data-a="'+post.id+'">';
   const pillarOpts=PILLARS.slice();
   if(pl&&pillarOpts.indexOf(pl)===-1) pillarOpts.push(pl);
   pillarOpts.forEach(function(p){ html += '<option value="'+p.id+'" '+(e.pillar===p.id?"selected":"")+'>'+safe(p.label||p.short)+(p.hidden?" (hidden)":"")+'</option>'; });
   html += '</select></div>'
-    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select" data-on-change="platformChange">';
+    + '<div class="form-group"><label class="form-label">Platform</label><select class="form-input form-select"'+DIS+' data-on-change="platformChange">';
   // The platforms switched on in Settings, plus this post's own platform if that one has since been switched off
   const platOpts=enabledPlatforms().slice();
   if(!platOpts.some(function(p){return p.id===e.platform;})) platOpts.push(getPlatformDef(e.platform));
   platOpts.forEach(function(p){ html += '<option value="'+p.id+'" '+(e.platform===p.id?"selected":"")+'>'+p.label+'</option>'; });
   html += '</select></div></div>'
-    + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips">'+renderStatusChips()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check">'+renderEmbargoCheck()+'</div></div>'
-    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input" value="'+localDateKey(e.suggested_date)+'" data-on-change="suggestedDateChange" data-a="'+post.id+'"></div>'
-    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000" data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
+    + '<div class="form-group"><label class="form-label">Status</label><div class="status-chip-row" id="status-chips"'+IN+'>'+renderStatusChips()+'</div></div>'
+    + '<div class="form-group"><label class="form-label">Embargo</label><div id="embargo-check"'+IN+'>'+renderEmbargoCheck()+'</div></div>'
+    + '<div class="form-group"><label class="form-label">Scheduled Date <span style="font-weight:400;text-transform:none;letter-spacing:normal">(when this should go out. Leave blank to sit unscheduled on the Calendar.)</span></label><input type="date" class="form-input"'+DIS+' value="'+localDateKey(e.suggested_date)+'" data-on-change="suggestedDateChange" data-a="'+post.id+'"></div>'
+    + '<div class="form-group"><label class="form-label">Photo Brief</label><textarea class="form-input form-textarea short" maxlength="5000"'+RO+' data-on-input="editorPhotoBrief" data-a="'+post.id+'" placeholder="What photos does this post need before it goes to Buffer? e.g. \'wide shot of the set, plus a close-up of the FatJoe branding\'">'+safe(e.photo_brief)+'</textarea></div>'
     + '<div class="form-group"><label class="form-label">Body Text</label>'
     + '<div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:6px">'
     + '<button class="btn btn-copy" data-on-click="copyBody">'+navIcon("copy")+'Copy text</button>'
     + '</div>'
-    + '<textarea class="form-input form-textarea tall" maxlength="49000" data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
+    + '<textarea class="form-input form-textarea tall" maxlength="49000"'+RO+' data-on-input="editorBody" data-a="'+post.id+'" placeholder="Write your post here.">'+safe(e.body)+'</textarea>'
     + '<div class="word-count-row"><span class="word-count-text" id="word-count-display">'+wordCountHTML()+'</span></div>'
     + '</div>'
     + '<div id="postnow-wrap">'+postNowHTML()+'</div>'
-    + '<div class="form-group"><label class="form-label">Published Date</label><div id="pub-date-block">'+renderPublishedDateBlock()+'</div></div>'
-    + '<div id="post-url-wrap">'+renderPostUrlSection()+'</div>'
+    + '<div class="form-group"><label class="form-label">Published Date</label><div id="pub-date-block"'+IN+'>'+renderPublishedDateBlock()+'</div></div>'
+    + '<div id="post-url-wrap"'+(locked&&e.post_url?' inert':'')+'>'+renderPostUrlSection()+'</div>'
     + '<div id="performance-section">'+renderPerformanceSection()+'</div>';
   if(otherPlatforms.length){
     html += '<hr class="section-divider"><div class="section-heading">Duplicate</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">';
@@ -5304,22 +5347,42 @@ window.addEventListener("resize", function(){
 // Seen-the-opening flag, one per person on this device. New for the Cloudflare build, so everyone sees it once more.
 const INTRO_KEY_PREFIX = "arcturus_intro_10_";
 let arcAudio = null;
-// Browsers only let sound play after a tap or click, so this is also called when someone presses Sign in.
+// Browsers only let sound play after a tap, click or key press. v10.2.2: this now runs on EVERY tap, click and key
+// press, not just the first, because Safari (and the Mac Dock web app above all) parks the sound engine as
+// "suspended" or "interrupted" whenever the window goes to the background, and nothing woke it again, so the
+// publish and feedback sounds stayed silent. A closed engine is replaced, and a silent blip on first use fully
+// unlocks older Safari.
 function unlockAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    if (!arcAudio) arcAudio = new AC();
-    if (arcAudio.state === "suspended") arcAudio.resume();
+    if (arcAudio && arcAudio.state === "closed") arcAudio = null;
+    if (!arcAudio) {
+      arcAudio = new AC();
+      const b = arcAudio.createBuffer(1, 1, 22050), s = arcAudio.createBufferSource();
+      s.buffer = b; s.connect(arcAudio.destination); s.start(0);
+    }
+    if (arcAudio.state !== "running") { const r = arcAudio.resume(); if (r && r.catch) r.catch(function(){}); }
   } catch (e) {}
 }
-document.addEventListener("pointerdown", unlockAudio, {once:true, passive:true});
+// Runs play(ctx) once the sound engine is actually running. If it is still waking, it waits for it (up to 1.5s)
+// instead of scheduling notes on a stopped clock, which is what made the sounds go missing.
+function withAudio(play) {
+  unlockAudio();
+  const c = arcAudio; if (!c) return;
+  if (c.state === "running") { try { play(c); } catch (e) {} return; }
+  let done = false;
+  const go = function(){ if (done || c.state !== "running") return; done = true; try { play(c); } catch (e) {} };
+  try { const r = c.resume(); if (r && r.then) r.then(go, function(){}); } catch (e) {}
+  c.addEventListener && c.addEventListener("statechange", go);
+  setTimeout(function(){ done = true; c.removeEventListener && c.removeEventListener("statechange", go); }, 1500);
+}
+["pointerdown", "touchend", "click", "keydown"].forEach(function(t){ document.addEventListener(t, unlockAudio, {capture:true, passive:true}); });
 // The signal sound (chosen 14 Dec, "Pips + bright chord"): two radio pips, a bright chime, and a warm two-note space
 // chord blooming under it with a long reverb. Plays when a post is published and when feedback lands.
-function signalSound() {
-  try {
-    unlockAudio();
-    const c = arcAudio; if (!c) return;
+function signalSound() { withAudio(signalSoundPlay); }
+function signalSoundPlay(c) {
+  {
     const out = c.createGain(); out.gain.value = 0.9; out.connect(c.destination);
     const t = c.currentTime + 0.05;
     // light echo and reverb, like a signal coming back from far away
@@ -5356,14 +5419,12 @@ function signalSound() {
     pip(t); pip(t + 0.14);
     chime(t + 0.29, 1800, 0.24, 0.9); chime(t + 0.36, 2400, 0.12, 0.7);
     swell(t + 0.3, 110, 0.44, 2.2, [1, 1.5]);
-  } catch (e) {}
+  }
 }
 // One long score: strings swell in from nothing, crest on the ARCTURUS flash, then open out and ring away.
-function sting() {
+function sting() { withAudio(stingPlay); }
+function stingPlay(ctx) {
   try {
-    unlockAudio();
-    const ctx = arcAudio;
-    if (!ctx) return;
     const t0 = ctx.currentTime + 0.1;
     const out = ctx.createGain(); out.gain.value = 0.8;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
@@ -5705,7 +5766,7 @@ window.addEventListener("resize", function(){ if (tour.on) briefSync(false); });
 // ── EVENTS (v9.2) ─────────────────────────────────────────────────
 // Clicks, typing and drags are no longer written into the page as inline code. Elements carry data-on-* attributes
 // and the handlers below run them. This is what lets the Content Security Policy forbid inline scripts.
-const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
+const SAFE_CALLS = {toggleFilters:toggleFilters,toggleCrosshair:toggleCrosshair,adminDismissReveal:adminDismissReveal,adminSignOutUser:adminSignOutUser,adminRotateKeyFor:adminRotateKeyFor,loadAdminFeedback:loadAdminFeedback,askPostNow:askPostNow,closeFeedback:closeFeedback,closeWelcome:closeWelcome,confirmPostNow:confirmPostNow,createNewPost:createNewPost,deletePost:deletePost,dismissPostNow:dismissPostNow,dismissWhatsNew:dismissWhatsNew,duplicatePost:duplicatePost,emailFeedback:emailFeedback,goBackFromEditor:goBackFromEditor,handleStatusChip:handleStatusChip,unlockPost:unlockPost,loadFromSheet:loadFromSheet,navigate:navigate,openFeedback:openFeedback,openReleaseNotes:openReleaseNotes,openTrackingSetup:openTrackingSetup,teleBack:teleBack,teleClose:teleClose,teleNext:teleNext,openUrlPrompt:openUrlPrompt,openWelcome:openWelcome,peReset:peReset,peSave:peSave,peToggle:peToggle,peTones:peTones,peTonePick:peTonePick,postNow:postNow,reloadForUpdate:reloadForUpdate,savePublishedDate:savePublishedDate,saveUrlFromModal:saveUrlFromModal,sendFeedback:sendFeedback,setResultsFilter:setResultsFilter,setResultsPlatform:setResultsPlatform,setStatusFilter:setStatusFilter,setLibMode:setLibMode,setTidyPile:setTidyPile,tidyAct:tidyAct,tidyPick:tidyPick,tidyUndo:tidyUndo,signOut:signOut,speedDialGo:speedDialGo,startTour:startTour,toggleEmbargo:toggleEmbargo,togglePlatform:togglePlatform,toggleSpeedDial:toggleSpeedDial,tourBack:tourBack,tourBegin:tourBegin,tourNext:tourNext,tourSkip:tourSkip};
 const $ = function(id){ return document.getElementById(id); };
 const ACTIONS = {
   call: function(el, ev, d){
@@ -5720,6 +5781,7 @@ const ACTIONS = {
     const p = el.selectionStart; state.search = el.value; renderMain();
     const e = $("lib-search-input"); if (e) { e.focus(); e.setSelectionRange(p, p); }
   },
+  libSearchClear: function(){ state.search = ""; renderMain(); const e = $("lib-search-input"); if (e) e.focus(); },
   filterPillar: function(el, ev, d){ state.filterPillar = state.filterPillar === d.a ? null : d.a; renderMain(); },
   filterPlatform: function(el, ev, d){ state.filterPlatform = state.filterPlatform === d.a ? null : d.a; renderMain(); },
   suggestedDateSet: function(el, ev, d){ updateSuggestedDate(d.a, el.value); },
